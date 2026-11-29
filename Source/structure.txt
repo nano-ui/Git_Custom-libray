@@ -310,6 +310,10 @@ C:.
 „    „    „        ColliderComponent.cpp
 „    „    „        ColliderComponent.h
 „    „    „        
+„    „    „¥„Ÿ„Ÿ„ŸCombat
+„    „    „        CombatComponent.cpp
+„    „    „        CombatComponent.h
+„    „    „        
 „    „    „¥„Ÿ„Ÿ„ŸEditor
 „    „    „        AttachmentColliderComponent.cpp
 „    „    „        AttachmentColliderComponent.h

@@ -33,7 +33,7 @@ void Commander::Initialize()
 void Commander::Update(float elapsed_time)
 {
 	GameObject::Update(elapsed_time);
-	situaltion_evaluator->MemberScoreCalculation(SquadManager::Instance().GetMenbers());
+	situaltion_evaluator->ObjectsScoreCalculation(SquadManager::Instance().GetObjectMenbers(), SquadManager::Instance().GetSquadMembers(ENEMY_SQUAD_ID));
 }
 
 //•`‰æˆ—

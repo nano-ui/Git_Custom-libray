@@ -10,8 +10,8 @@
 #include "Gameplay\Components\Sensor\VisionSensorComponent.h"
 #include "Gameplay\Components\AI\PerceptionComponent.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
-#include "Gameplay\Components\Tactics\SquadManager.h"
 #include "Gameplay\Components\AI\HateComponent.h"
+#include "Gameplay\Components\Tactics\SquadManager.h"
 #include "Gameplay\Components\Combat\CombatComponent.h"
 #include "Gameplay\Common\Blackboard.h"
 
@@ -46,7 +46,10 @@ Enemy::Enemy()
 }
 
 //デストラクタ
-Enemy::~Enemy() = default;
+Enemy::~Enemy()
+{
+	SquadManager::Instance().UnregisterFromSquad(ENEMY_SQUAD_ID, this);
+}
 
 //初期化処理
 void Enemy::Initialize()
@@ -58,6 +61,7 @@ void Enemy::Initialize()
 	SetTag(GameObjectTag::Enemys);
 	perception->SetTargetTag(GameObjectTag::Player | GameObjectTag::Allies);
 	combat_component->SetAttackPower(50.0f);
+	SquadManager::Instance().RegisterToSquad(ENEMY_SQUAD_ID, this);
 }
 
 //更新処理
@@ -153,6 +157,12 @@ void Enemy::OnDamage(uint32_t attacker_id, float hate)
 	{
 		LOG_WARNING({ u8"ヘイト" }, u8"味方の共有ヘイトコンポーネントが取得できませんでした");
 	}
+}
+
+//死亡時のイベント
+void Enemy::OnDead()
+{
+	SquadManager::Instance().UnregisterFromSquad(ENEMY_SQUAD_ID, this);
 }
 
 //コンポーネント群のセットアップ

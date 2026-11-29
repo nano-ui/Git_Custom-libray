@@ -31,6 +31,7 @@ Allie::Allie()
 Allie::~Allie()
 {
 	SquadManager::Instance().UnregisterMember(this);
+	SquadManager::Instance().UnregisterFromSquad(ALLY_SQUAD_ID, this);
 }
 
 //初期化処理
@@ -42,6 +43,7 @@ void Allie::Initialize()
 
 	//部隊への登録と移動関連パラメータの初期化
 	SquadManager::Instance().RegisterMember(this);
+	SquadManager::Instance().RegisterToSquad(ALLY_SQUAD_ID, this);
 	target_position = { 0.0f,0.0f,0.0f };
 	has_target = false;
 	stop_distance = DEFAULT_STOP_DISTANCE;
@@ -280,6 +282,7 @@ void Allie::OnDamage(uint32_t attacker_id, float hate)
 void Allie::OnDead()
 {
 	SquadManager::Instance().UnregisterMember(this);
+	SquadManager::Instance().UnregisterFromSquad(ALLY_SQUAD_ID, this);
 }
 
 

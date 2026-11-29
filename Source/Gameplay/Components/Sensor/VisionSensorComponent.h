@@ -44,8 +44,12 @@ public:
 	//GuiInspector専用のインスペクター項目登録
 	void SetupInspector(GuiInspector* inspector)override;
 
+public:
 	//持ち主の設定
 	void SetTransformComponent(const std::shared_ptr<TransformComponent>& transform) { target_transform = transform; }
+
+	//持ち主の取得
+	std::shared_ptr<TransformComponent> GetTargetTronsform()const { return target_transform.lock(); }
 
 	//視界内に入ったか判定
 	bool IsTargetInSight(const DirectX::XMFLOAT3& target_position);

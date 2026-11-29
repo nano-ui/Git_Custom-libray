@@ -3,6 +3,9 @@
 
 #include <unordered_map>
 
+static constexpr uint32_t NOT_TARGET_ID = 0;		//非注目対象ID
+static constexpr float DEFAULT_DECAY_RATE = 1.0f;	//初期ヘイト値
+
 //ヘイト管理
 class HateComponent : public Component
 {
@@ -40,9 +43,10 @@ public:
 	//ヘイト対象が存在するか判定
 	bool HasTarget()const;
 
+	//指定IDのヘイト取得
+	float GetFindHate(uint32_t id);
+
 private:
-	static constexpr uint32_t NOT_TARGET_ID = 0;		//非注目対象ID
-	static constexpr float DEFAULT_DECAY_RATE = 1.0f;	//初期ヘイト値
 	std::unordered_map<uint32_t, float> hate_table;		//ヘイトコンテナ
 	float decay_rate;									//ヘイト値減衰量
 

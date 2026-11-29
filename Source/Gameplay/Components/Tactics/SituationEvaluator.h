@@ -21,8 +21,12 @@ public:
 	//更新処理
 	void Update(float elapsed_time)override {}
 
+public:
 	//GameObjectを利用したスコア計算
-	void ObjectsScoreCalculation(const std::vector<GameObject*>& game_objects);
+	void ObjectsScoreCalculation(const std::vector<GameObject*>& game_objects, const std::vector<GameObject*>& target_objects);
+
+	//敵の状態評価処理
+	void EnemysScoreCalculation(const std::vector<GameObject*>& enemys);
 
 public:
 	//平均HPスコア取得
@@ -34,8 +38,14 @@ public:
 	//生存スコアを取得
 	float GetActiveScore()const { return activ_score; }
 
-	//対象のHPスコア
+	//対象のHPスコアの取得
 	float GetTargetHpScore()const { return target_hp_score; }
+
+	//ヘイトの分散率スコアの取得
+	float GetHateDispersionRateScore()const { return hate_dispersion_rate_score; }
+
+	//距離スコアを取得
+	float GetDistanceScore()const { return distance_score; }
 
 private:
 	//平均HPの割合を算出
@@ -44,10 +54,21 @@ private:
 	//部隊の瀕死人数・生存人数を算出
 	void MortalityRate(const std::vector<GameObject*>& game_objects);
 
+	//ヘイトの分散率を算出
+	void HateDispersionRate(const std::vector<GameObject*>& game_objects);
+
+	//敵の平均HPの割合を算出
+	void EnemyAverageHp(const std::vector<GameObject*>& enemys);
+
+	//距離スコアを算出
+	void DistanceScoreCalculation(const std::vector<GameObject*>& my_objects, const std::vector<GameObject*>& target_objects);
+
 private:
-	float average_hp_score;		//平均HPのスコア
-	float dying_score;			//瀕死スコア
-	float activ_score;			//生存スコア
-	float target_hp_score;		//対象のHPスコア
+	float average_hp_score;				//平均HPのスコア
+	float dying_score;					//瀕死スコア
+	float activ_score;					//生存スコア
+	float target_hp_score;				//対象のHPスコア
+	float hate_dispersion_rate_score;	//ヘイトの分散率スコア
+	float distance_score;				//距離のスコア
 };
 

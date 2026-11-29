@@ -3,11 +3,17 @@
 #include <memory>
 #include <vector>
 #include <DirectXMath.h>
+#include <unordered_map>
+#include <cstdint>
 
+class GameObject;
 class Allie;
 class HateComponent;
 class Blackboard;
 enum class TacticalAction;
+
+static constexpr uint32_t ALLY_SQUAD_ID = 0;
+static constexpr uint32_t ENEMY_SQUAD_ID = 1;
 
 class SquadManager
 {
@@ -27,6 +33,12 @@ public:
 
 	//クリア
 	void Clear();
+
+	//部隊登録
+	void RegisterToSquad(uint32_t squad_id, GameObject* member);
+
+	//部隊解除
+	void UnregisterFromSquad(uint32_t squad_id, GameObject* member);
 
 	//部隊リストへ登録
 	void RegisterMember(Allie* member);
@@ -62,6 +74,12 @@ public:
 	//部隊リストを取得
 	const std::vector<Allie*>& GetMenbers()const { return members; }
 
+	//汎用部隊リストを取得
+	const std::vector<GameObject*>& GetObjectMenbers()const { return member_objects; }
+
+	//特定の部隊リストを取得
+	const std::vector<GameObject*>& GetSquadMembers(uint32_t squad_id)const;
+
 	//部隊指示を設定
 	void SetTacticalAction(TacticalAction action);
 
@@ -82,9 +100,11 @@ private:
 	std::shared_ptr<Blackboard> squad_blackboard;	//部隊全体のブラックボード
 
 private:
-	std::vector<Allie*> members;	//部隊リスト
-	bool is_initial;
-	TacticalAction tactical_action;	//部隊指示
-	size_t max_member_count;		//最大部隊人数
+	std::unordered_map<uint32_t, std::vector<GameObject*>> squad_groups;	//部隊グループ
+	std::vector<Allie*> members;					//部隊リスト
+	std::vector<GameObject*> member_objects;		//汎用部隊リスト
+	bool is_initial;								//初期化フラグ
+	TacticalAction tactical_action;					//部隊指示
+	size_t max_member_count;						//最大部隊人数
 };
 

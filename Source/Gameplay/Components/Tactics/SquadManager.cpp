@@ -1,6 +1,7 @@
 #include "SquadManager.h"
 #include "Gameplay\GameObjects\ObjectManager.h"
 #include "Gameplay\GameObjects\GameObjectTag.h"
+#include "Gameplay\GameObjects\GameObject.h"
 #include "Gameplay\GameObjects\Character\Allie.h"
 #include "Gameplay\Components\AI\HateComponent.h"
 #include "Gameplay\Common\Blackboard.h"
@@ -30,10 +31,68 @@ void SquadManager::Update(float elapsed_time)
 void SquadManager::Clear()
 {
 	members.clear();
+	member_objects.clear();
+	squad_groups.clear();
 	allies_hate->Initialize();
 	enemys_hate->Initialize();
 	is_initial = false;
 	max_member_count = 0;
+}
+
+//部隊登録
+void SquadManager::RegisterToSquad(uint32_t squad_id, GameObject* member)
+{
+	//ガード処理
+	if (!member)
+	{
+		LOG_ERROR({ u8"設定" }, u8"設定されたメンバーのポインタがnullです");
+		return;
+	}
+
+	//登録済みか確認
+	for (const auto& [id, obj] : squad_groups)
+	{
+		for (int i = 0; i < obj.size(); ++i)
+		{
+			if (!obj[i] || !obj[i]->IsActive())continue;
+			if (obj[i]->GetObjectId() == member->GetObjectId())
+			{
+				LOG_WARNING({ u8"登録" }, u8"既に同じオブジェクトが登録されています");
+				return;
+			}
+		}
+		squad_groups[squad_id].push_back(member);
+	}
+}
+
+//部隊解除
+void SquadManager::UnregisterFromSquad(uint32_t squad_id, GameObject* member)
+{
+	//ガード処理
+	if (!member)
+	{
+		LOG_ERROR({ u8"設定" }, u8"設定されたメンバーのポインタがnullです");
+		return;
+	}
+	auto found = squad_groups.find(squad_id);
+	if (found == squad_groups.end())
+	{
+		LOG_WARNING({ u8"検索" }, u8"存在しない部隊IDを設定しています(部隊ID:%u)", squad_id);
+		return;
+	}
+	std::vector<GameObject*>& target_list = found->second;
+	//リスト内の該当オブジェクトの検索
+	for (auto it = target_list.begin(); it != target_list.end(); ++it)
+	{
+		if (!(*it))continue;
+		if ((*it)->GetObjectId() == member->GetObjectId())
+		{
+			//メンバーの削除
+			target_list.erase(it);
+			return;
+		}
+	}
+	LOG_WARNING({ u8"検索" }, u8"検索した部隊に指定のメンバーがいませんでした");
 }
 
 //部隊リストへ登録
@@ -41,7 +100,7 @@ void SquadManager::RegisterMember(Allie* member)
 {
 	if (!member)
 	{
-		LOG_WARNING({ u8"部隊管理" }, u8"RegisterMember: 無効なメンバーが渡されました。");
+		LOG_ERROR({ u8"部隊管理" }, u8"RegisterMember: 無効なメンバーが渡されました。");
 		return;
 	}
 
@@ -58,6 +117,7 @@ void SquadManager::RegisterMember(Allie* member)
 	if (member_blackboard)member_blackboard->SetParent(squad_blackboard);
 	else LOG_WARNING({ u8"取得" }, u8"部隊のブラックボードが取得できませんでした");
 	members.push_back(member);
+	member_objects.push_back(member);
 	if (max_member_count < members.size())max_member_count = members.size();
 }
 
@@ -66,7 +126,7 @@ void SquadManager::UnregisterMember(Allie* member)
 {
 	if (!member)
 	{
-		LOG_WARNING({ u8"部隊管理" }, u8"UnregisterMember: 無効なメンバーが渡されました。");
+		LOG_ERROR({ u8"部隊管理" }, u8"UnregisterMember: 無効なメンバーが渡されました。");
 		return;
 	}
 
@@ -77,9 +137,19 @@ void SquadManager::UnregisterMember(Allie* member)
 		{
 			//メンバーの削除
 			members.erase(it);
+			break;
+		}
+	}
+
+	for (auto it = member_objects.begin(); it != member_objects.end(); ++it)
+	{
+		if (*it == member)
+		{
+			member_objects.erase(it);
 			return;
 		}
 	}
+	LOG_WARNING({ u8"検索" }, u8"汎用部隊リストと味方部隊リストで同期ズレが起きています");
 }
 
 //目標座標を伝達
@@ -179,6 +249,18 @@ bool SquadManager::HasActiveTarget() const
 		}
 	}
 	return false;
+}
+
+//特定の部隊リストを取得
+const std::vector<GameObject*>& SquadManager::GetSquadMembers(uint32_t squad_id) const
+{
+	const auto found = squad_groups.find(squad_id);
+	if (found == squad_groups.end())
+	{
+		static const std::vector<GameObject*>empty_groups = {};
+		return empty_groups;
+	}
+	return found->second;
 }
 
 //部隊指示を設定

@@ -56,6 +56,9 @@ protected:
 	//被弾時イベント
 	void OnDamage(uint32_t attacker_id, float hate)override;
 
+	//死亡時のイベント
+	void OnDead()override;
+
 private:
 	//座標計算・移動入力の更新処理
 	void UpdateChase(float elapsed_time);

@@ -73,10 +73,10 @@ public:
 	size_t GetCurrentActionId()const;
 
 private:
-	float time_spent_thinking;							//思考時間
-	size_t current_action_id;							//現在の行動ID
-	std::vector<size_t> hash_id_list;					//ハッシュIDリスト
-	std::function<void(size_t)> select_action_function;	//選択された行動関数
-	UtilitySettings utility_settings;					//設計情報
+	float time_spent_thinking;										//思考時間
+	size_t current_action_id;										//現在の行動ID
+	std::vector<size_t> hash_id_list;								//ハッシュIDリスト
+	std::function<void(size_t)> select_action_function;				//選択された行動関数
+	UtilitySettings utility_settings;								//設計情報
 	std::unordered_map<size_t, UtilityAction> utility_action_map;	//行動候補の辞書
 };

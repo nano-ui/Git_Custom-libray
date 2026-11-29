@@ -34,8 +34,8 @@ void HealthComponent::RenderGui()
 	{
 		ImGui::DragFloat(u8"体力", &health);
 		ImGui::ProgressBar(health);
-		ImGui::Text(u8"最大体力", &max_health);
-		ImGui::Text(u8"ダメージフラグ", &is_damage);
+		ImGui::DragFloat(u8"最大体力", &max_health);
+		ImGui::Text(u8"ダメージフラグ:%s", (is_damage) ? "true" : "false");
 	}
 }
 

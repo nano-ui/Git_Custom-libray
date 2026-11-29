@@ -93,6 +93,7 @@ void HateComponent::RenderGui()
 
 	Component::RenderGui();
 
+
 	if(ImGui::TreeNode(u8"ヘイトリスト一覧"))
 	{
 		if (hate_table.empty())
@@ -162,4 +163,12 @@ bool HateComponent::HasTarget() const
 	BS_PROFILE_FUNCTION();
 
 	return (!hate_table.empty());
+}
+
+//指定IDのヘイト取得
+float HateComponent::GetFindHate(uint32_t id)
+{
+	auto found = hate_table.find(id);
+	if (found == hate_table.end())return NOT_TARGET_ID;
+	return found->second;
 }
