@@ -204,6 +204,7 @@ void SceneGame::Render(float elapsed_time)
 	if (Input::Instance().IsKeyTrigger(VK_F1))
 	{
 		is_editor = !is_editor;
+		commander->GetTacticalCommand()->SetScreenFlag(is_editor);
 	}
 //#endif
 

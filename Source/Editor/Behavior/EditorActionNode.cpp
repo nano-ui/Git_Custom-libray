@@ -15,7 +15,7 @@ EditorActionNode::EditorActionNode(
 	, is_root_motion(root_motion)
 	, action_duration(duration)
 	, finish_result(finish_res)
-	, on_execute(on_execute_callback)
+	, on_execute(on_execute_callback) 
 {
 }
 

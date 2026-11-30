@@ -1,5 +1,6 @@
 #include "TacticalCommandController.h"
 #include "Editor\Inspector\GuiInspector.h"
+#include "Editor\EditorMediator.h"
 #include "Serialization\JsonSerializer.h"
 #include "Engine\Collision\CollisionManager.h"
 #include "Engine\Camera\CameraManager.h"
@@ -42,6 +43,7 @@ void TacticalCommandController::Initialize()
 	has_target = false;
 	needs_command_dispatch = false;
 	collision_manager = nullptr;
+	screen_flag = true;
 	formation_map[TacticalType::Circle] = std::make_shared<CircleFormation>();
 	formation_map[TacticalType::FishScale] = std::make_shared<FishScaleFormation>();
 	formation_map[TacticalType::CraneWing] = std::make_shared<CraneWingFormation>();
@@ -66,14 +68,36 @@ void TacticalCommandController::Update(float elapsed_time)
 
 			DirectX::XMFLOAT3 ray_start = { 0.0f,0.0f,0.0f };
 			DirectX::XMFLOAT3 ray_end = { 0.0f,0.0f,0.0f };
+			bool is_ray = false;
+			DirectX::XMFLOAT2 mouse_pos =
+			{
+				Input::Instance().GetMousePosX(),
+				Input::Instance().GetMousePosY()
+			};
 
-			bool is_ray = RayUtility::ScreenToWorldRay(
-				Graphics::Instance().GetCurrentHeight(),
-				Graphics::Instance().GetCurrentWidth(),
-				{ Input::Instance().GetMousePosX(),Input::Instance().GetMousePosY() },
-				camera->GetView(), camera->GetProjection(),
-				ray_start, ray_end
-			);
+			if (!screen_flag)
+			{
+				DirectX::XMFLOAT2 window_size = EditorMediator::Instance().GetWindowSize();
+				mouse_pos.x -= EditorMediator::Instance().GetWindowPos().x;
+				mouse_pos.y -= EditorMediator::Instance().GetWindowPos().y;
+				is_ray = RayUtility::ScreenToWorldRay(
+					window_size.y,
+					window_size.x,
+					mouse_pos,
+					camera->GetView(), camera->GetProjection(),
+					ray_start, ray_end
+				);
+			}
+			else
+			{
+				is_ray = RayUtility::ScreenToWorldRay(
+					Graphics::Instance().GetCurrentHeight(),
+					Graphics::Instance().GetCurrentWidth(),
+					mouse_pos,
+					camera->GetView(), camera->GetProjection(),
+					ray_start, ray_end
+				);
+			}
 
 			if (!is_ray)return;
 			bool is_hit = collision_manager->RayCastSpace(ray_start, ray_end, target_position);
@@ -83,7 +107,6 @@ void TacticalCommandController::Update(float elapsed_time)
 				current_formation->SetTargetPos(target_position);
 				has_target = true;
 				needs_command_dispatch = true;
-				LOG_NORMAL({ u8"戦術" }, u8"クリック座標へ移動指示を出しました (X:%.1f, Y:%.1f, Z:%.1f)", target_position.x, target_position.y, target_position.z);
 			}
 		}
 	}

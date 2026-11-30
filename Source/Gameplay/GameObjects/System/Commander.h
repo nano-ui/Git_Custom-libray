@@ -41,6 +41,10 @@ public:
 	//シリアライズ登録
 	 void SetupSerialization()override;
 
+public:
+	//戦術コンポーネントを取得
+	std::shared_ptr<TacticalCommandController> GetTacticalCommand()const { return tactical_command_controller; }
+
 private:
 	//戦術の登録
 	size_t RegisterTactic(const std::string& tactical_name, TacticalType tactical);
