@@ -553,7 +553,7 @@
                     "SubGraphID": 0
                 },
                 {
-                    "ActionCategory": 0,
+                    "ActionCategory": 1,
                     "AnimationName": "Move_Front_Start",
                     "BehaviorData": {
                         "ActionDuration": -1.0,
@@ -585,7 +585,7 @@
                     "SubGraphID": 0
                 },
                 {
-                    "ActionCategory": 0,
+                    "ActionCategory": 1,
                     "AnimationName": "Move_Front_Loop",
                     "BehaviorData": {
                         "ActionDuration": -1.0,
@@ -924,7 +924,7 @@
                     "SubGraphID": 0
                 },
                 {
-                    "ActionCategory": 0,
+                    "ActionCategory": 3,
                     "AnimationName": "Attack_Melee_A",
                     "BehaviorData": {
                         "ActionDuration": -1.0,
@@ -956,7 +956,7 @@
                     "SubGraphID": 0
                 },
                 {
-                    "ActionCategory": 0,
+                    "ActionCategory": 3,
                     "AnimationName": "Attack_Melee_B",
                     "BehaviorData": {
                         "ActionDuration": -1.0,

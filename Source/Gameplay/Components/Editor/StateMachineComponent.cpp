@@ -121,10 +121,9 @@ void StateMachineComponent::Update(float elapsed_time, Blackboard* blackboard, b
 		{
 			behavior_simulator->SetupGraph(bt_nodes_map[current_graph_id], bt_links_map[current_graph_id]);
 			last_bt_graph_id = current_graph_id;
-			printf("StateMachineComponent: ビヘイビアツリー階層 (ID:%u) のシミュレーションを開始しました。\n", current_graph_id);
 		}
 
-		behavior_simulator->UpdateSimulation(elapsed_time, blackboard);
+		behavior_simulator->UpdateSimulation(elapsed_time, blackboard, is_anim_finished);
 
 		const uint32_t sim_active_id = behavior_simulator->GetCurrentActiveNodeId();
 		if (sim_active_id != UINT32_MAX)
@@ -208,7 +207,7 @@ void StateMachineComponent::Update(float elapsed_time, Blackboard* blackboard, b
 			{
 				behavior_simulator->SetupGraph(bt_nodes_map[next_graph_id], bt_links_map[next_graph_id]);
 				last_bt_graph_id = next_graph_id;
-				behavior_simulator->UpdateSimulation(elapsed_time, blackboard);
+				behavior_simulator->UpdateSimulation(elapsed_time, blackboard, is_anim_finished);
 
 				const uint32_t sim_active_id = behavior_simulator->GetCurrentActiveNodeId();
 				if (sim_active_id != UINT32_MAX)

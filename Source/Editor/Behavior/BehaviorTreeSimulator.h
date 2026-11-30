@@ -26,8 +26,8 @@ public:
 		const std::vector<SimulatorRuntimeLink>& links);
 
 	//シミュレーション更新処理
-	bool UpdateSimulation(float elapsed_time, Blackboard* blackboard);
-
+	bool UpdateSimulation(float elapsed_time, Blackboard* blackboard, bool is_anim_finished = false);
+	
 	//ツリーの再構築
 	void InvalidataTree() { return runtime_root_node.reset(); }
 

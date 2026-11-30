@@ -492,6 +492,18 @@ bool StateGraphPropertyWindow::DrawBehaviorNodeProperty(GraphNode* target_node, 
 	{
 		ImGui::TextColored(ImVec4(0.4f, 1.0f, 0.4f, 1.0f), u8"[アクション実行設定]");
 
+		// アクションカテゴリー設定
+		const char* action_ui_names[] = { u8"待機", u8"移動", u8"空中", u8"攻撃", u8"回避", u8"固有技" };
+		constexpr int total_action_count = 6;
+		ImGui::Text(u8"アクションカテゴリー:");
+		ImGui::SetNextItemWidth(-1.0f);
+		if (ImGui::Combo(u8"##BTActionCategoryCombo", &target_node->action_category, action_ui_names, total_action_count))
+		{
+			is_changed = true;
+		}
+
+		ImGui::Spacing();
+
 		// アニメーション設定
 		ImGui::Text(u8"再生アニメーション:");
 		ImGui::SetNextItemWidth(-1.0f);

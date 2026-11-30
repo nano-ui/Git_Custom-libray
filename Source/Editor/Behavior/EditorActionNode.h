@@ -32,10 +32,14 @@ public:
 	//リセット
 	void ResutTimer() { current_timer = 0.0f; }
 
+	//アニメーション終了フラグの設定
+	void SetAnimationFinished(bool finished) { is_anim_finished = finished; }
+
 private:
 	std::string animation_name;						//アニメーション名
 	bool is_loop = true;							//再生フラグ
 	bool is_root_motion = true;						//ルートモーションフラグ
+	bool is_anim_finished = false;					//アニメーション終了フラグ
 	float action_duration = -1.0f;					//実行時間
 	ResultType finish_result = ResultType::Success;	//実行結果
 	float current_timer = 0.0f;						//現在の時間
