@@ -273,7 +273,7 @@
                     "SubGraphID": 103
                 },
                 {
-                    "ActionCategory": 0,
+                    "ActionCategory": 3,
                     "AnimationName": "Death_A_0",
                     "BehaviorData": {
                         "ActionDuration": -1.0,

@@ -34,6 +34,7 @@ public:
 	//GuiInspector専用のインスペクター項目登録
 	void SetupInspector(GuiInspector* inspector)override;
 
+public:
 	//ヘイト加算
 	void AddHate(uint32_t target_id, float hate);
 
@@ -45,6 +46,9 @@ public:
 
 	//指定IDのヘイト取得
 	float GetFindHate(uint32_t id);
+
+	//指定IDのヘイトを削除
+	void RemoveHate(uint32_t target_id);
 
 private:
 	std::unordered_map<uint32_t, float> hate_table;		//ヘイトコンテナ

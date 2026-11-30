@@ -57,7 +57,7 @@ DirectX::XMFLOAT3 WanderMove::UpdateWander(
 	}
 
 	//“ž’…”»’è
-	static constexpr float margin = 0.5f;
+	static constexpr float margin = 1.5f;
 	float length = 0.0f;
 	DirectX::XMVECTOR start_vector = DirectX::XMLoadFloat3(&current_pos);	
 	DirectX::XMVECTOR end_vector = DirectX::XMLoadFloat3(&target_pos);		

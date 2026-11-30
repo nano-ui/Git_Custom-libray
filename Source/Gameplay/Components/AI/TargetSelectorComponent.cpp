@@ -3,6 +3,7 @@
 #include "Gameplay\GameObjects\Character\Character.h"
 #include "Gameplay\GameObjects\ObjectManager.h"
 #include "Gameplay\Components\Transform\TransformComponent.h"
+#include "Gameplay\Components\Status\HealthComponent.h"
 #include "Gameplay\Components\AI\HateComponent.h"
 #include "Serialization\JsonSerializer.h"
 #include "Editor\Inspector\GuiInspector.h"
@@ -117,6 +118,13 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(ui
 		//有効性とIDの一致判定
 		if (!obj || !obj->IsActive())continue;
 		if (obj->GetObjectId() != search_id)continue;
+		std::shared_ptr<HealthComponent> health = obj->GetComponent<HealthComponent>();
+		if (!health)continue;
+		if (health->GetHealth() <= 0.0f)
+		{
+			hate_component.lock()->RemoveHate(search_id);
+			continue;
+		}
 
 		//Character型への安全なダウンキャストと保持
 		Character* character = dynamic_cast<Character*>(obj.get());

@@ -170,3 +170,25 @@ float HateComponent::GetFindHate(uint32_t id)
 	if (found == hate_table.end())return NOT_TARGET_ID;
 	return found->second;
 }
+
+//w’èID‚ÌƒwƒCƒg‚ğíœ
+void HateComponent::RemoveHate(uint32_t target_id)
+{
+	auto found = hate_table.find(target_id);
+	if (found == hate_table.end())return;
+	hate_table.erase(target_id);
+
+	float max_hate = 0.0f;
+	uint32_t top_id = NOT_TARGET_ID;
+	for (const auto& [id, hate] : hate_table)
+	{
+		if (max_hate < hate)
+		{
+			max_hate = hate;
+			top_id = id;
+		}
+	}
+	cached_top_hate_id = top_id;
+	debug_top_hate_id = top_id;
+	debug_top_hate_value = max_hate;
+}

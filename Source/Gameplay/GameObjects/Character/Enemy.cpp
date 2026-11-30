@@ -29,7 +29,7 @@ static AutoRegister<Enemy> auto_register_enemy("Enemy");
 static constexpr uint32_t DUMMY_BLACKBOARD_KEY = 0;
 static constexpr float DEFAULT_CHASE_SPEED = 10.0f;
 static constexpr float DEFAULT_STOP_DISTANCE = 1.5f;
-static constexpr float EPSILON_DISTANCE_SQ = 0.0001f;
+static constexpr float EPSILON_DISTANCE_SQ = 0.01f;
 
 //コンストラクタ
 Enemy::Enemy()
