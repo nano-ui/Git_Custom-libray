@@ -63,9 +63,6 @@ private:
 	//座標計算・移動入力の更新処理
 	void UpdateChase(float elapsed_time);
 
-	//注目対象更新処理
-	void UpdateTargetFromHate();
-
 private:
 	bool is_play = true;										//playフラグ
 	std::weak_ptr<TransformComponent> target_transform;			//対象の座標

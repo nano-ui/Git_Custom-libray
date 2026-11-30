@@ -3,6 +3,7 @@
 #include "Engine\Graphics\Resources\texture.h"
 #include <crtdbg.h>
 #include <Engine/Core/misc.h>
+#include <Engine\Core\MacroTracy.h>
 
 //コンストラクタ
 SkyBox::SkyBox()
@@ -102,6 +103,8 @@ bool SkyBox::Initialize(
 //スカイボックスをシーンの背景として描画
 void SkyBox::Render(ID3D11DeviceContext* immediate_context)
 {
+	BS_PROFILE_FUNCTION();
+
 	//パイプライン設定
 	immediate_context->RSSetState(rasterizer_state.Get());
 	immediate_context->OMSetDepthStencilState(depth_stencil_state.Get(), STENCIL_REF_ZERO);
@@ -128,6 +131,8 @@ void SkyBox::Render(ID3D11DeviceContext* immediate_context)
 //全モデル向けにIBL色情報を一括バインド
 void SkyBox::BindIblTextures(ID3D11DeviceContext* immediate_context) const
 {
+	BS_PROFILE_FUNCTION();
+
 	//IBL用テクスチャのバインド処理
 	immediate_context->PSSetShaderResources(IBL_DIFFUSE_SLOT, RESOURCE_COUNT_1, diffuse_iem_srv.GetAddressOf());
 	immediate_context->PSSetShaderResources(IBL_SPECULAR_SLOT, RESOURCE_COUNT_1, specular_pmrem_srv.GetAddressOf());

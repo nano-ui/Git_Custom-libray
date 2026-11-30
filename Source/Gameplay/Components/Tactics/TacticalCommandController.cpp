@@ -56,7 +56,7 @@ void TacticalCommandController::Update(float elapsed_time)
 	BS_PROFILE_FUNCTION();
 
 	//プレイヤーのマウス入力による目標座標の更新
-	if (SceneManager::Instance().IsPaused() && Input::Instance().IsMouseTrigger(Input::mouse_left))
+	if (Input::Instance().IsMouseTrigger(Input::mouse_left))
 	{
 		if (collision_manager)
 		{

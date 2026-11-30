@@ -70,7 +70,6 @@ void Enemy::Update(float elapsed_time)
 	BS_PROFILE_FUNCTION();
 	if (is_play)
 	{
-		UpdateTargetFromHate();
 		target_selector->Update(elapsed_time);
 		UpdateChase(elapsed_time);
 	}
@@ -237,47 +236,4 @@ void Enemy::UpdateChase(float elapsed_time)
 	//ÀÛ‚ÉˆÚ“®
 	Character::Move(elapsed_time, dir_x, dir_z);
 	Character::Tuen(elapsed_time, dir_x, dir_z);
-}
-
-//’–Ú‘ÎÛXVˆ—
-void Enemy::UpdateTargetFromHate()
-{
-	BS_PROFILE_FUNCTION();
-
-	//‘ÎÛID‚Ìæ“¾
-	bool is_found = false;
-	uint32_t target_id = SquadManager::Instance().GetAlliesHate().get()->GetTopHateTargetId();
-	if (!SquadManager::Instance().GetAlliesHate().get()->HasTarget())
-	{
-		target_transform.reset();
-		return;
-	}
-	
-	//‘ÎÛ‚ÌŒŸõ
-	for (const auto& obj : ObjectManager::Instance().GetGameObjects())
-	{
-		if (!obj || !obj->IsActive())
-		{
-			continue;
-		}
-
-		if (target_id == obj->GetObjectId())
-		{
-			auto transform = obj->GetComponent<TransformComponent>();
-			if (transform)
-			{
-				target_transform = transform;
-				is_found = true;
-				break;
-			}
-			else
-			{
-				LOG_WARNING({ "Enemy","Target" }, u8"‘ÎÛ‚Ì TransformComponent ‚ªæ“¾‚Å‚«‚Ü‚¹‚ñ‚Å‚µ‚½");
-			}
-		}
-	}
-	if (!is_found)
-	{
-		target_transform.reset();
-	}
 }

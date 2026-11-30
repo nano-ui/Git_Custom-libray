@@ -8,6 +8,7 @@
 #include "Gameplay\Common\Blackboard.h"
 #include "Engine\Collision\CollisionManager.h"
 #include "Engine\Core\Log\Log.h"
+#include <Engine\Core\MacroTracy.h>
 
 //コンストラクタ
 Commander::Commander()
@@ -22,6 +23,8 @@ Commander::~Commander() = default;
 //初期化処理
 void Commander::Initialize()
 {
+	BS_PROFILE_FUNCTION();
+
 	GameObject::Initialize();
 	target_selector->SetHateComponent(SquadManager::Instance().GetAlliesHate());
 	tactical_command_controller->SetTargetSelector(target_selector);
@@ -32,6 +35,8 @@ void Commander::Initialize()
 //更新処理
 void Commander::Update(float elapsed_time)
 {
+	BS_PROFILE_FUNCTION();
+
 	GameObject::Update(elapsed_time);
 	situaltion_evaluator->ObjectsScoreCalculation(SquadManager::Instance().GetObjectMenbers(), SquadManager::Instance().GetSquadMembers(ENEMY_SQUAD_ID));
 }
@@ -45,6 +50,8 @@ void Commander::Render(ID3D11DeviceContext* context)
 //デバッグ描画処理
 void Commander::RenderDebug(ShapeRenderer* renderer)
 {
+	BS_PROFILE_FUNCTION();
+
 	tactical_command_controller->RenderDebug(renderer);
 }
 
@@ -86,6 +93,8 @@ size_t Commander::RegisterTactic(const std::string& tactical_name, TacticalType 
 //戦術の設定
 void Commander::SetupTactics()
 {
+	BS_PROFILE_FUNCTION();
+
 	//コンポーネントの有効性確認
 	if (!utility_ai || !situaltion_evaluator)
 	{

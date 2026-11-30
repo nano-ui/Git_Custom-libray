@@ -21,6 +21,7 @@ enum class ActionCategory
 	Attack,			//攻撃状態
 	Avoid,			//回避状態
 	Skile,			//固有アビリティ状態
+	None,			//無し
 };
 
 //ピンの種類

@@ -79,5 +79,6 @@ private:
 	std::unique_ptr<EditorManager> editor_manager;				//エディタマネージャー
 	bool is_sequencer_active = false;							//シーケンサ表示フラグ
 	bool is_editor = true;
+	bool is_debug = false;										//デバッグフラグ
 };
 

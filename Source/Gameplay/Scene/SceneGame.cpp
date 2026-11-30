@@ -349,12 +349,6 @@ void SceneGame::Render(float elapsed_time)
 		collision_experiment->Render(shape_renderer.get());
 	}
 
-	if (object_manager && shape_renderer)
-	{
-		object_manager->RenderDebug(shape_renderer.get());
-		commander->RenderDebug(shape_renderer.get());
-	}
-
 	if (shape_renderer && current_camera)
 	{
 		DirectX::XMFLOAT4X4 view_matrix = current_camera->GetView();
@@ -390,9 +384,14 @@ void SceneGame::Render(float elapsed_time)
 //ImGuiデバッグ描画
 void SceneGame::RenderGui()
 {
+	if (Input::Instance().IsKeyTrigger(VK_F2))
+	{
+		is_debug = (is_debug) ? false : true;
+	}
 	//ゲームオブジェクトのデバッグ描画を実行
-	if (object_manager && shape_renderer)
+	if (object_manager && shape_renderer && is_debug)
 	{
 		object_manager->RenderDebug(shape_renderer.get());
+		commander->RenderDebug(shape_renderer.get());
 	}
 }

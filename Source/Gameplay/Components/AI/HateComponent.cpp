@@ -138,12 +138,10 @@ void HateComponent::AddHate(uint32_t target_id, float hate)
 
 	if (target_id == NOT_TARGET_ID)
 	{
-		OutputDebugStringA("[HateComponent::AddHate] 対象IDが無効な値です。\n");
 		return;
 	}
 	if (hate <= 0.0f)
 	{
-		OutputDebugStringA("[HateComponent::AddHate] 加算するヘイト値が0以下です。\n");
 		return;
 	}
 	hate_table[target_id] += hate;

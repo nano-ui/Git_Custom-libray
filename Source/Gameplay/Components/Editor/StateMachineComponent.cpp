@@ -259,7 +259,22 @@ ActionCategory StateMachineComponent::GetCurrentActionCategory() const
 {
 	BS_PROFILE_FUNCTION();
 
-	return state_graph_simulator->GetCurrentActionCategory();
+	// 1. 現在アクティブなノードID（ステートまたはBTのActionノード）をランタイムノード一覧から検索
+	for (size_t i = 0; i < runtime_nodes.size(); i++)
+	{
+		if (runtime_nodes[i].id == current_node_id)
+		{
+			return runtime_nodes[i].action_category;
+		}
+	}
+
+	// 2. 該当ノードが見つからない場合は警告を出力し、ステートマシンシミュレータ側の値を返す
+	if (state_graph_simulator)
+	{
+		return state_graph_simulator->GetCurrentActionCategory();
+	}
+
+	return ActionCategory::None;
 }
 
 //現在のステートがルートモーションを有効にしているか取得
@@ -267,12 +282,20 @@ bool StateMachineComponent::IsCurrentRootMotionEnbled() const
 {
 	BS_PROFILE_FUNCTION();
 
-	//シミュレータが存在する場合はその判定結果を返却
+	//現在アクティブなノードID（ステートまたはBTのActionノード）をランタイムノード一覧から検索
+	for (size_t i = 0; i < runtime_nodes.size(); i++)
+	{
+		if (runtime_nodes[i].id == current_node_id)
+		{
+			return runtime_nodes[i].is_root_motion;
+		}
+	}
+
+	//該当ノードが見つからない場合は警告を出力し、ステートマシンシミュレータ側の値を返す
 	if (state_graph_simulator)
 	{
 		return state_graph_simulator->GetRootMotionEnabled();
 	}
-
 	return false;
 }
 

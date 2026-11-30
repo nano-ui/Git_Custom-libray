@@ -196,17 +196,23 @@ void EditorManager::RenderGui()
 //プレビュー用のフレームバッファに3Dモデルをレンダリング
 void EditorManager::RenderPreviews(ID3D11DeviceContext* immediate_context)
 {
+	BS_PROFILE_FUNCTION();
+
 	model_preview_window->Render(immediate_context);
 }
 
 //シーンプレビューの描画先を設定
 void EditorManager::BeginSceneRender(ID3D11DeviceContext* context)
 {
+	BS_PROFILE_FUNCTION();
+
 	scene_preview_window->BeginRender(context);
 }
 
 //シーンプレビューの描画先を解除
 void EditorManager::EndSceneRender(ID3D11DeviceContext* context)
 {
+	BS_PROFILE_FUNCTION();
+
 	scene_preview_window->EndRender(context);
 }

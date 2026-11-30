@@ -4,6 +4,7 @@
 #include "Graphics.h"
 
 #include <cmath>
+#include <Engine\Core\MacroTracy.h>
 
 //コンストラクタ
 ShapeRenderer::ShapeRenderer(ID3D11Device* device)
@@ -282,6 +283,8 @@ void ShapeRenderer::DrawGrid(const DirectX::XMFLOAT3& center, float size, int di
 //蓄積された全図形の描画実行とリストクリア
 void ShapeRenderer::Render(ID3D11DeviceContext* context, const DirectX::XMFLOAT4X4& view, const DirectX::XMFLOAT4X4& projection)
 {
+	BS_PROFILE_FUNCTION();
+
 	if (instances.empty())return;
 
 	//パイプライン設定

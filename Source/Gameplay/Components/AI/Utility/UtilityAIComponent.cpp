@@ -4,6 +4,7 @@
 #include "Engine\Core\Log\Log.h"
 
 #include <imgui.h>
+#include <Engine\Core\MacroTracy.h>
 
 //コンストラクタ
 UtilityAIComponent::UtilityAIComponent()
@@ -31,6 +32,8 @@ void UtilityAIComponent::Initialize()
 //更新処理
 void UtilityAIComponent::Update(float elapsed_time)
 {
+	BS_PROFILE_FUNCTION();
+
 	//更新時間の確認
 	if (time_spent_thinking > 0.0f)
 	{
@@ -79,6 +82,8 @@ void UtilityAIComponent::Update(float elapsed_time)
 //Gui処理
 void UtilityAIComponent::RenderGui()
 {
+	BS_PROFILE_FUNCTION();
+
 	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DefaultOpen))
 	{
 		ImGui::Indent();

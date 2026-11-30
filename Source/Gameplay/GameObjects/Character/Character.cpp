@@ -166,7 +166,7 @@ void Character::Update(float elapsed_time)
 
 	if (sequencer_component)
 	{
-		constexpr bool is_loop = true;
+		bool is_loop = state_machine_component->GetAnimationLoop();;
 		sequencer_component->Update(elapsed_time, is_loop);
 		current_animation_time = sequencer_component->GetCurrentSequenceTime();
 
@@ -291,7 +291,7 @@ void Character::RenderDebug(ShapeRenderer* renderer)
 	DirectX::XMFLOAT4 ring_color = { 0.2f,0.7f,0.1f,1.0f };
 	DirectX::XMFLOAT3 pos = transform_component->GetPosition();
 	pos.y += 0.3f;
-	renderer->DrawRing(pos, inner_radius, outer_radius, transform_component->GetQuaternion(), ring_color, ShapeDrawMode::Solid);
+	renderer->DrawRing(pos, inner_radius, outer_radius, transform_component->GetQuaternion(), ring_color, ShapeDrawMode::Wireframe);
 }
 
 //シリアライザに登録

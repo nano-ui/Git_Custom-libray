@@ -7,6 +7,7 @@
 #include "Gameplay\Components\Sensor\VisionSensorComponent.h"
 #include "Engine\Core\Log\Log.h"
 #include "Utility\ConvertUtility.h"
+#include <Engine\Core\MacroTracy.h>
 
 //コンストラクタ
 SituationEvaluator::SituationEvaluator()
@@ -37,6 +38,8 @@ void SituationEvaluator::Initialize()
 //GameObjectを利用したスコア計算
 void SituationEvaluator::ObjectsScoreCalculation(const std::vector<GameObject*>& game_objects, const std::vector<GameObject*>& target_objects)
 {
+	BS_PROFILE_FUNCTION();
+
 	if (game_objects.empty())
 	{
 		Initialize();
@@ -71,6 +74,8 @@ void SituationEvaluator::EnemysScoreCalculation(const std::vector<GameObject*>& 
 //平均HPの割合を算出
 void SituationEvaluator::AverageHp(const std::vector<GameObject*>& game_objects)
 {
+	BS_PROFILE_FUNCTION();
+
 	float total_score = 0.0f;
 	int valid_count = 0;
 	for (int i = 0; i < game_objects.size(); ++i)
@@ -93,6 +98,8 @@ void SituationEvaluator::AverageHp(const std::vector<GameObject*>& game_objects)
 //部隊の瀕死人数・生存人数を算出
 void SituationEvaluator::MortalityRate(const std::vector<GameObject*>& game_objects)
 {
+	BS_PROFILE_FUNCTION();
+
 	int valid_count = 0;
 	int dying_count = 0;
 	for (int i = 0; i < game_objects.size(); ++i)
@@ -118,6 +125,8 @@ void SituationEvaluator::MortalityRate(const std::vector<GameObject*>& game_obje
 //ヘイトの分散率を算出
 void SituationEvaluator::HateDispersionRate(const std::vector<GameObject*>& game_objects)
 {
+	BS_PROFILE_FUNCTION();
+
 	if (game_objects.empty())
 	{
 		hate_dispersion_rate_score = 0.0f;
@@ -153,6 +162,8 @@ void SituationEvaluator::HateDispersionRate(const std::vector<GameObject*>& game
 //敵の平均HPの割合を算出
 void SituationEvaluator::EnemyAverageHp(const std::vector<GameObject*>& enemys)
 {
+	BS_PROFILE_FUNCTION();
+
 	float total_score = 0.0f;
 	int valid_count = 0;
 	for (int i = 0; i < enemys.size(); ++i)
@@ -175,6 +186,8 @@ void SituationEvaluator::EnemyAverageHp(const std::vector<GameObject*>& enemys)
 //距離スコアを算出
 void SituationEvaluator::DistanceScoreCalculation(const std::vector<GameObject*>& my_objects, const std::vector<GameObject*>& target_objects)
 {
+	BS_PROFILE_FUNCTION();
+
 	//最短距離の探索
 	GameObject* min_object = nullptr;
 	float min_distance_sq = FLT_MAX;
@@ -223,6 +236,8 @@ void SituationEvaluator::DistanceScoreCalculation(const std::vector<GameObject*>
 //正面ベクトルスコアを算出
 void SituationEvaluator::FrontVectorCalculation(const std::vector<GameObject*>& my_objects, const std::vector<GameObject*>& target_objects)
 {
+	BS_PROFILE_FUNCTION();
+
 	//ガード処理
 	if (my_objects.empty() || target_objects.empty())
 	{
