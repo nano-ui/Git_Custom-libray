@@ -47,18 +47,18 @@ void UtilityAIComponent::Update(float elapsed_time)
 		float required_score = 1.0f;
 		for (int i = 0; i < action.required_conditions.size(); ++i)
 		{
+			action.required_conditions[i].latest_score = action.required_conditions[i].evaluation_funtion();
+			action.required_conditions[i].latest_score = std::clamp(action.required_conditions[i].latest_score, 0.0f, 1.0f);
 			if (required_score <= 0.0f)continue;
-			float score = action.required_conditions[i]();
-			score = std::clamp(score, 0.0f, 1.0f);
-			required_score *= score;
+			required_score *= action.required_conditions[i].latest_score;
 		}
 
 		float bonus_score = 0.0f;
 		for (int i = 0; i < action.bonus_conditions.size(); i++)
 		{
-			float score = action.bonus_conditions[i]();
-			score = std::clamp(score, 0.0f, 1.0f);
-			bonus_score += score;
+			action.bonus_conditions[i].latest_score = action.bonus_conditions[i].evaluation_funtion();
+			action.bonus_conditions[i].latest_score = std::clamp(action.bonus_conditions[i].latest_score, 0.0f, 1.0f);
+			bonus_score += action.bonus_conditions[i].latest_score;
 		}
 		if (id == current_action_id) bonus_score += utility_settings.inertia_bonus;
 		action.latest_score = required_score * (1.0f + bonus_score) * action.weight;
@@ -94,24 +94,34 @@ void UtilityAIComponent::RenderGui()
 		ImGui::DragFloat(u8"維持ボーナス", &utility_settings.inertia_bonus);
 		ImGui::Checkbox(u8"変化時のみ通知", &utility_settings.notify_on_change_only);
 
-		for (int i = 0; i < hash_id_list.size(); ++i)
+		if (ImGui::TreeNode(u8"行動リスト"))
 		{
-			auto found = utility_action_map.find(hash_id_list[i]);
-			if (found == utility_action_map.end())
+			for (int i = 0; i < hash_id_list.size(); ++i)
 			{
-				ImGui::Text(u8"辞書に存在しないハッシュ値です(ハッシュ値:%zu)", hash_id_list[i]);
-				continue;
+				auto found = utility_action_map.find(hash_id_list[i]);
+				if (found == utility_action_map.end())
+				{
+					ImGui::Text(u8"辞書に存在しないハッシュ値です(ハッシュ値:%zu)", hash_id_list[i]);
+					continue;
+				}
+				if (ImGui::TreeNode(found->second.action_name.c_str()))
+				{
+					ImGui::PushID(i);
+					ImGui::DragFloat(u8"重み", &found->second.weight);
+					ImGui::Text(u8"スコア:%.2f", found->second.latest_score);
+					for (int l = 0; l < found->second.required_conditions.size(); ++l)
+					{
+						ImGui::Text(u8"【必須条件】%s : %f", found->second.required_conditions[l].condition_name.c_str(), found->second.required_conditions[l].latest_score);
+					}
+					for (int l = 0; l < found->second.bonus_conditions.size(); ++l)
+					{
+						ImGui::Text(u8"【加点条件】%s : %f", found->second.bonus_conditions[l].condition_name.c_str(), found->second.bonus_conditions[l].latest_score);
+					}
+					ImGui::PopID();
+					ImGui::TreePop();
+				}
 			}
-			ImGui::PushID(i);
-			ImGui::Text(u8"行動:%s", found->second.action_name.c_str());
-			ImGui::SameLine();
-			ImGui::DragFloat(u8"重み", &found->second.weight);
-			ImGui::Text(u8"スコア");
-			ImGui::SameLine();
-			ImGui::ProgressBar((std::max)(0.0f, found->second.latest_score), ImVec2(150.0f, 0.0f));
-			ImGui::SameLine();
-			ImGui::Text("%.2f", found->second.latest_score);
-			ImGui::PopID();
+			ImGui::TreePop();
 		}
 		ImGui::Unindent();
 	}
@@ -157,7 +167,7 @@ size_t UtilityAIComponent::RegisterAction(const std::string& action_name)
 }
 
 //必須条件の追加
-void UtilityAIComponent::AddRequirements(size_t action_id, const std::function<float()>& evaluation_function)
+void UtilityAIComponent::AddRequirements(size_t action_id, std::string condition_name, const std::function<float()>& evaluation_function)
 {
 	//重複チェック
 	auto found = utility_action_map.find(action_id);
@@ -166,11 +176,16 @@ void UtilityAIComponent::AddRequirements(size_t action_id, const std::function<f
 		LOG_WARNING({ u8"検索" }, u8"存在しないハッシュ値を引数に入れています(ハッシュ値:%zu)", action_id);
 		return;
 	}
-	found->second.required_conditions.push_back(evaluation_function);
+	UtilityCondition new_condition = {};
+	new_condition.condition_name = condition_name;
+	new_condition.evaluation_funtion = evaluation_function;
+	new_condition.latest_score = evaluation_function();
+
+	found->second.required_conditions.push_back(new_condition);
 }
 
 //ボーナス条件の追加
-void UtilityAIComponent::AddBonus(size_t action_id, const std::function<float()>& evaluation_function)
+void UtilityAIComponent::AddBonus(size_t action_id, std::string condition_name, const std::function<float()>& evaluation_function)
 {
 	//重複チェック
 	auto found = utility_action_map.find(action_id);
@@ -179,7 +194,12 @@ void UtilityAIComponent::AddBonus(size_t action_id, const std::function<float()>
 		LOG_WARNING({ u8"検索" }, u8"存在しないハッシュ値を引数に入れています(ハッシュ値:%zu)", action_id);
 		return;
 	}
-	found->second.bonus_conditions.push_back(evaluation_function);
+	UtilityCondition new_condition = {};
+	new_condition.condition_name = condition_name;
+	new_condition.evaluation_funtion = evaluation_function;
+	new_condition.latest_score = evaluation_function();
+
+	found->second.bonus_conditions.push_back(new_condition);
 }
 
 //候補の全削除

@@ -47,6 +47,9 @@ public:
 	//距離スコアを取得
 	float GetDistanceScore()const { return distance_score; }
 
+	//敵との正面ベクトルスコアを取得
+	float GetFrontVectorScore()const { return front_vector_score; }
+
 private:
 	//平均HPの割合を算出
 	void AverageHp(const std::vector<GameObject*>& game_objects);
@@ -63,6 +66,9 @@ private:
 	//距離スコアを算出
 	void DistanceScoreCalculation(const std::vector<GameObject*>& my_objects, const std::vector<GameObject*>& target_objects);
 
+	//正面ベクトルスコアを算出
+	void FrontVectorCalculation(const std::vector<GameObject*>& my_objects, const std::vector<GameObject*>& target_objects);
+
 private:
 	float average_hp_score;				//平均HPのスコア
 	float dying_score;					//瀕死スコア
@@ -70,5 +76,6 @@ private:
 	float target_hp_score;				//対象のHPスコア
 	float hate_dispersion_rate_score;	//ヘイトの分散率スコア
 	float distance_score;				//距離のスコア
+	float front_vector_score;			//正面ベクトルスコア
 };
 

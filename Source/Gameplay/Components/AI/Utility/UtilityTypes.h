@@ -3,15 +3,31 @@
 #include <vector>
 #include <string>
 
+//条件情報
+struct UtilityCondition
+{
+	std::string condition_name;					//条件名
+	std::function<float()> evaluation_funtion;	//評価関数
+	float latest_score;							//最新のスコア
+
+	//コンストラクタ
+	UtilityCondition()
+	{
+		condition_name = "";
+		evaluation_funtion = {};
+		latest_score = -1.0f;
+	}
+};
+
 //行動候補情報
 struct UtilityAction
 {
-	std::string action_name;									//行動名
-	size_t action_id;											//行動ID
-	std::vector<std::function<float()>> required_conditions;	//必須条件群
-	std::vector<std::function<float()>> bonus_conditions;		//ボーナス条件群
-	float weight;												//重み
-	float latest_score;											//最新のスコア
+	std::string action_name;							//行動名
+	size_t action_id;									//行動ID
+	std::vector<UtilityCondition> required_conditions;	//必須条件群
+	std::vector<UtilityCondition> bonus_conditions;		//ボーナス条件群
+	float weight;										//重み
+	float latest_score;									//最新のスコア
 
 	//コンストラクタ
 	UtilityAction()

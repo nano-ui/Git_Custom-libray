@@ -105,33 +105,41 @@ void Commander::SetupTactics()
 	//評価計算用の定数定義
 	constexpr float max_score = 1.0f;
 	constexpr float crane_wing_weight = 0.85f;
-	constexpr float v_shaped_weight = 0.8f;
+	constexpr float v_shaped_weight = 1.0f;
 	constexpr float base_rectangle_weight = 0.6f;
 
 	//全体退避の条件設定（瀕死者がいる場合に最優先）
-	utility_ai->AddRequirements(retreat_id, [this]() { return situaltion_evaluator->GetDyingScore(); });
-	utility_ai->AddBonus(retreat_id, [this, max_score]() { return max_score - situaltion_evaluator->GetAverageHpScore(); });
+	utility_ai->AddRequirements(retreat_id, u8"瀕死スコア", [this]() { return situaltion_evaluator->GetDyingScore(); });
+	utility_ai->AddBonus(retreat_id, u8"平均HPスコア", [this, max_score]() { return max_score - situaltion_evaluator->GetAverageHpScore(); });
 
 	//円陣の条件設定（HPが減っている際の防御）
-	utility_ai->AddRequirements(circle_id, [this, max_score]() { return max_score - situaltion_evaluator->GetAverageHpScore(); });
-	utility_ai->AddBonus(circle_id, [this]() { return situaltion_evaluator->GetActiveScore(); });
+	utility_ai->AddRequirements(circle_id, u8"平均HPスコア", [this, max_score]() { return max_score - situaltion_evaluator->GetAverageHpScore(); });
+	utility_ai->AddBonus(circle_id, u8"生存スコア", [this]() { return situaltion_evaluator->GetActiveScore(); });
 
 	//個別行動の条件設定（生存人数が減った際の自律戦闘）
-	utility_ai->AddRequirements(autonomous_id, [this, max_score]() { return max_score - situaltion_evaluator->GetActiveScore(); });
-	utility_ai->AddBonus(autonomous_id, [this]() { return situaltion_evaluator->GetAverageHpScore(); });
+	utility_ai->AddRequirements(autonomous_id, u8"距離スコア", [this]() {return situaltion_evaluator->GetDistanceScore(); });
+	utility_ai->AddBonus(autonomous_id, u8"生存スコア", [this, max_score]() { return max_score - situaltion_evaluator->GetActiveScore(); });
+	utility_ai->AddBonus(autonomous_id, u8"平均HPスコア", [this]() { return situaltion_evaluator->GetAverageHpScore(); });
 
 	//魚鱗の陣の条件設定（HP・生存数ともに万全な時の一斉攻撃）
-	utility_ai->AddRequirements(fish_scale_id, [this]() { return situaltion_evaluator->GetAverageHpScore(); });
-	utility_ai->AddRequirements(fish_scale_id, [this]() { return situaltion_evaluator->GetActiveScore(); });
+	utility_ai->AddRequirements(fish_scale_id, u8"平均HPスコア", [this]() { return situaltion_evaluator->GetAverageHpScore(); });
+	utility_ai->AddRequirements(fish_scale_id, u8"生存スコア", [this]() { return situaltion_evaluator->GetActiveScore(); });
+	utility_ai->AddBonus(fish_scale_id, u8"ヘイト分散率スコア", [this]() {return situaltion_evaluator->GetHateDispersionRateScore(); });
+	utility_ai->AddBonus(fish_scale_id, u8"正面ベクトルスコア", [this]() {return situaltion_evaluator->GetFrontVectorScore(); });
+	utility_ai->AddBonus(fish_scale_id, u8"対象のHPスコア", [this]() {return max_score - situaltion_evaluator->GetTargetHpScore(); });
 
 	//鶴翼の陣の条件設定（生存人数が多い時の包囲攻撃）
-	utility_ai->AddRequirements(crane_wing_id, [this]() { return situaltion_evaluator->GetActiveScore(); });
-	utility_ai->AddBonus(crane_wing_id, [this]() { return situaltion_evaluator->GetAverageHpScore(); });
+	utility_ai->AddRequirements(crane_wing_id, u8"生存スコア", [this]() { return situaltion_evaluator->GetActiveScore(); });
+	utility_ai->AddBonus(crane_wing_id, u8"平均HPスコア", [this]() { return situaltion_evaluator->GetAverageHpScore(); });
+	utility_ai->AddBonus(crane_wing_id, u8"正面ベクトルスコア", [this]() {return situaltion_evaluator->GetFrontVectorScore(); });
+	utility_ai->AddBonus(crane_wing_id, u8"対象のHPスコア", [this]() {return situaltion_evaluator->GetTargetHpScore(); });
 	utility_ai->SetWeight(crane_wing_id, crane_wing_weight);
 
 	//V字の陣の条件設定（生存人数が多い時の挟撃）
-	utility_ai->AddRequirements(v_shaped_id, [this]() { return situaltion_evaluator->GetActiveScore(); });
-	utility_ai->AddBonus(v_shaped_id, [this]() { return situaltion_evaluator->GetAverageHpScore(); });
+	utility_ai->AddRequirements(v_shaped_id, u8"生存スコア", [this]() { return situaltion_evaluator->GetActiveScore(); });
+	utility_ai->AddBonus(v_shaped_id, u8"平均HPスコア", [this]() { return situaltion_evaluator->GetAverageHpScore(); });
+	utility_ai->AddBonus(v_shaped_id, u8"ヘイト分散率スコア", [this]() {return situaltion_evaluator->GetHateDispersionRateScore(); });
+	utility_ai->AddBonus(v_shaped_id, u8"正面ベクトルスコア", [this]() {return max_score - situaltion_evaluator->GetFrontVectorScore(); });
 	utility_ai->SetWeight(v_shaped_id, v_shaped_weight);
 
 	//長方形の陣の条件設定（どの特殊条件にも当てはまらない時の基本陣形）

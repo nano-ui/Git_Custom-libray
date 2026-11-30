@@ -45,10 +45,10 @@ public:
 	size_t RegisterAction(const std::string& action_name);
 
 	//必須条件の追加
-	void AddRequirements(size_t action_id, const std::function<float()>& evaluation_function);
+	void AddRequirements(size_t action_id, std::string condition_name, const std::function<float()>& evaluation_function);
 
 	//ボーナス条件の追加
-	void AddBonus(size_t action_id, const std::function<float()>& evaluation_function);
+	void AddBonus(size_t action_id, std::string condition_name, const std::function<float()>& evaluation_function);
 
 	//候補の全削除
 	void Clear();

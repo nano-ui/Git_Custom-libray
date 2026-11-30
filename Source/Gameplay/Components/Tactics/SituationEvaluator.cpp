@@ -31,6 +31,7 @@ void SituationEvaluator::Initialize()
 	target_hp_score = 0.0f;
 	hate_dispersion_rate_score = 0.0f;
 	distance_score = 0.0f;
+	front_vector_score = 0.0f;
 }
 
 //GameObjectを利用したスコア計算
@@ -45,6 +46,7 @@ void SituationEvaluator::ObjectsScoreCalculation(const std::vector<GameObject*>&
 	{
 		hate_dispersion_rate_score = 0.0f;
 		distance_score = 0.0f;
+		front_vector_score = 0.0f;
 	}
 
 	AverageHp(game_objects);
@@ -52,6 +54,7 @@ void SituationEvaluator::ObjectsScoreCalculation(const std::vector<GameObject*>&
 	HateDispersionRate(game_objects);
 	EnemyAverageHp(target_objects);
 	DistanceScoreCalculation(game_objects, target_objects);
+	FrontVectorCalculation(game_objects, target_objects);
 }
 
 //敵の状態評価処理
@@ -172,7 +175,6 @@ void SituationEvaluator::EnemyAverageHp(const std::vector<GameObject*>& enemys)
 //距離スコアを算出
 void SituationEvaluator::DistanceScoreCalculation(const std::vector<GameObject*>& my_objects, const std::vector<GameObject*>& target_objects)
 {
-
 	//最短距離の探索
 	GameObject* min_object = nullptr;
 	float min_distance_sq = FLT_MAX;
@@ -216,4 +218,56 @@ void SituationEvaluator::DistanceScoreCalculation(const std::vector<GameObject*>
 		return;
 	}
 	distance_score = ConvertUtility::ConvertInverseNormalized(min_distance, 0.0f, sensor->GetViewDistance());
+}
+
+//正面ベクトルスコアを算出
+void SituationEvaluator::FrontVectorCalculation(const std::vector<GameObject*>& my_objects, const std::vector<GameObject*>& target_objects)
+{
+	//ガード処理
+	if (my_objects.empty() || target_objects.empty())
+	{
+		front_vector_score = 0.0f;
+		return;
+	}
+	float total_dot = 0.0f;
+	int valid_count = 0;
+
+	//基準となる正面ベクトルの取得
+	for (int i = 0; i < target_objects.size(); ++i)
+	{
+		if (!target_objects[i] || !target_objects[i]->IsActive())continue;
+		std::shared_ptr<TransformComponent> transform = target_objects[i]->GetComponent<TransformComponent>();
+		if (!transform)continue;
+		DirectX::XMFLOAT3 pos = transform->GetPosition();
+		DirectX::XMFLOAT3 rot = transform->GetRotation();
+		float front_x = std::sinf(rot.y);
+		float front_z = std::cosf(rot.y);
+		for (int l = 0; l < my_objects.size(); ++l)
+		{
+			if (!my_objects[l] || !my_objects[l]->IsActive())continue;
+			std::shared_ptr<TransformComponent> my_transform = my_objects[l]->GetComponent<TransformComponent>();
+			if (!my_transform)continue;
+			DirectX::XMFLOAT3 my_pos = my_transform->GetPosition();
+			float dx = my_pos.x - pos.x;
+			float dz = my_pos.z - pos.z;
+			float distance = (dx * dx) + (dz * dz);
+			static constexpr float EPSILON = 1e-6f;
+			if (distance <= EPSILON)continue;
+			float inv_dist = 1.0f / std::sqrtf(distance);
+			float dir_x = inv_dist * dx;
+			float dir_z = inv_dist * dz;
+			float dot = front_x * dir_x + front_z * dir_z;
+			total_dot += dot;
+			valid_count++;
+		}
+	}
+	if (valid_count <= 0)
+	{
+		front_vector_score = 0.0f;
+		return;
+	}
+	float average_dot = total_dot / valid_count;
+	static constexpr float MIN_DOT = -1.0f;
+	static constexpr float MAX_DOT = 1.0f;
+	front_vector_score = ConvertUtility::ConvertInverseNormalized(average_dot, MIN_DOT, MAX_DOT);
 }
