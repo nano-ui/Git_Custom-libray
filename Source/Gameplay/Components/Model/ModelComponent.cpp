@@ -104,7 +104,7 @@ void ModelComponent::RenderGui()
 {
 	if (!is_active)return;
 
-	if (ImGui::TreeNode(GetComponentName().c_str()))
+	if (ImGui::TreeNode(u8"モデル"))
 	{
 		ImGui::Checkbox(u8"表示", &is_visible);
 		ImGui::Text(u8"モデルパス", model_path.c_str());

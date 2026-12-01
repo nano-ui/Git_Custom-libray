@@ -13,6 +13,7 @@
 #include "Utility\ConvertUtility.h"
 
 #include <Engine\Core\MacroTracy.h>
+#include <cmath>
 
 //コンストラクタ
 SceneTitle::SceneTitle()
@@ -25,6 +26,11 @@ SceneTitle::SceneTitle()
 	logo_pos = { 500.0f,350.0f };
 	color = { 1.0f,1.0f,1.0f,1.0f };
 	angle = 0.0f;
+
+	title_base_y = title_pos.y;
+	title_float_timer = 0.0f;
+	title_float_speed = default_title_float_speed;
+	title_float_amplitude = default_title_float_amplitude;
 }
 
 //デストラクタ
@@ -76,6 +82,8 @@ void SceneTitle::Update(float elapsed_time)
 	{
 		camera->Update(elapsed_time);
 	}
+
+	UpdateTitleFloating(elapsed_time);
 
 	if (GetAsyncKeyState('Z') & 0x8000 || ui_button->GetClickedFlag())
 	{
@@ -160,7 +168,10 @@ void SceneTitle::RenderGui()
 	{
 		if (ImGui::CollapsingHeader("SceneTitle", ImGuiTreeNodeFlags_None))
 		{
-			ImGui::DragFloat2("TitlePos", &title_pos.x, 0.1f);
+			ImGui::DragFloat("TitlePosX", &title_pos.x, 0.1f);
+			ImGui::DragFloat("TitleBasePosY", &title_base_y, 0.1f);
+			ImGui::DragFloat("TitleFloatSpeed", &title_float_speed, 0.1f, 0.0f, 20.0f);
+			ImGui::DragFloat("TitleFloatAmplitude", &title_float_amplitude, 0.5f, 0.0f, 200.0f);
 			ImGui::DragFloat2("Size", &screen_size.x, 0.1f);
 			ImGui::ColorEdit4("TitleColor", &color.x);
 			ImGui::SliderFloat("Angle", &angle, 0.0f, 360.0f);
@@ -176,6 +187,28 @@ void SceneTitle::RenderGui()
 	}
 	ImGui::End();
 #endif // DEBUG
+}
+
+//タイトルロゴの上下移動を更新する
+void SceneTitle::UpdateTitleFloating(float elapsed_time)
+{
+	//経過時間に速度を掛けてタイマーを進める
+	if (elapsed_time < 0.0f)
+	{
+		OutputDebugStringA("警告: SceneTitle::UpdateTitleFloating に負の elapsed_time が渡されました。\n");
+		return;
+	}
+	title_float_timer += elapsed_time * title_float_speed;
+
+	//数値の肥大化による精度低下を防ぐため 2π でループさせる
+	if (title_float_timer >= two_pi)
+	{
+		title_float_timer = std::fmod(title_float_timer, two_pi);
+	}
+
+	//サイン波を使って基準Y座標からのオフセットを計算し反映する
+	const float offset_y = std::sinf(title_float_timer) * title_float_amplitude;
+	title_pos.y = title_base_y + offset_y;
 }
 
 

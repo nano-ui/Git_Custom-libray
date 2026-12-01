@@ -1,9 +1,9 @@
 #pragma once
 #include "d3d11.h"
 #include <directxmath.h>
-#include <vector>
 #include "sprite.h"
 #include <wrl.h>
+#include <vector>
 
 class sprite_batch
 {

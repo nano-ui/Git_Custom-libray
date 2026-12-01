@@ -38,6 +38,10 @@ public:
 	void RenderGui()override;
 
 private:
+	//タイトルロゴの上下移動を更新する
+	void UpdateTitleFloating(float elapsed_time);
+
+private:
 	std::shared_ptr<UIButton> ui_button;		//UIボタン
 	std::unique_ptr<Camera> camera;				//カメラクラス
 	std::unique_ptr<sprite_batch> title_sprite;	//タイトルロゴ
@@ -52,8 +56,16 @@ private:
 	DirectX::XMFLOAT2 logo_size;				//ロゴの大きさ
 	DirectX::XMFLOAT2 logo_pos;					//ロゴの座標
 
+	float title_base_y;							//タイトル上下移動の基準Y座標
+	float title_float_timer;					//タイトル上下移動用の経過時間
+	float title_float_speed;					//タイトル上下移動の速さ
+	float title_float_amplitude;				//タイトル上下移動の振幅（揺れ幅）
+
 	static constexpr float logical_screen_width = 1280.0f; //ゲームの設計上の基本横幅
 	static constexpr float logical_screen_height = 720.0f; //ゲームの設計上の基本縦幅
+	static constexpr float default_title_float_speed = 2.5f;		//上下移動のデフォルト速度
+	static constexpr float default_title_float_amplitude = 10.0f;	//上下移動のデフォルト振幅
+	static constexpr float two_pi = DirectX::XM_2PI;				//2π（タイマーのオーバーフロー防止用）
 };
 
  
