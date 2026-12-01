@@ -43,10 +43,7 @@ void UIButton::Update(DirectX::XMFLOAT2 mouse_pos)
 			is_hovered = true;
 			image_size.x *= size_multiplier;
 			image_size.y *= size_multiplier;
-			if (Input::Instance().IsMouseTrigger(Input::mouse_left))
-			{
-				is_clicked = true;
-			}
+			if (Input::Instance().IsMouseTrigger(Input::mouse_left))is_clicked = true;
 		}
 	}
 	else image_size = save_size;
