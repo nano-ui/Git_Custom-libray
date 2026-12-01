@@ -9,6 +9,9 @@
 
 class sprite_batch;
 class Camera;
+class SkyBox;
+class Light;
+
 
 class SceneTitle : public Scene
 {
@@ -37,6 +40,9 @@ public:
 private:
 	std::unique_ptr<Camera> camera;				//カメラクラス
 	std::unique_ptr<sprite_batch> title_sprite;	//タイトルロゴ
+	std::unique_ptr<SkyBox> skybox;				//スカイボックスクラス
+	std::unique_ptr<Light> light;	//ライト管理
+
 	DirectX::XMFLOAT2 screen_size;				//ウィンドウサイズ
 	DirectX::XMFLOAT2 title_pos;				//タイトル位置
 	DirectX::XMFLOAT4 color;					//画像の色

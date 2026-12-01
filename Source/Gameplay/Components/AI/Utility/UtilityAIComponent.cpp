@@ -1,6 +1,5 @@
 #include "UtilityAIComponent.h"
 #include "Serialization\JsonSerializer.h"
-#include "Editor\Inspector\GuiInspector.h"
 #include "Engine\Core\Log\Log.h"
 
 #include <imgui.h>

@@ -104,22 +104,25 @@ sprite_batch::sprite_batch(
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 
 	//テクスチャの読み込み
-	ID3D11Resource* resource{};
-	hr = DirectX::CreateWICTextureFromFile(
+	Microsoft::WRL::ComPtr<ID3D11Resource> resource;
+	hr = DirectX::CreateWICTextureFromFileEx(
 		device,
 		filename,
-		&resource,
-		&shader_resource_view);
+		0,
+		D3D11_USAGE_DEFAULT,
+		D3D11_BIND_SHADER_RESOURCE,
+		0,
+		0,
+		DirectX::WIC_LOADER_FORCE_SRGB,
+		resource.GetAddressOf(),
+		shader_resource_view.GetAddressOf()
+	);
+	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 
-	resource->Release();
-
-	ID3D11Texture2D* texture2d{};
-	hr = resource->QueryInterface<ID3D11Texture2D>(&texture2d);
+	Microsoft::WRL::ComPtr<ID3D11Texture2D> texture2d;
+	hr = resource.As(&texture2d);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 	texture2d->GetDesc(&texture2d_desc);
-
-	texture2d->Release();
-
 }
 
 sprite_batch::~sprite_batch()

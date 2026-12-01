@@ -90,10 +90,10 @@ void DirectXDevice::CreateRenderTargetAndDepthStencil()
 	HRESULT hr{ S_OK };
 
 	//--------------------------------------
-	//レンダーターゲットビュー (RTV) の作成
-	//--------------------------------------
+		//レンダーターゲットビュー (RTV) の作成
+		//--------------------------------------
 
-	//バックバッファのテクスチャオブジェクトのアクセス権限を取得
+		//バックバッファのテクスチャオブジェクトのアクセス権限を取得
 	Microsoft::WRL::ComPtr<ID3D11Texture2D> back_buffer;
 
 	//スワップチェーンから実際に描画を行うためのテクスチャ（バックバッファ）を取得
@@ -103,9 +103,15 @@ void DirectXDevice::CreateRenderTargetAndDepthStencil()
 	);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 
+	//リニア色空間の描画結果を自動ガンマ補正(sRGB)して出力するためのRTV設定
+	D3D11_RENDER_TARGET_VIEW_DESC rtv_desc{};
+	rtv_desc.Format = DXGI_FORMAT_R8G8B8A8_UNORM_SRGB;
+	rtv_desc.ViewDimension = D3D11_RTV_DIMENSION_TEXTURE2D;
+	rtv_desc.Texture2D.MipSlice = 0;
+
 	//レンダーターゲットビューを作成 (back_bufferを描画先として設定)
 	hr = device_->CreateRenderTargetView(
-		back_buffer.Get(), NULL, render_target_view_.GetAddressOf()
+		back_buffer.Get(), &rtv_desc, render_target_view_.GetAddressOf()
 	);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 

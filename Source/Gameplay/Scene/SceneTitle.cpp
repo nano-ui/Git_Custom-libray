@@ -5,7 +5,9 @@
 #include "Engine\Graphics\Renderers\Graphics.h"
 #include "SceneLoading.h"
 #include "Engine\Core\misc.h"
+#include "Engine\Graphics\Resources\Light.h"
 #include "Engine/Camera/StandCamera.h"
+#include "Engine/Graphics/Shaders/SkyBox.h"
 #include <Engine\Core\MacroTracy.h>
 
 static constexpr float logical_screen_width = 1280.0f; //ゲームの設計上の基本横幅
@@ -34,6 +36,15 @@ void SceneTitle::Initialize()
 	//画像読み込み
 	ID3D11Device* device = Graphics::Instance().GetDevice();
 	title_sprite = std::make_unique<sprite_batch>(device, L"Data/Sprite/Title/Title.png", 1);
+	skybox = std::make_unique<SkyBox>();
+	skybox->Initialize(
+		Graphics::Instance().GetDevice(),
+		L"Data/Sprite/SkyTexture/skybox.dds",			//背景用のキューブマップテクスチャ
+		L"Data/Sprite/SkyTexture/diffuse_iem.dds",		//IBL用の拡散反射テクスチャ
+		L"Data/Sprite/SkyTexture/specular_pmrem.dds",	//IBL用の鏡面反射テクスチャ
+		L"Data/Sprite/SkyTexture/lut_ggx.dds"			//IBL用のルックアップテーブル
+	);
+	light = std::make_unique<Light>();
 
 	camera = std::make_unique<StandCamera>();
 	camera->Initialize();
@@ -42,8 +53,10 @@ void SceneTitle::Initialize()
 //終了化
 void SceneTitle::Finalize()
 {
-	if (title_sprite)title_sprite.reset();
+	if (title_sprite) title_sprite.reset();
+	light.reset();
 	camera.reset();
+	skybox.reset();
 }
 
 //更新処理
@@ -63,6 +76,12 @@ void SceneTitle::Update(float elapsed_time)
 		std::unique_ptr<SceneLoading> loading_scene = std::make_unique<SceneLoading>(std::move(game_scene));
 		SceneManager::Instance().ChangeScene(std::move(loading_scene));
 	}
+
+	DirectX::XMFLOAT4 init_light_dir = { -0.5f, -1.0f, 0.5f, 0.0f };
+	if (light)
+	{
+		light->SetDirection(init_light_dir);
+	}
 }
 
 //描画処理
@@ -72,35 +91,34 @@ void SceneTitle::Render(float elapsed_time)
 
 	ID3D11DeviceContext* context = Graphics::Instance().GetContext();
 	auto states = Graphics::Instance().GetPipelineStates();
-	context->OMSetDepthStencilState(states->GetDepthStenceilState(0).Get(), 1);
-	context->RSSetState(states->GetRasterizerState(2).Get());
 
+	// サンプラーステートの設定
 	context->PSSetSamplers(0, 1, states->GetSamplerState(0).GetAddressOf());
 	context->PSSetSamplers(1, 1, states->GetSamplerState(1).GetAddressOf());
 	context->PSSetSamplers(2, 1, states->GetSamplerState(2).GetAddressOf());
 
-	Graphics::Instance().UpdateSceneConstantBuffer({
-		camera->GetViewProjectionMatrix(),
-		{0.0f,-1.0f,1.0f,0.0f},
-		{camera->GetEye().x, camera->GetEye().y, camera->GetEye().z, 1.0f},
-		{1.0f,1.0f,1.0f,1.0f},
-		{0.2f,0.2f,0.2f,0.2f}
-		});
+	// シーン定数バッファの更新
+	scene_constants constants{};
+	constants.view_projection = camera->GetViewProjectionMatrix();
+	constants.light_direction = light->GetDirection();
+	constants.camera_position = camera->GetPosition();
+	constants.light_color = { 1.0f, 1.0f, 1.0f, 1.0f };
+	constants.ambient_color = { 1.0f, 1.0f, 1.0f, 1.0f };
+	Graphics::Instance().UpdateSceneConstantBuffer(constants);
 
-	context->RSSetState(states->GetRasterizerState(0).Get());
+	// スカイボックス描画（不透明・ブレンド無効）
+	const float blend_factor[4] = { 0.0f, 0.0f, 0.0f, 0.0f };
+	context->OMSetBlendState(states->GetBlendState(0).Get(), blend_factor, 0xFFFFFFFF);
+	skybox->BindIblTextures(context);
+	skybox->Render(context);
 
-	// 現在のビューポート（ウィンドウ／フルスクリーン）サイズを取得して描画サイズに反映
-	D3D11_VIEWPORT viewport{};
-	UINT num_viewports = 1;
-	context->RSGetViewports(&num_viewports, &viewport);
-	if (viewport.Width > 0.0f && viewport.Height > 0.0f)
-	{
-		screen_size.x = viewport.Width;
-		screen_size.y = viewport.Height;
-	}
-
+	// 2Dタイトルロゴ描画（アルファブレンド有効・深度テスト無効・背面カリング無効）
 	if (title_sprite)
 	{
+		context->OMSetBlendState(states->GetBlendState(1).Get(), blend_factor, 0xFFFFFFFF);
+		context->OMSetDepthStencilState(states->GetDepthStenceilState(0).Get(), 0);
+		context->RSSetState(states->GetRasterizerState(2).Get());
+
 		title_sprite->begin(context);
 		title_sprite->render(
 			context,
@@ -111,8 +129,9 @@ void SceneTitle::Render(float elapsed_time)
 		);
 		title_sprite->end(context);
 	}
+
 #ifdef USE_IMGUI
-	//RenderGui();
+	RenderGui();
 #endif // USE_IMGUI
 }
 

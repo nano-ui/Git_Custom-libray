@@ -16,17 +16,17 @@ float4 main(VS_OUT pin) : SV_TARGET
     color.rgb = pow(color.rgb, GAMMA);
         
 #endif
-    return float4(color.rgb, alpha) * pin.color;
+    //return float4(color.rgb, alpha) * pin.color;
     
-    //return color_map.Sample(
-    //point_sumpler_state,
-    //pin.texcoord) * pin.color;
-    //const float2 center = float2(1280 / 2, 720 / 2);
-    //float distance = length(center - pin.position.xy);
-    //if (distance > 200)
-    //    return 1;
-    //else
-    //    return float4(1, 0, 0, 1);
+    return color_map.Sample(
+    point_sumpler_state,
+    pin.texcoord) * pin.color;
+    const float2 center = float2(1280 / 2, 720 / 2);
+    float distance = length(center - pin.position.xy);
+    if (distance > 200)
+        return 1;
+    else
+        return float4(1, 0, 0, 1);
     
     
   } 

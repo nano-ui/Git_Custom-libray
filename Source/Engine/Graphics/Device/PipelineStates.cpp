@@ -125,7 +125,7 @@ void PipelineStates::Initialize()
 	//アルファブレンド (INDEX : 1)
 	D3D11_BLEND_DESC blend_desc_alpa = blend_desc_disabled;
 	blend_desc_alpa.RenderTarget[0].BlendEnable = TRUE;						//ブレンド有効
-	blend_desc_alpa.RenderTarget[0].SrcBlend = D3D11_BLEND_INV_SRC_ALPHA;	//新しい色のアルファ値を使用
+	blend_desc_alpa.RenderTarget[0].SrcBlend = D3D11_BLEND_SRC_ALPHA;		//新しい色のアルファ値を使用
 	blend_desc_alpa.RenderTarget[0].DestBlend = D3D11_BLEND_INV_SRC_ALPHA;	//既に描画されている色の (1 - アルファ値) を使用
 	blend_desc_alpa.RenderTarget[0].BlendOp = D3D11_BLEND_OP_ADD;
 	blend_desc_alpa.RenderTarget[0].SrcBlendAlpha = D3D11_BLEND_ONE;
