@@ -15,6 +15,7 @@ Graphics& Graphics::Instance()
 bool Graphics::Initialize(HWND window_handle)
 {
     BS_PROFILE_FUNCTION();
+    hwnd = window_handle;
 
     //デバイスを作成
     directx_device = std::make_unique<DirectXDevice>(window_handle);

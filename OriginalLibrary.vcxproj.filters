@@ -582,6 +582,9 @@
     <ClCompile Include="Source\Gameplay\Components\Combat\CombatComponent.cpp">
       <Filter>Source\Gameplay\Components\Combat</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Engine\UI\UIButton.cpp">
+      <Filter>Source\Engine\UI\UIButton</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1150,6 +1153,9 @@
     </ClInclude>
     <ClInclude Include="Source\Gameplay\Components\Combat\CombatComponent.h">
       <Filter>Source\Gameplay\Components\Combat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Engine\UI\UIButton.h">
+      <Filter>Source\Engine\UI\UIButton</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1874,6 +1880,12 @@
     </Filter>
     <Filter Include="Source\Gameplay\Components\Combat">
       <UniqueIdentifier>{0a72c8e2-d247-453e-829a-cbefd7c7a93e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Engine\UI">
+      <UniqueIdentifier>{37d0c482-0595-446e-b3ee-f7d0bf971c62}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Engine\UI\UIButton">
+      <UniqueIdentifier>{5df36305-25e1-4fca-b0c4-27604ad14fc7}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

@@ -123,6 +123,9 @@ sprite_batch::sprite_batch(
 	hr = resource.As(&texture2d);
 	_ASSERT_EXPR(SUCCEEDED(hr), hr_trace(hr));
 	texture2d->GetDesc(&texture2d_desc);
+
+	logical_size = { 0.0f,0.0f };
+	is_active = false;
 }
 
 sprite_batch::~sprite_batch()
@@ -142,6 +145,24 @@ void sprite_batch::render(ID3D11DeviceContext* immediate_context,
 	D3D11_VIEWPORT viewport{};
 	UINT num_viewport{ 1 };
 	immediate_context->RSGetViewports(&num_viewport, &viewport);
+
+
+	if (is_active && logical_size.x > 0.0f && logical_size.y > 0.0f)
+	{
+		//比率の統一
+		float scale_x = viewport.Width / logical_size.x;
+		float scale_y = viewport.Height / logical_size.y;
+		float scale = (std::min)(scale_x, scale_y);
+		//中央寄せ
+		DirectX::XMFLOAT2 offset = { 0.0f,0.0f };
+		offset.x = (viewport.Width - logical_size.x * scale) * 0.5f;
+		offset.y = (viewport.Height - logical_size.y * scale) * 0.5f;
+		//共通化
+		dw *= scale;
+		dh *= scale;
+		dx = offset.x + dx * scale;
+		dy = offset.y + dy * scale;
+	}
 
 	//短形の各頂点座標を計算
 	//		(x0, y0)*----* (x1, y1)  
@@ -335,4 +356,11 @@ void sprite_batch::end(ID3D11DeviceContext* immediate_context)
 	immediate_context->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
 	immediate_context->IASetInputLayout(input_layout.Get());
 	immediate_context->Draw(static_cast<UINT>(vertex_count), 0);
+}
+
+//基準解像度の設定
+void sprite_batch::SetLogicalSize(DirectX::XMFLOAT2 size)
+{
+	logical_size = size;
+	is_active = true;
 }

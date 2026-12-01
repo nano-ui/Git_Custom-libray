@@ -1,6 +1,8 @@
 #include "ConvertUtility.h"
 #include "Engine\Core\Log\Log.h"
 
+#include <Windows.h>
+
 //NDC座標に変換
 DirectX::XMFLOAT2 ConvertUtility::ConvertNDC(float width, float height, DirectX::XMFLOAT2 target_pos)
 {
@@ -22,4 +24,39 @@ DirectX::XMFLOAT2 ConvertUtility::ConvertNDC(float width, float height, DirectX:
 	ndc.y = 1.0f - ratio.y;
 
 	return ndc;
+}
+
+//論理座標に変換
+DirectX::XMFLOAT2 ConvertUtility::ConvertScreenToLogical(
+	DirectX::XMFLOAT2 screen_pos,
+	DirectX::XMFLOAT2 screen_size,
+	DirectX::XMFLOAT2 logical_size,
+	HWND__* hwnd)
+{
+	//スクリーン座標からクライアント座標への変換
+	POINT point = { static_cast<LONG>(screen_pos.x),static_cast<LONG>(screen_pos.y) };
+	if (!ScreenToClient(hwnd, &point))
+	{
+		LOG_WARNING({ u8"取得" }, u8"hwndがnullptrでした");
+		return screen_pos;
+	}
+
+	//倍率 (scale) と余白 (offset) の計算
+	if (logical_size.x > 0.0f && logical_size.y > 0.0f && screen_size.x > 0.0f && screen_size.y > 0.0f)
+	{
+		//比率の統一
+		float scale_x = screen_size.x / logical_size.x;
+		float scale_y = screen_size.y / logical_size.y;
+		float scale = (std::min)(scale_x, scale_y);
+		//中央寄せ
+		DirectX::XMFLOAT2 offset = { 0.0f,0.0f };
+		offset.x = (screen_size.x - logical_size.x * scale) * 0.5f;
+		offset.y = (screen_size.y - logical_size.y * scale) * 0.5f;
+		//クライアント座標から論理座標への逆算
+		DirectX::XMFLOAT2 result_pos = { 0.0f,0.0f };
+		result_pos.x = (static_cast<float>(point.x) - offset.x) / scale;
+		result_pos.y = (static_cast<float>(point.y) - offset.y) / scale;
+		return result_pos;
+	}
+	else return screen_pos;
 }

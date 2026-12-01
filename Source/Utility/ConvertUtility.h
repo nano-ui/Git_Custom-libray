@@ -4,11 +4,16 @@
 #include <DirectXMath.h>
 #include <algorithm>
 
+struct HWND__;
+
 class ConvertUtility
 {
 public:
 	//NDC座標に変換
 	 static DirectX::XMFLOAT2 ConvertNDC(float width, float height, DirectX::XMFLOAT2 target_pos);
+
+	 //論理座標に変換
+	 static DirectX::XMFLOAT2 ConvertScreenToLogical(DirectX::XMFLOAT2 screen_pos, DirectX::XMFLOAT2 screen_size, DirectX::XMFLOAT2 logical_size, HWND__* hwnd);
 
 	 //0.0f～1.0fの間に変換
 	 template<typename T>
@@ -17,9 +22,9 @@ public:
 		 float value = static_cast<float>(current_value);
 		 float max_val = static_cast<float>(max_value);
 		 float min_val = static_cast<float>(min_value);
-		 if (max_val <= min_val)
+		 if (max_val < min_val)
 		 {
-			 LOG_WARNING({ u8"設定" }, u8"最大値が最小値以下です。(最大値:%f 最小値:%f)", max_val, min_val);
+			 LOG_WARNING({ u8"設定" }, u8"最大値が最小値未満です。(最大値:%f 最小値:%f)", max_val, min_val);
 			 return 0.0f;
 		 }
 		 float ratio = (value - min_val) / (max_val - min_val);
@@ -32,9 +37,9 @@ public:
 	 {
 		 float max_val = static_cast<float>(max_value);
 		 float min_val = static_cast<float>(min_value);
-		 if (max_val <= min_val)
+		 if (max_val < min_val)
 		 {
-			 LOG_WARNING({ u8"設定" }, u8"最大値が最小値以下です。(最大値:%f 最小値:%f)", max_val, min_val);
+			 LOG_WARNING({ u8"設定" }, u8"最大値が最小値未満です。(最大値:%f 最小値:%f)", max_val, min_val);
 			 return 0.0f;
 		 }
 		 return 1.0f - ConvertNormalized(current_value, min_value, max_value);

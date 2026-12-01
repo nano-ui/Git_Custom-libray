@@ -3,23 +3,26 @@
 #include "SceneGame.h"
 #include "Engine\Graphics\Renderers\sprite_batch.h"
 #include "Engine\Graphics\Renderers\Graphics.h"
+#include "Engine\UI\UIButton.h"
 #include "SceneLoading.h"
 #include "Engine\Core\misc.h"
+#include "Engine\Core\Input.h"
 #include "Engine\Graphics\Resources\Light.h"
 #include "Engine/Camera/StandCamera.h"
 #include "Engine/Graphics/Shaders/SkyBox.h"
-#include <Engine\Core\MacroTracy.h>
+#include "Utility\ConvertUtility.h"
 
-static constexpr float logical_screen_width = 1280.0f; //ゲームの設計上の基本横幅
-static constexpr float logical_screen_height = 720.0f; //ゲームの設計上の基本縦幅
+#include <Engine\Core\MacroTracy.h>
 
 //コンストラクタ
 SceneTitle::SceneTitle()
 {
-	screen_size.x = 1280.0f;
-	screen_size.y = 720.0f;
-	title_pos.x = 0.0f;
-	title_pos.y = 0.0f;
+	screen_size.x = 1000.0f;
+	screen_size.y = 350.0f;
+	title_pos.x = 150.0f;
+	title_pos.y = 15.0f;
+	logo_size = { 300.0f,150.0f };
+	logo_pos = { 500.0f,350.0f };
 	color = { 1.0f,1.0f,1.0f,1.0f };
 	angle = 0.0f;
 }
@@ -36,6 +39,13 @@ void SceneTitle::Initialize()
 	//画像読み込み
 	ID3D11Device* device = Graphics::Instance().GetDevice();
 	title_sprite = std::make_unique<sprite_batch>(device, L"Data/Sprite/Title/Title.png", 1);
+	title_sprite->SetLogicalSize({ logical_screen_width,logical_screen_height });
+	ui_button = std::make_shared<UIButton>();
+	ui_button->SetLogicalSize({ logical_screen_width,logical_screen_height });
+	ui_button->SetPosition(logo_pos);
+	ui_button->SetSize(logo_size);
+	ui_button->SetSizeMultiplier(1.1f);
+	ui_button->Initialize(device, L"Data/Sprite/UI/StartLogo.png");
 	skybox = std::make_unique<SkyBox>();
 	skybox->Initialize(
 		Graphics::Instance().GetDevice(),
@@ -62,15 +72,12 @@ void SceneTitle::Finalize()
 //更新処理
 void SceneTitle::Update(float elapsed_time)
 {
-	//画面スケール補正とデバッグUIの更新
-	Scene::ImGuiScaleCorrection();
-
 	if (camera)
 	{
 		camera->Update(elapsed_time);
 	}
 
-	if (GetAsyncKeyState('Z') & 0x8000)
+	if (GetAsyncKeyState('Z') & 0x8000 || ui_button->GetClickedFlag())
 	{
 		std::unique_ptr<SceneGame> game_scene = std::make_unique<SceneGame>();
 		std::unique_ptr<SceneLoading> loading_scene = std::make_unique<SceneLoading>(std::move(game_scene));
@@ -82,6 +89,12 @@ void SceneTitle::Update(float elapsed_time)
 	{
 		light->SetDirection(init_light_dir);
 	}
+	DirectX::XMFLOAT2 mouse_pos = ConvertUtility::ConvertScreenToLogical(
+		{Input::Instance().GetMousePosX(),Input::Instance().GetMousePosY()},
+		{static_cast<float>(Graphics::Instance().GetCurrentWidth()),static_cast<float>(Graphics::Instance().GetCurrentHeight())},
+		{ logical_screen_width,logical_screen_height },
+		Graphics::Instance().GetHwnd());
+	ui_button->Update(mouse_pos);
 }
 
 //描画処理
@@ -128,7 +141,11 @@ void SceneTitle::Render(float elapsed_time)
 			angle
 		);
 		title_sprite->end(context);
+
+		ui_button->Render(context);
 	}
+
+
 
 #ifdef USE_IMGUI
 	RenderGui();
@@ -147,7 +164,11 @@ void SceneTitle::RenderGui()
 			ImGui::DragFloat2("Size", &screen_size.x, 0.1f);
 			ImGui::ColorEdit4("TitleColor", &color.x);
 			ImGui::SliderFloat("Angle", &angle, 0.0f, 360.0f);
+
+			ImGui::DragFloat2(u8"スタートロゴ座標", &logo_pos.x, 0.1f);
+			ImGui::DragFloat2(u8"スタートロゴサイズ", &logo_size.x, 0.1f);
 		}
+		ui_button->RenderGui();
 	}
 	if (camera)
 	{

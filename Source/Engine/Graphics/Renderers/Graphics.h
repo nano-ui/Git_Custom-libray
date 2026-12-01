@@ -68,6 +68,8 @@ public:
 	framebuffer* GetShadowFramebuffer() const { return shadow_framebuffer.get(); }
 	ID3D11SamplerState* GetShadowSamplerState() const { return shadow_sampler_state.Get(); }
 
+	HWND GetHwnd()const { return hwnd; }
+
 private:
 	Graphics() = default;
 	~Graphics() = default;
@@ -83,5 +85,6 @@ private:
 	UINT current_height = SCREEN_HEIGHT;
 	std::unique_ptr<framebuffer> shadow_framebuffer;
 	Microsoft::WRL::ComPtr<ID3D11SamplerState> shadow_sampler_state;
+	HWND hwnd = nullptr;
 };
 

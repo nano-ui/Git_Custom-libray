@@ -23,6 +23,8 @@ private:
 
 	const size_t max_vertices;
 	std::vector<vertex> vertices;
+	DirectX::XMFLOAT2 logical_size;
+	bool is_active;
 
 public:
 	sprite_batch(
@@ -53,6 +55,9 @@ public:
 
 	void begin(ID3D11DeviceContext* immediate_context);
 	void end(ID3D11DeviceContext* immediate_context);
+
+	//基準解像度の設定
+	void SetLogicalSize(DirectX::XMFLOAT2 size);
 };
 
 //頂点フォーマット
