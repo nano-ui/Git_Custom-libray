@@ -258,7 +258,7 @@ ActionCategory StateMachineComponent::GetCurrentActionCategory() const
 {
 	BS_PROFILE_FUNCTION();
 
-	// 1. 現在アクティブなノードID（ステートまたはBTのActionノード）をランタイムノード一覧から検索
+	//現在アクティブなノードID（ステートまたはBTのActionノード）をランタイムノード一覧から検索
 	for (size_t i = 0; i < runtime_nodes.size(); i++)
 	{
 		if (runtime_nodes[i].id == current_node_id)
@@ -267,7 +267,7 @@ ActionCategory StateMachineComponent::GetCurrentActionCategory() const
 		}
 	}
 
-	// 2. 該当ノードが見つからない場合は警告を出力し、ステートマシンシミュレータ側の値を返す
+	//該当ノードが見つからない場合は警告を出力し、ステートマシンシミュレータ側の値を返す
 	if (state_graph_simulator)
 	{
 		return state_graph_simulator->GetCurrentActionCategory();

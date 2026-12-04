@@ -26,6 +26,8 @@
 #include <filesystem>
 #include <Engine\Core\MacroTracy.h>
 #include <Engine\Core\Input.h>
+#include "SceneLoading.h"
+#include "SceneTitle.h"
 
 static constexpr int key_pause = VK_SPACE;
 
@@ -187,7 +189,14 @@ void SceneGame::Update(float elapsed_time)
 		AnimationManager::Instance().Update();
 	}
 	if (collision_manager)collision_manager->ExecuteCollision();
-}
+
+	if (GetAsyncKeyState('Z') & 0x8000)
+	{
+		std::unique_ptr<SceneTitle> title_scene = std::make_unique<SceneTitle>();
+		std::unique_ptr<SceneLoading> loading_scene = std::make_unique<SceneLoading>(std::move(title_scene));
+		SceneManager::Instance().ChangeScene(std::move(loading_scene));
+	}
+} 
 
 //•`‰æˆ—
 void SceneGame::Render(float elapsed_time)

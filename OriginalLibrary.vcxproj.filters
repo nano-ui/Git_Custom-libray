@@ -96,9 +96,6 @@
     <ClCompile Include="Source\Gameplay\Scene\Scene.cpp">
       <Filter>Source\Gameplay\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Gameplay\GameObjects\Character\Character.cpp">
-      <Filter>Source\Gameplay\GameObjects\Character</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Gameplay\GameObjects\Object\Stage.cpp">
       <Filter>Source\Gameplay\GameObjects\Object</Filter>
     </ClCompile>
@@ -584,6 +581,9 @@
     </ClCompile>
     <ClCompile Include="Source\Engine\UI\UIButton.cpp">
       <Filter>Source\Engine\UI\UIButton</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Gameplay\GameObjects\Character\Character.cpp">
+      <Filter>Source\Gameplay\GameObjects\Character\Player</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
