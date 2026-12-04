@@ -8,7 +8,7 @@ namespace EditorGraph
 	{
 	public:
 		//コンストラクタ
-		GraphDocumentBase(GraphType type, AssetId id = InvalidAssetId)
+		GraphDocumentBase(const GraphType type, const AssetId id = InvalidAssetId)
 		{
 			graph_type = type;
 			asset_id = id;
@@ -24,11 +24,12 @@ namespace EditorGraph
 			editor_layout.clear();
 		}
 
+	public:
 		//アセットIDの取得
 		AssetId GetAssetId()const { return asset_id; }
 
 		//アセットIDの設定
-		AssetId SetAseetId(AssetId id) { asset_id = id; }
+		void SetAseetId(AssetId id) { asset_id = id; }
 
 		//グラフの種類の取得
 		GraphType GetGraphType()const { return graph_type; }
@@ -36,7 +37,7 @@ namespace EditorGraph
 		//グラフの種類の設定
 		void SetGraphType(GraphType type) { graph_type = type; }
 
-		//レイアウトマップ全体の取得
+		//レイアウトマップ全体の取得(読み取り専用)
 		const EditorLayout& GetEditorLayout() const { return editor_layout; }
 
 		//レイアウトマップ全体の取得
@@ -48,18 +49,19 @@ namespace EditorGraph
 		//指定ノードのレイアウト情報を削除
 		void RemoveNodeLayout(NodeId node_id) { editor_layout.erase(node_id); }
 
+	public:
 		//指定ノードのレイアウト情報を検索
 		NodeLayout* FindNodeLayout(NodeId node_id)
 		{
 			auto it = editor_layout.find(node_id);
-			return (it == editor_layout.end()) ? &it->second : nullptr;
+			return (it != editor_layout.end()) ? &it->second : nullptr;
 		}
 
-		//指定ノードのレイアウト情報を検索
+		//指定ノードのレイアウト情報を検索(読み取り専用)
 		const NodeLayout* FindNodeLayout(NodeId node_id)const
 		{
 			auto it = editor_layout.find(node_id);
-			return (it == editor_layout.end()) ? &it->second : nullptr;
+			return (it != editor_layout.end()) ? &it->second : nullptr;
 		}
 
 	private:
