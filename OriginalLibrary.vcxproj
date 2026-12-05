@@ -256,6 +256,7 @@
     <ClCompile Include="Source\Editor\Preview\ModelPreviewWindow.cpp" />
     <ClCompile Include="Source\Editor\Preview\ScenePreviewWindow.cpp" />
     <ClCompile Include="Source\Editor\Sequence\AnimationSequencerEditor.cpp" />
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument.cpp" />
     <ClCompile Include="Source\Editor\StateMachineEditor\StateCanvasInteractionHandler.cpp" />
     <ClCompile Include="Source\Editor\StateMachineEditor\StateGraphCameraController.cpp" />
@@ -434,6 +435,8 @@
     <ClInclude Include="Source\Editor\Preview\ScenePreviewWindow.h" />
     <ClInclude Include="Source\Editor\Sequence\AnimationSequencerEditor.h" />
     <ClInclude Include="Source\Editor\Sequence\SequenceSceneBace.h" />
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.h" />
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphDocumentBase.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument.h" />

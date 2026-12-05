@@ -588,6 +588,9 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument.cpp">
       <Filter>Source\Editor\StateMachineBehavior\Data\StateMachineDocument</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1171,6 +1174,12 @@
     </ClInclude>
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineTypes.h">
       <Filter>Source\Editor\StateMachineBehavior\Data\StateMachineDocument\StateMachineTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument\BehaviorTreeTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1919,6 +1928,12 @@
     </Filter>
     <Filter Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument\StateMachineTypes">
       <UniqueIdentifier>{d6302f6c-06c4-4c86-b2b7-d907e63a80ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument">
+      <UniqueIdentifier>{0ff3d836-27da-46ee-9cea-831373d45a2c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument\BehaviorTreeTypes">
+      <UniqueIdentifier>{ff92a615-2a26-4982-b1bc-00e3f8a7ec77}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

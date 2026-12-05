@@ -1,5 +1,6 @@
 #pragma once
 #include "GraphDocumentBase.h"
+#include <vector>
 
 namespace EditorGraph
 {
@@ -66,7 +67,7 @@ namespace EditorGraph
 		}
 	};
 
-	using BehaviorNodeList = std::vector<BehaviorNodeData>;						//ビヘイビアノード配列
-	using BehaviorLinkList = std::vector<BehaviorLinkData>;						//ビヘイビアリンク配列
 	using BehaviorLinkVariant = std::variant<OrderLinkData, WeightLinkData>;	//リンクの統合型
+	using BehaviorNodeList = std::vector<BehaviorNodeData>;						//ビヘイビアノード配列
+	using BehaviorLinkList = std::vector<BehaviorLinkVariant>;					//ビヘイビアリンク配列
 }

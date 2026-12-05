@@ -23,7 +23,7 @@ namespace EditorGraph
 		//遷移ノードの追加
 		void AddTransition(const TransitionData& transition);
 
-		//入退出ノードノードの設定
+		//入退出ノードの設定
 		void SetLayerEntryExit(NodeId parent_id, const LayerEntryExit& layer_entry_exit);
 
 		//指定階層にアクションを追加
