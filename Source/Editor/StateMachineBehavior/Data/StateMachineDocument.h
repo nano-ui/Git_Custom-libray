@@ -26,6 +26,9 @@ namespace EditorGraph
 		//入退出ノードノードの設定
 		void SetLayerEntryExit(NodeId parent_id, const LayerEntryExit& layer_entry_exit);
 
+		//指定階層にアクションを追加
+		void AddActionNode(NodeId parent_id, const ActionNodeData& action);
+
 	public:
 		//対象のステート情報を取得
 		StateData* FindState(const NodeId target_node_id);
@@ -45,12 +48,27 @@ namespace EditorGraph
 		//対象の入退出情報を取得(読み取り専用)
 		const LayerEntryExit* FindLayerEntryExit(const NodeId target_parent_id)const;
 
+		//対象のアクション情報を取得
+		ActionNodeData* FindActionNode(const NodeId target_id);
+
+		//対象のアクション情報を取得(読み取り専用)
+		const ActionNodeData* FindActionNode(const NodeId target_id)const;
+
+		//指定階層のアクション配列を取得
+		ActionNodeList* FindLayerActions(const NodeId parent_id);
+
+		//指定階層のアクション配列を取得(読み取り専用)
+		const ActionNodeList* FindLayerActions(const NodeId parent_id)const;
+
 	public:
 		//対象ステートと関連する要素を削除
 		void RemoveState(const NodeId target_node_id);
 
 		//対象の遷移情報を削除
 		void RemoveTransition(const LinkId target_link_id);
+
+		//対象のアクションノードと関連する要素を削除
+		void RemoveActionNode(NodeId target_node_id);
 
 	private:
 		//子階層から遡って削除
@@ -63,9 +81,13 @@ namespace EditorGraph
 		//全科層の遷移リンク一覧を取得
 		const TransitionList& GetTransitions()const { return transitions; }
 
+		//アクションノードの辞書を取得
+		const LayerActionMap& GetActionMap()const { return action_map; }
+
 	private:
 		StateList states;			//全階層のステート一覧
 		TransitionList transitions;	//全階層の遷移リンク一覧
-		LayerEntryMap layer_entries;//入退出ノードIDのマップ
+		LayerEntryMap layer_entries;//入退出ノードIDの辞書
+		LayerActionMap action_map;	//アクションノードの辞書
 	};
 }

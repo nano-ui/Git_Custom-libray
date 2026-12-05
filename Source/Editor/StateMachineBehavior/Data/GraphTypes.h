@@ -42,5 +42,20 @@ namespace EditorGraph
 		}
 	};
 
+	//アクションノード情報
+	struct ActionNodeData
+	{
+		NodeId id;			//ノードID
+		std::string type;	//ノードの種類名
+		ParamMap params;	//パラメータマップ
+
+		ActionNodeData()
+		{
+			id = InvalidNodeId;
+			type = "";
+			params = {};
+		}
+	};
+
 	using EditorLayout = std::unordered_map<NodeId, NodeLayout>;	//ノードIDをキーとしたレイアウト情報マップ
 }

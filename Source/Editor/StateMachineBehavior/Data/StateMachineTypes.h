@@ -50,6 +50,8 @@ namespace EditorGraph
 			exit_node_id = InvalidNodeId;
 		}
 	};
+	using ActionNodeList = std::vector<ActionNodeData>;					//アクションノード配列
+	using LayerActionMap = std::unordered_map<NodeId, ActionNodeList>;	//階層アクションマップ
 	using StateList = std::vector<StateData>;							//ステート配列
 	using TransitionList = std::vector<TransitionData>;					//遷移配列
 	using LayerEntryMap = std::unordered_map<NodeId, LayerEntryExit>;	//階層マップ
