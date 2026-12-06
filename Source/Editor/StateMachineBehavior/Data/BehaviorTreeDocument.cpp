@@ -137,7 +137,8 @@ void EditorGraph::BehaviorTreeDocument::RemoveNodeRecursive(const NodeId target_
 			return std::visit([target_node_id](const auto& data) 
 				{
 					return data.parent_node_id == target_node_id || data.child_node_id == target_node_id; 
-				}, link);
+				}, link
+			);
 		}
 	);
 	RemoveNodeLayout(target_node_id);
