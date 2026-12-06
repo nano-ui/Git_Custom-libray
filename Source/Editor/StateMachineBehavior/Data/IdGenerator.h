@@ -1,5 +1,4 @@
 #pragma once
-#include "GraphTypes.h"
 #include <cstdint>
 
 namespace EditorGraph

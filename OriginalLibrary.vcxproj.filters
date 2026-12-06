@@ -591,6 +591,15 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.cpp">
       <Filter>Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\IdGenerator.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\IdGenerator</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\GraphIdGenerator.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\IdGenerator\GraphIdGenerator</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1180,6 +1189,18 @@
     </ClInclude>
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.h">
       <Filter>Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument\ConditionGraphTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\IdGenerator.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\IdGenerator</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphIdGenerator.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\IdGenerator\GraphIdGenerator</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1934,6 +1955,18 @@
     </Filter>
     <Filter Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument\BehaviorTreeTypes">
       <UniqueIdentifier>{ff92a615-2a26-4982-b1bc-00e3f8a7ec77}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument">
+      <UniqueIdentifier>{650411c9-6380-424c-95e5-b9b81f848c4c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument\ConditionGraphTypes">
+      <UniqueIdentifier>{41528ad4-3fbe-43db-a32b-d3dfb9e3cfa2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\IdGenerator">
+      <UniqueIdentifier>{4681dbc1-257a-4d60-9857-7a228fc2fe82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\IdGenerator\GraphIdGenerator">
+      <UniqueIdentifier>{003c9a3c-a163-4eea-ba4a-4d966e90f808}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

@@ -1,4 +1,5 @@
 #include "IdGenerator.h"
+#include "GraphTypes.h"
 #include <algorithm>
 
 //コンストラクタ
