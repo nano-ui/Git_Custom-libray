@@ -2,6 +2,7 @@
 #include "Engine\Core\Log\Log.h"
 
 #include <algorithm>
+#include "ConditionGraphDocument.h"
 
 //コンストラクタ
 EditorGraph::BehaviorTreeDocument::BehaviorTreeDocument(AssetId id)
