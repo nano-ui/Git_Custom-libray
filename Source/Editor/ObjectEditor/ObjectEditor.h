@@ -51,9 +51,6 @@ private:
 	//クラス適用UI描画
 	void DrawClassApplySection();
 
-	//選択されたクラスへの置き換え処理
-	void ApplySelectedClassToObject();
-
 	//オブジェクトパラメータ編集UI描画
 	void DrawRightPane();
 

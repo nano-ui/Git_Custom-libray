@@ -260,6 +260,7 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\GraphIdGenerator.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\IdGenerator.cpp" />
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\NodeCatalog.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument.cpp" />
     <ClCompile Include="Source\Editor\StateMachineEditor\StateCanvasInteractionHandler.cpp" />
     <ClCompile Include="Source\Editor\StateMachineEditor\StateGraphCameraController.cpp" />
@@ -446,6 +447,8 @@
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphIdGenerator.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\IdGenerator.h" />
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\NodeCatalog.h" />
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\NodeCatalogTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineEditor\StateCanvasInteractionHandler.h" />
