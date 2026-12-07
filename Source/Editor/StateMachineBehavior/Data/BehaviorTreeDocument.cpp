@@ -2,7 +2,6 @@
 #include "Engine\Core\Log\Log.h"
 
 #include <algorithm>
-#include "ConditionGraphDocument.h"
 
 //コンストラクタ
 EditorGraph::BehaviorTreeDocument::BehaviorTreeDocument(AssetId id)
@@ -26,32 +25,67 @@ void EditorGraph::BehaviorTreeDocument::Reset()
 //ノード追加
 void EditorGraph::BehaviorTreeDocument::AddNode(const BehaviorNodeData& node)
 {
+	if (node.id == InvalidNodeId)
+	{
+		LOG_WARNING({ u8"追加" }, u8"無効なノードIDが設定されています(ID:%zu)", node.id);
+		return;
+	}
+	if (FindBehaviorNodeData(node.id))
+	{
+		LOG_WARNING({ u8"追加" }, u8"ノードIDが重複しています(ID:%zu)", node.id);
+		return;
+	}
 	nodes.push_back(node);
+	GetGraphIdGenerator().SyncMaxNodeId(node.id);
 }
 
 //リンク追加
 void EditorGraph::BehaviorTreeDocument::AddLink(const BehaviorLinkVariant& link)
 {
+	LinkId id = std::visit([](const auto& data) {return data.id; }, link);
+	if (id == InvalidLinkId)
+	{
+		LOG_WARNING({ u8"追加" }, u8"無効なリンクIDが設定されています(ID:%zu)", id);
+		return;
+	}
+	if (FindBehaviorLinkData(id))
+	{
+		LOG_WARNING({ u8"追加" }, u8"リンクIDが重複しています(ID:%zu)", id);
+		return;
+	}
 	links.push_back(link);
+	GetGraphIdGenerator().SyncMaxLinkId(id);
 }
 
 //ビヘイビアノードを検索
 EditorGraph::BehaviorNodeData* EditorGraph::BehaviorTreeDocument::FindBehaviorNodeData(const NodeId target_node_id)
 {
+	if (target_node_id == InvalidNodeId)
+	{
+		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", target_node_id);
+		return nullptr;
+	}
 	for (size_t node = 0; node < nodes.size(); ++node)
 	{
 		if (nodes[node].id == target_node_id)return &nodes[node];
 	}
+	LOG_WARNING({ u8"検索" }, u8"対象のノードIDが見つかりませんでした(ID:%zu)", target_node_id);
 	return nullptr;
 }
 
 //ビヘイビアノードを検索(読み取り専用)
 const EditorGraph::BehaviorNodeData* EditorGraph::BehaviorTreeDocument::FindBehaviorNodeData(const NodeId target_node_id) const
 {
+	if (target_node_id == InvalidNodeId)
+	{
+		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", target_node_id);
+		return nullptr;
+	}
 	for (size_t node = 0; node < nodes.size(); ++node)
 	{
 		if (nodes[node].id == target_node_id)return &nodes[node];
 	}
+	LOG_WARNING({ u8"検索" }, u8"対象のノードIDが見つかりませんでした(ID:%zu)", target_node_id);
 	return nullptr;
 }
 
@@ -61,6 +95,7 @@ EditorGraph::BehaviorLinkVariant* EditorGraph::BehaviorTreeDocument::FindBehavio
 	for (size_t link = 0; link < links.size(); ++link)
 	{
 		LinkId id = std::visit([](const auto& data) {return data.id; }, links[link]);
+		if (id == InvalidLinkId)continue;
 		if (id == target_link_id)return &links[link];
 	}
 	return nullptr;
@@ -72,6 +107,7 @@ const EditorGraph::BehaviorLinkVariant* EditorGraph::BehaviorTreeDocument::FindB
 	for (size_t link = 0; link < links.size(); ++link)
 	{
 		LinkId id = std::visit([](const auto& data) {return data.id; }, links[link]);
+		if (id == InvalidLinkId)continue;
 		if (id == target_link_id)return &links[link];
 	}
 	return nullptr;
@@ -154,7 +190,13 @@ EditorGraph::NodeId EditorGraph::BehaviorTreeDocument::GetRootNodeId() const
 //ルートノードの設定
 void EditorGraph::BehaviorTreeDocument::SetRootNodeId(const NodeId node_id)
 {
+	if (node_id == InvalidNodeId)
+	{
+		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", node_id);
+		return;
+	}
 	root_node_id = node_id;
+	GetGraphIdGenerator().SyncMaxNodeId(node_id);
 }
 
 //ビヘイビアノード配列を取得

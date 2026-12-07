@@ -24,13 +24,35 @@ void EditorGraph::ConditionGraphDocument::Reset()
 //ノードを追加
 void EditorGraph::ConditionGraphDocument::AddNode(const ConditionNodeData& node)
 {
+	if (node.id == InvalidNodeId)
+	{
+		LOG_WARNING({ u8"追加" }, u8"無効なノードIDが設定されています(ID:%zu)", node.id);
+		return;
+	}
+	if (FindConditionNodeData(node.id))
+	{
+		LOG_WARNING({ u8"追加" }, u8"設定したノードIDが重複しています(ID:%zu)", node.id);
+		return;
+	}
 	node_list.push_back(node);
+	GetGraphIdGenerator().SyncMaxNodeId(node.id);
 }
 
 //リンクを追加
 void EditorGraph::ConditionGraphDocument::AddLink(const ConditionLinkData& link)
 {
+	if (link.id == InvalidLinkId)
+	{
+		LOG_WARNING({ u8"追加" }, u8"無効なリンクIDが設定されています(ID:%zu)", link.id);
+		return;
+	}
+	if (FindConditionLinkData(link.id))
+	{
+		LOG_WARNING({ u8"追加" }, u8"設定したリンクIDが重複しています(ID:%zu)", link.id);
+		return;
+	}
 	link_list.push_back(link);
+	GetGraphIdGenerator().SyncMaxLinkId(link.id);
 }
 
 //ノードを削除
@@ -97,11 +119,13 @@ EditorGraph::ConditionNodeData* EditorGraph::ConditionGraphDocument::FindConditi
 {
 	for (size_t node = 0; node < node_list.size(); ++node)
 	{
+		if (node_list[node].id == InvalidNodeId)continue;
 		if (node_list[node].id == target_node_id)
 		{
 			return &node_list[node];
 		}
 	}
+	LOG_WARNING({ u8"検索" }, u8"対象ノードIDが見つかりませんでした(ID:%zu)", target_node_id);
 	return nullptr;
 }
 
@@ -110,11 +134,13 @@ const EditorGraph::ConditionNodeData* EditorGraph::ConditionGraphDocument::FindC
 {
 	for (size_t node = 0; node < node_list.size(); ++node)
 	{
+		if (node_list[node].id == InvalidNodeId)continue;
 		if (node_list[node].id == target_node_id)
 		{
 			return &node_list[node];
 		}
 	}
+	LOG_WARNING({ u8"検索" }, u8"対象ノードIDが見つかりませんでした(ID:%zu)", target_node_id);
 	return nullptr;
 }
 
@@ -123,6 +149,7 @@ EditorGraph::ConditionLinkData* EditorGraph::ConditionGraphDocument::FindConditi
 {
 	for (size_t link = 0; link < link_list.size(); ++link)
 	{
+		if (link_list[link].id == InvalidLinkId)continue;
 		if (link_list[link].id == target_link_id)
 		{
 			return &link_list[link];
@@ -136,6 +163,7 @@ const EditorGraph::ConditionLinkData* EditorGraph::ConditionGraphDocument::FindC
 {
 	for (size_t link = 0; link < link_list.size(); ++link)
 	{
+		if (link_list[link].id == InvalidLinkId)continue;
 		if (link_list[link].id == target_link_id)
 		{
 			return &link_list[link];
@@ -153,7 +181,13 @@ EditorGraph::NodeId EditorGraph::ConditionGraphDocument::GetResultId() const
 //終点IDの設定
 void EditorGraph::ConditionGraphDocument::SetResultId(NodeId id)
 {
+	if (id == InvalidNodeId)
+	{
+		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", id);
+		return;
+	}
 	result_id = id;
+	GetGraphIdGenerator().SyncMaxNodeId(id);
 }
 
 //ノード配列の取得
