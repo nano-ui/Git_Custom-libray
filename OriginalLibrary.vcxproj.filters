@@ -603,6 +603,9 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\NodeCatalog.cpp">
       <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\StateMachineNodeRegistrar.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1210,6 +1213,9 @@
     </ClInclude>
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\NodeCatalogTypes.h">
       <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\NodeCatalogTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineNodeRegistrar.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1988,6 +1994,9 @@
     </Filter>
     <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\NodeCatalogTypes">
       <UniqueIdentifier>{e5a93e22-7e8d-43aa-b607-b311f051b725}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar">
+      <UniqueIdentifier>{e5b7e2c9-2a5e-4ffb-a2a7-cc07cda89c13}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

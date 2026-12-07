@@ -1,0 +1,30 @@
+#pragma once
+#include "GraphTypes.h"
+
+namespace EditorGraph
+{
+	class NodeCatalog;
+
+	class StateMachineNodeRegistrar
+	{
+	public:
+		//コンストラクタ
+		StateMachineNodeRegistrar();
+
+		//デストラクタ
+		~StateMachineNodeRegistrar();
+
+		//登録
+		static void RegisterAll(NodeCatalog& catalog);
+
+	private:
+		//ステートノードの登録
+		static void RegisterStateNode(NodeCatalog& catalog);
+
+		//サブステートノードの登録
+		static void RegisterSubStateNode(NodeCatalog& catalog);
+
+		//入退出ノードの登録
+		static void RegisterEntryNode(NodeCatalog& catalog);
+	};
+}

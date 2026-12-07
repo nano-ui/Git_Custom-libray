@@ -26,8 +26,8 @@ namespace EditorGraph
 		ConditionGraph	//遷移条件評価グラフ
 	};
 
-	using ParamValue = std::variant<int, float, bool, std::string>;	//可変パラメータ値の汎用型
-	using ParamMap = std::unordered_map<std::string, ParamValue>;	//パラメータ名をキーとした辞書
+	using ParamValue = std::variant<int, float, bool, uint64_t, std::string>;	//可変パラメータ値の汎用型
+	using ParamMap = std::unordered_map<std::string, ParamValue>;				//パラメータ名をキーとした辞書
 
 	//ノードの見た目情報
 	struct NodeLayout
