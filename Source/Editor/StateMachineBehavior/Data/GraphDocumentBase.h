@@ -1,5 +1,6 @@
 #pragma once
 #include "GraphTypes.h"
+#include "GraphIdGenerator.h"
 
 namespace EditorGraph
 {
@@ -9,9 +10,8 @@ namespace EditorGraph
 	public:
 		//コンストラクタ
 		GraphDocumentBase(const GraphType type, const AssetId id = InvalidAssetId)
+			: id_generator(), asset_id(id), graph_type(type) 
 		{
-			graph_type = type;
-			asset_id = id;
 		}
 
 		//デストラクタ
@@ -22,6 +22,7 @@ namespace EditorGraph
 		{
 			asset_id = InvalidAssetId;
 			editor_layout.clear();
+			id_generator.Reset();
 		}
 
 	public:
@@ -29,7 +30,7 @@ namespace EditorGraph
 		AssetId GetAssetId()const { return asset_id; }
 
 		//アセットIDの設定
-		void SetAseetId(AssetId id) { asset_id = id; }
+		void SetAssetId(AssetId id) { asset_id = id; }
 
 		//グラフの種類の取得
 		GraphType GetGraphType()const { return graph_type; }
@@ -49,6 +50,12 @@ namespace EditorGraph
 		//指定ノードのレイアウト情報を削除
 		void RemoveNodeLayout(NodeId node_id) { editor_layout.erase(node_id); }
 
+		//ID発行クラスを取得
+		GraphIdGenerator& GetGraphIdGenerator() { return id_generator; }
+
+		//ID発行クラスを取得(読み取り専用)
+		const GraphIdGenerator& GetGraphIdGenerator()const { return id_generator; }
+
 	public:
 		//指定ノードのレイアウト情報を検索
 		NodeLayout* FindNodeLayout(NodeId node_id)
@@ -63,6 +70,9 @@ namespace EditorGraph
 			auto it = editor_layout.find(node_id);
 			return (it != editor_layout.end()) ? &it->second : nullptr;
 		}
+
+	private:
+		GraphIdGenerator id_generator;	//IDの発行
 
 	private:
 		AssetId asset_id;			//アセットID

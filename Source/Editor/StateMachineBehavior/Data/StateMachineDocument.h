@@ -29,6 +29,10 @@ namespace EditorGraph
 		//指定階層にアクションを追加
 		void AddActionNode(NodeId parent_id, const ActionNodeData& action);
 
+	private:
+		//IDの重複確認
+		bool IsUsedNodeId(NodeId id)const;
+
 	public:
 		//対象のステート情報を取得
 		StateData* FindState(const NodeId target_node_id);

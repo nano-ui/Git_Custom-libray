@@ -25,25 +25,67 @@ void EditorGraph::StateMachineDocument::Reset()
 //ステートノードの追加
 void EditorGraph::StateMachineDocument::AddState(const StateData& state)
 {
+	//ガード処理
+	if (IsUsedNodeId(state.id))return;
+	//追加
 	states.push_back(state);
+	GetGraphIdGenerator().SyncMaxNodeId(state.id);
 }
 
 //遷移ノードの追加
 void EditorGraph::StateMachineDocument::AddTransition(const TransitionData& transition)
 {
+	//ガード処理
+	if (FindTransition(transition.id) || transition.id == InvalidLinkId)return;
+	//追加
 	transitions.push_back(transition);
+	GetGraphIdGenerator().SyncMaxLinkId(transition.id);
 }
 
-//入退出ノードノードの設定
+//入退出ノードの設定
 void EditorGraph::StateMachineDocument::SetLayerEntryExit(NodeId parent_id, const LayerEntryExit& layer_entry_exit)
 {
+	if (IsUsedNodeId(layer_entry_exit.entry_node_id) || IsUsedNodeId(layer_entry_exit.exit_node_id))return;
 	layer_entries[parent_id] = layer_entry_exit;
+	GetGraphIdGenerator().SyncMaxNodeId(layer_entry_exit.entry_node_id);
+	GetGraphIdGenerator().SyncMaxNodeId(layer_entry_exit.exit_node_id);
 }
 
 //指定階層にアクションを追加
 void EditorGraph::StateMachineDocument::AddActionNode(NodeId parent_id, const ActionNodeData& action)
 {
+	if (IsUsedNodeId(action.id))return;
 	action_map[parent_id].push_back(action);
+	GetGraphIdGenerator().SyncMaxNodeId(action.id);
+}
+
+//IDの重複確認
+bool EditorGraph::StateMachineDocument::IsUsedNodeId(NodeId id) const
+{
+	if (id == InvalidNodeId)
+	{
+		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されました(ID:%zu)", id);
+		return true;
+	}
+	if (FindState(id))
+	{
+		LOG_WARNING({ u8"検索" }, u8"ステートノードIDが重複しています(ID:%zu)", id);
+		return true;
+	}
+	if (FindActionNode(id))
+	{
+		LOG_WARNING({ u8"検索" }, u8"アクションノードIDが重複しています(ID:%zu)", id);
+		return true;
+	}
+	for (const auto& [parent_id, entry_exit] : layer_entries)
+	{
+		if (entry_exit.entry_node_id == id || entry_exit.exit_node_id == id)
+		{
+			LOG_WARNING({ u8"設定" }, u8"入退出ノードIDが重複しています(ID:%zu)", id);
+			return true;
+		}
+	}
+	return false;
 }
 
 //対象のステート情報を取得
