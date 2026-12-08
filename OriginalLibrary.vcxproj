@@ -257,7 +257,9 @@
     <ClCompile Include="Source\Editor\Preview\ScenePreviewWindow.cpp" />
     <ClCompile Include="Source\Editor\Sequence\AnimationSequencerEditor.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.cpp" />
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeNodeRegistrar.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument.cpp" />
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphNodeRegistrar.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\GraphIdGenerator.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\IdGenerator.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\NodeCatalog.cpp" />
@@ -441,8 +443,10 @@
     <ClInclude Include="Source\Editor\Sequence\AnimationSequencerEditor.h" />
     <ClInclude Include="Source\Editor\Sequence\SequenceSceneBace.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.h" />
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeNodeRegistrar.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument.h" />
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphNodeRegistrar.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphDocumentBase.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphIdGenerator.h" />

@@ -12,7 +12,7 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterAll(NodeCatalog& catalog)
 {
 	RegisterStateNode(catalog);
 	RegisterSubStateNode(catalog);
-	RegisterEntryNode(catalog);
+	RegisterEntryExitNode(catalog);
 }
 
 //ステートノードの登録
@@ -29,7 +29,7 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterStateNode(NodeCatalog& cata
 	new_definition.display_name = "NewState";
 	new_definition.type_name = "State";
 	new_definition.category = "State";
-	new_definition.description = u8"ステートノード";
+	new_definition.description = "ステートノード";
 	catalog.Register(new_definition);
 }
 
@@ -47,13 +47,12 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterSubStateNode(NodeCatalog& c
 	new_definition.display_name = "NewSubState";
 	new_definition.type_name = "SubState";
 	new_definition.category = "SubState";
-	new_definition.description = u8"サブステートノード";
+	new_definition.description = "サブステートノード";
 	catalog.Register(new_definition);
-	RegisterEntryNode(catalog);
 }
 
 //入退出ノードの登録
-void EditorGraph::StateMachineNodeRegistrar::RegisterEntryNode(NodeCatalog& catalog)
+void EditorGraph::StateMachineNodeRegistrar::RegisterEntryExitNode(NodeCatalog& catalog)
 {
 	NodeDefinition new_entry = {};
 	new_entry.target_graph = GraphType::StateMachine;
@@ -64,7 +63,7 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterEntryNode(NodeCatalog& cata
 	new_entry.display_name = "Entry";
 	new_entry.type_name = "Entry";
 	new_entry.category = "Entry";
-	new_entry.description = u8"入口ノード";
+	new_entry.description = "入口ノード";
 	catalog.Register(new_entry);
 
 	NodeDefinition new_exit = {};
@@ -77,6 +76,6 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterEntryNode(NodeCatalog& cata
 	new_exit.display_name = "Exit";
 	new_exit.type_name = "Exit";
 	new_exit.category = "Exit";
-	new_exit.description = u8"出口ノード";
+	new_exit.description = "出口ノード";
 	catalog.Register(new_exit);
 }

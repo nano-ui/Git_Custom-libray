@@ -25,6 +25,6 @@ namespace EditorGraph
 		static void RegisterSubStateNode(NodeCatalog& catalog);
 
 		//“ü‘Şoƒm[ƒh‚Ì“o˜^
-		static void RegisterEntryNode(NodeCatalog& catalog);
+		static void RegisterEntryExitNode(NodeCatalog& catalog);
 	};
 }

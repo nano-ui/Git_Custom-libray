@@ -606,6 +606,12 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\StateMachineNodeRegistrar.cpp">
       <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeNodeRegistrar.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\BehaviorTreeNodeRegistrar</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphNodeRegistrar.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1216,6 +1222,12 @@
     </ClInclude>
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineNodeRegistrar.h">
       <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeNodeRegistrar.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\BehaviorTreeNodeRegistrar</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphNodeRegistrar.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1997,6 +2009,12 @@
     </Filter>
     <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar">
       <UniqueIdentifier>{e5b7e2c9-2a5e-4ffb-a2a7-cc07cda89c13}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\BehaviorTreeNodeRegistrar">
+      <UniqueIdentifier>{2e5ece29-da6d-4917-811a-bd5a95801c0a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar">
+      <UniqueIdentifier>{8c90ca60-fc77-41e0-8b2d-74b84b347df9}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
