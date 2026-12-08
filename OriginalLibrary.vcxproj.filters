@@ -612,6 +612,9 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphNodeRegistrar.cpp">
       <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1228,6 +1231,9 @@
     </ClInclude>
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphNodeRegistrar.h">
       <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.h">
+      <Filter>Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -2015,6 +2021,12 @@
     </Filter>
     <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar">
       <UniqueIdentifier>{8c90ca60-fc77-41e0-8b2d-74b84b347df9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\UI">
+      <UniqueIdentifier>{aa1f137d-1f99-4191-8d42-440e17b52f90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow">
+      <UniqueIdentifier>{36db875f-b3d7-41a2-a2d8-4218d7f46214}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

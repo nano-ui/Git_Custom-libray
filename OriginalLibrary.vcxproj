@@ -265,6 +265,7 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\NodeCatalog.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\StateMachineNodeRegistrar.cpp" />
+    <ClCompile Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.cpp" />
     <ClCompile Include="Source\Editor\StateMachineEditor\StateCanvasInteractionHandler.cpp" />
     <ClCompile Include="Source\Editor\StateMachineEditor\StateGraphCameraController.cpp" />
     <ClCompile Include="Source\Editor\StateMachineEditor\StateGraphNavigator.cpp" />
@@ -457,6 +458,7 @@
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineNodeRegistrar.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineTypes.h" />
+    <ClInclude Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.h" />
     <ClInclude Include="Source\Editor\StateMachineEditor\StateCanvasInteractionHandler.h" />
     <ClInclude Include="Source\Editor\StateMachineEditor\StateGraphCameraController.h" />
     <ClInclude Include="Source\Editor\StateMachineEditor\StateGraphNavigator.h" />
