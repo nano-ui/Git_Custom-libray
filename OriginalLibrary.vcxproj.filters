@@ -96,9 +96,6 @@
     <ClCompile Include="Source\Gameplay\Scene\Scene.cpp">
       <Filter>Source\Gameplay\Scene</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Gameplay\GameObjects\Character\Character.cpp">
-      <Filter>Source\Gameplay\GameObjects\Character</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Gameplay\GameObjects\Object\Stage.cpp">
       <Filter>Source\Gameplay\GameObjects\Object</Filter>
     </ClCompile>
@@ -584,6 +581,39 @@
     </ClCompile>
     <ClCompile Include="Source\Engine\UI\UIButton.cpp">
       <Filter>Source\Engine\UI\UIButton</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Gameplay\GameObjects\Character\Character.cpp">
+      <Filter>Source\Gameplay\GameObjects\Character\Player</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\IdGenerator.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\GraphIdGenerator.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator\GraphIdGenerator</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\NodeCatalog.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\StateMachineNodeRegistrar.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeNodeRegistrar.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\BehaviorTreeNodeRegistrar</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphNodeRegistrar.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1157,6 +1187,54 @@
     <ClInclude Include="Source\Engine\UI\UIButton.h">
       <Filter>Source\Engine\UI\UIButton</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphDocumentBase.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase\GraphTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument\StateMachineTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument\BehaviorTreeTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument\ConditionGraphTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\IdGenerator.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphIdGenerator.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator\GraphIdGenerator</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\NodeCatalog.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\NodeCatalogTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\NodeCatalogTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineNodeRegistrar.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeNodeRegistrar.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\BehaviorTreeNodeRegistrar</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphNodeRegistrar.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.h">
+      <Filter>Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\SoureCode\fullscreen_quad.hlsli">
@@ -1713,9 +1791,6 @@
     <Filter Include="Source\Engine\Core\Log\LogFilter">
       <UniqueIdentifier>{53afb5c1-fc01-4ac3-9a31-2fd623675e61}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\Editor\Log\LogFilterWindow">
-      <UniqueIdentifier>{d8d7941d-3e7c-4d35-834a-6a00f5dc9727}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source\Editor\Log\LogEditor">
       <UniqueIdentifier>{460798d2-7d45-4dd4-b563-3b8c37172800}</UniqueIdentifier>
     </Filter>
@@ -1886,6 +1961,72 @@
     </Filter>
     <Filter Include="Source\Engine\UI\UIButton">
       <UniqueIdentifier>{5df36305-25e1-4fca-b0c4-27604ad14fc7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior">
+      <UniqueIdentifier>{f554f336-dd72-4246-8426-342417843f92}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data">
+      <UniqueIdentifier>{28cb2a62-83c2-488f-ac0c-4c2971ea57ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\Log\LogFilterWindow">
+      <UniqueIdentifier>{d8d7941d-3e7c-4d35-834a-6a00f5dc9727}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document">
+      <UniqueIdentifier>{6110142f-f169-40c7-8277-16ad1c369902}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument">
+      <UniqueIdentifier>{0ff3d836-27da-46ee-9cea-831373d45a2c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument\BehaviorTreeTypes">
+      <UniqueIdentifier>{ff92a615-2a26-4982-b1bc-00e3f8a7ec77}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument">
+      <UniqueIdentifier>{650411c9-6380-424c-95e5-b9b81f848c4c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument\ConditionGraphTypes">
+      <UniqueIdentifier>{41528ad4-3fbe-43db-a32b-d3dfb9e3cfa2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase">
+      <UniqueIdentifier>{d63750a7-4667-4108-a8fe-86559995b5f3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase\GraphTypes">
+      <UniqueIdentifier>{7df77d44-ce43-4fa2-a833-8fa0866448a0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator">
+      <UniqueIdentifier>{4681dbc1-257a-4d60-9857-7a228fc2fe82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator\GraphIdGenerator">
+      <UniqueIdentifier>{003c9a3c-a163-4eea-ba4a-4d966e90f808}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument">
+      <UniqueIdentifier>{4a14401f-fcdb-4cc7-a103-f553acafaac3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument\StateMachineTypes">
+      <UniqueIdentifier>{d6302f6c-06c4-4c86-b2b7-d907e63a80ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog">
+      <UniqueIdentifier>{634cac22-3a6a-46e3-b52c-0b146a87da68}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog">
+      <UniqueIdentifier>{6e511f98-4299-40c3-aaed-8598903e28e8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\NodeCatalogTypes">
+      <UniqueIdentifier>{e5a93e22-7e8d-43aa-b607-b311f051b725}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar">
+      <UniqueIdentifier>{e5b7e2c9-2a5e-4ffb-a2a7-cc07cda89c13}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\BehaviorTreeNodeRegistrar">
+      <UniqueIdentifier>{2e5ece29-da6d-4917-811a-bd5a95801c0a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar">
+      <UniqueIdentifier>{8c90ca60-fc77-41e0-8b2d-74b84b347df9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\UI">
+      <UniqueIdentifier>{aa1f137d-1f99-4191-8d42-440e17b52f90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow">
+      <UniqueIdentifier>{36db875f-b3d7-41a2-a2d8-4218d7f46214}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

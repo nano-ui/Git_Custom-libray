@@ -8,9 +8,9 @@
 #include <variant>
 #include <cstdint>
 #include <memory>
-#include <string_view>
 
 #include "Engine\Core\Log\Log.h"
+#include "Utility\ConvertUtility.h"
 
 //ブラックボード
 class Blackboard
@@ -48,7 +48,7 @@ public:
 			LOG_ERROR({ u8"設定" }, u8"設定された変数の型が登録できる型ではありませんでした");
 			return;
 		}
-		uint32_t hash_key = CalculateHash(variable_name);
+		uint32_t hash_key = ConvertUtility::CalculateHash(variable_name);
 		auto iterator = data_map.find(hash_key);
 		if (iterator != data_map.end())
 		{
@@ -76,7 +76,7 @@ public:
 		if constexpr(std::is_constructible_v<BlackboardValue, T>)
 		{
 			//設定
-			uint32_t hash_key = CalculateHash(variable_name);
+			uint32_t hash_key = ConvertUtility::CalculateHash(variable_name);
 			data_map[hash_key].getter = nullptr;
 			data_map[hash_key].value = value;
 			name_map[hash_key] = variable_name;
@@ -93,7 +93,7 @@ public:
 	T GetValue(const std::string& variable_name, const T& value)const
 	{
 		//情報の検索
-		uint32_t hash_key = CalculateHash(variable_name);
+		uint32_t hash_key = ConvertUtility::CalculateHash(variable_name);
 		auto iterator = data_map.find(hash_key);
 		if (iterator == data_map.end())
 		{
@@ -142,7 +142,7 @@ public:
 	bool TryGetValue(const std::string& variable_name, T& value)const
 	{
 		//情報の検索
-		uint32_t hash_key = CalculateHash(variable_name);
+		uint32_t hash_key = ConvertUtility::CalculateHash(variable_name);
 		auto iterator = data_map.find(hash_key);
 		if (iterator == data_map.end())
 		{
@@ -192,25 +192,7 @@ public:
 	std::vector<std::string> GetRegisteredNames()const;
 
 	//変数名のIDを取得
-	static uint32_t GetKeyId(const std::string& variable_name) { return CalculateHash(variable_name); }
-
-private:
-	//文字列をビットに変換
-	static constexpr uint32_t CalculateHash(std::string_view variable_name)
-	{
-		uint32_t hash_value = FNV_OFFSET_BASIC;
-
-		for (char c : variable_name)
-		{
-			hash_value ^= static_cast<uint32_t>(c);
-			hash_value *= FNV_PRIME;
-		}
-		return hash_value;
-	}
-
-private:
-	static constexpr uint32_t FNV_OFFSET_BASIC = 2166136261u;	//ハッシュ計算のスタート地点
-	static constexpr uint32_t FNV_PRIME = 16777619u;			//掛け合わせる素数
+	static uint32_t GetKeyId(const std::string& variable_name) { return ConvertUtility::CalculateHash(variable_name); }
 
 private:
 	std::unordered_map<uint32_t, BlackboardEntry> data_map;	//登録情報の辞書
