@@ -15,6 +15,7 @@ class CollisionManager;
 class ColliderAttachmentEditor;
 class LogEditor;
 class ScenePreviewWindow;
+namespace EditorGraph { class NodeCatalog; class NodeCatalogDebugWindow; }
 
 struct ID3D11DeviceContext;
 
@@ -49,6 +50,8 @@ public:
 	bool IsGameViewportActive() const { return active_scene_type == EditorSceneType::LevelEditor; }
 
 private:
+	std::unique_ptr<EditorGraph::NodeCatalog> node_catalog;					//ノードカタログ
+	std::unique_ptr<EditorGraph::NodeCatalogDebugWindow> debug_windou;		//ノードカタログのデバッグウィンドウ
 	std::unique_ptr<ObjectEditor> object_editor;							//オブジェクトエディタ
 	std::unique_ptr<StateMachineGraphEditor> state_graph_editor;			//ステートマシンエディタ
 	std::unique_ptr<AnimationSequencerEditor> animation_sequencer_editor;	//アニメーションシーケンサエディタ

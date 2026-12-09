@@ -114,6 +114,9 @@ C:.
 „    „    „        
 „    „    „¥„Ÿ„Ÿ„ŸOperation
 „    „    „¤„Ÿ„Ÿ„ŸUI
+„    „            NodeCatalogDebugWindow.cpp
+„    „            NodeCatalogDebugWindow.h
+„    „            
 „    „¤„Ÿ„Ÿ„ŸStateMachineEditor
 „            StateBlackboardInspectorWindow.cpp
 „            StateBlackboardInspectorWindow.h

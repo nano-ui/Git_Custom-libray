@@ -1,5 +1,5 @@
 #pragma once
-#include "Editor\StateMachineBehavior\Data\GraphTypes.h"
+#include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
 
 namespace EditorGraph
 {
@@ -18,6 +18,7 @@ namespace EditorGraph
 		//表示
 		void Render(const NodeCatalog& catalog);
 
+		//開閉フラグのアドレス取得
 		bool* GetOpenFlagAddress();
 
 	private:

@@ -28,7 +28,7 @@ void EditorGraph::BehaviorTreeNodeRegistrar::RegistrarRootNode(NodeCatalog& cata
 	new_root.display_name = "Root";
 	new_root.type_name = "Root";
 	new_root.category = "Root";
-	new_root.description = "ルートノード";
+	new_root.description = u8"ルートノード";
 	catalog.Register(new_root);
 }
 
@@ -52,7 +52,7 @@ void EditorGraph::BehaviorTreeNodeRegistrar::RegistrarSelectorNode(NodeCatalog& 
 	new_selector.display_name = "Selector";
 	new_selector.type_name = "Selector";
 	new_selector.category = "Composite";
-	new_selector.description = "優先順位ノード";
+	new_selector.description = u8"優先順位ノード";
 	catalog.Register(new_selector);
 }
 
@@ -69,7 +69,7 @@ void EditorGraph::BehaviorTreeNodeRegistrar::RegisterWeightedNode(NodeCatalog& c
 	new_weight.display_name = "Weighted";
 	new_weight.type_name = "Weighted";
 	new_weight.category = "Composite";
-	new_weight.description = "重み付きノード";
+	new_weight.description = u8"重み付きノード";
 	catalog.Register(new_weight);
 }
 
@@ -85,7 +85,7 @@ void EditorGraph::BehaviorTreeNodeRegistrar::RegistrarActionNode(NodeCatalog& ca
 	new_action.display_name = "Action";
 	new_action.type_name = "Action";
 	new_action.category = "Action";
-	new_action.description = "アクションノード";
+	new_action.description = u8"アクションノード";
 	catalog.Register(new_action);
 }
 
@@ -98,12 +98,12 @@ void EditorGraph::BehaviorTreeNodeRegistrar::RegistrarAnimationNode(NodeCatalog&
 	new_animation.pin_rule.min_input_pins = 1;
 	new_animation.pin_rule.max_output_pins = 0;
 	new_animation.pin_rule.min_output_pins = 0;
-	new_animation.default_params["アニメーション名"] = "";
-	new_animation.default_params["ブレンド時間"] = 0.2f;
-	new_animation.default_params["ルートモーション"] = false;
+	new_animation.default_params[u8"アニメーション名"] = "";
+	new_animation.default_params[u8"ブレンド時間"] = 0.2f;
+	new_animation.default_params[u8"ルートモーション"] = false;
 	new_animation.display_name = "PlayAnimation";
 	new_animation.type_name = "Animation";
 	new_animation.category = "Animation";
-	new_animation.description = "アニメーションノード";
+	new_animation.description = u8"アニメーションノード";
 	catalog.Register(new_animation);
 }

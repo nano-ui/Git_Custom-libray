@@ -33,7 +33,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterResult(NodeCatalog& catal
 	new_result.type_name = "Result";
 	new_result.display_name = "Result";
 	new_result.category = "BaseCondition";
-	new_result.description = "o—ÍŒ‹‰Ê";
+	new_result.description = u8"o—ÍŒ‹‰Ê";
 	new_result.pin_rule.max_input_pins = 1;
 	new_result.pin_rule.min_input_pins = 1;
 	new_result.pin_rule.max_output_pins = 0;
@@ -50,7 +50,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterAnd(NodeCatalog& catalog)
 	new_and_node.type_name = "AND";
 	new_and_node.display_name = "AND";
 	new_and_node.category = "BaseCondition";
-	new_and_node.description = "ANDğŒ";
+	new_and_node.description = u8"ANDğŒ";
 	new_and_node.pin_rule.min_input_pins = 2;
 	new_and_node.pin_rule.max_input_pins = unlimited;
 	new_and_node.pin_rule.min_output_pins = 1;
@@ -67,7 +67,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterOR(NodeCatalog& catalog)
 	new_or_node.type_name = "OR";
 	new_or_node.display_name = "OR";
 	new_or_node.category = "BaseCondition";
-	new_or_node.description = "ORğŒ";
+	new_or_node.description = u8"ORğŒ";
 	new_or_node.pin_rule.min_input_pins = 2;
 	new_or_node.pin_rule.max_input_pins = unlimited;
 	new_or_node.pin_rule.min_output_pins = 1;
@@ -84,7 +84,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterNot(NodeCatalog& catalog)
 	new_not_node.type_name = "NOT";
 	new_not_node.display_name = "NOT";
 	new_not_node.category = "BaseCondition";
-	new_not_node.description = "”½“]ğŒ";
+	new_not_node.description = u8"”½“]ğŒ";
 	new_not_node.pin_rule.min_input_pins = 1;
 	new_not_node.pin_rule.max_input_pins = 1;
 	new_not_node.pin_rule.min_output_pins = 1;
@@ -108,9 +108,9 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterTypeInt(NodeCatalog& cata
 	new_difiniton.category = "Variable";
 	new_difiniton.type_name = "Int";
 	new_difiniton.display_name = "Int";
-	new_difiniton.description = "IntŒ^ƒm[ƒh";
-	new_difiniton.default_params["•Ï”–¼"] = "";
-	new_difiniton.default_params["’l"] = 0;
+	new_difiniton.description = u8"IntŒ^ƒm[ƒh";
+	new_difiniton.default_params[u8"•Ï”–¼"] = "";
+	new_difiniton.default_params[u8"’l"] = 0;
 	int unlimited = new_difiniton.pin_rule.UnlimitedConnections;
 	new_difiniton.pin_rule.min_input_pins = 0;
 	new_difiniton.pin_rule.max_input_pins = 0;
@@ -127,9 +127,9 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterTypeFloat(NodeCatalog& ca
 	new_difiniton.category = "Variable";
 	new_difiniton.type_name = "Float";
 	new_difiniton.display_name = "Float";
-	new_difiniton.description = "FloatŒ^ƒm[ƒh";
-	new_difiniton.default_params["•Ï”–¼"] = "";
-	new_difiniton.default_params["’l"] = 0.0f;
+	new_difiniton.description = u8"FloatŒ^ƒm[ƒh";
+	new_difiniton.default_params[u8"•Ï”–¼"] = "";
+	new_difiniton.default_params[u8"’l"] = 0.0f;
 	int unlimited = new_difiniton.pin_rule.UnlimitedConnections;
 	new_difiniton.pin_rule.min_input_pins = 0;
 	new_difiniton.pin_rule.max_input_pins = 0;
@@ -146,9 +146,9 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterTypeBool(NodeCatalog& cat
 	new_difiniton.category = "Variable";
 	new_difiniton.type_name = "Bool";
 	new_difiniton.display_name = "Bool";
-	new_difiniton.description = "BoolŒ^ƒm[ƒh";
-	new_difiniton.default_params["•Ï”–¼"] = "";
-	new_difiniton.default_params["’l"] = false;
+	new_difiniton.description = u8"BoolŒ^ƒm[ƒh";
+	new_difiniton.default_params[u8"•Ï”–¼"] = "";
+	new_difiniton.default_params[u8"’l"] = false;
 	int unlimited = new_difiniton.pin_rule.UnlimitedConnections;
 	new_difiniton.pin_rule.min_input_pins = 0;
 	new_difiniton.pin_rule.max_input_pins = 0;
@@ -165,8 +165,8 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterCompartNodes(NodeCatalog&
 	new_difiniton.category = "Compare";
 	new_difiniton.type_name = "Compare";
 	new_difiniton.display_name = "Compare";
-	new_difiniton.description = "”äŠr‰‰Zqƒm[ƒh";
-	new_difiniton.default_params["”äŠr‰‰Zq"] = "==";
+	new_difiniton.description = u8"”äŠr‰‰Zqƒm[ƒh";
+	new_difiniton.default_params[u8"”äŠr‰‰Zq"] = "==";
 	int unlimited = new_difiniton.pin_rule.UnlimitedConnections;
 	new_difiniton.pin_rule.min_input_pins = 2;
 	new_difiniton.pin_rule.max_input_pins = 2;
@@ -190,7 +190,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterDistanceJudgment(NodeCata
 	new_distance_node.category = "JudgmentCondition";
 	new_distance_node.type_name = "DistanceJudgment";
 	new_distance_node.display_name = "DistanceJudgment";
-	new_distance_node.description = "‹——£”»’è";
+	new_distance_node.description = u8"‹——£”»’è";
 	int unlimited = new_distance_node.pin_rule.UnlimitedConnections;
 	new_distance_node.pin_rule.min_input_pins = 1;
 	new_distance_node.pin_rule.max_input_pins = 2;
@@ -207,7 +207,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterRatioJudgment(NodeCatalog
 	new_difiniton.category = "JudgmentCondition";
 	new_difiniton.type_name = "RatioJudgment";
 	new_difiniton.display_name = "RatioJudgment";
-	new_difiniton.description = "Š„‡”»’è";
+	new_difiniton.description = u8"Š„‡”»’è";
 	int unlimited = new_difiniton.pin_rule.UnlimitedConnections;
 	new_difiniton.pin_rule.min_input_pins = 1;
 	new_difiniton.pin_rule.max_input_pins = 2;

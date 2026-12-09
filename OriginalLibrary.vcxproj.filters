@@ -585,35 +585,38 @@
     <ClCompile Include="Source\Gameplay\GameObjects\Character\Character.cpp">
       <Filter>Source\Gameplay\GameObjects\Character\Player</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument.cpp">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.cpp">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument.cpp">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\IdGenerator.cpp">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\GraphIdGenerator.cpp">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator\GraphIdGenerator</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\NodeCatalog.cpp">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\StateMachineNodeRegistrar.cpp">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeNodeRegistrar.cpp">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\BehaviorTreeNodeRegistrar</Filter>
-    </ClCompile>
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphNodeRegistrar.cpp">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.cpp">
       <Filter>Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Asset\AssetRegistry.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\AssetRegistry</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\GraphIdGenerator.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator\GraphIdGenerator</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Catalog\BehaviorTreeNodeRegistrar.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\BehaviorTreeNodeRegistrar</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Catalog\ConditionGraphNodeRegistrar.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Catalog\StateMachineNodeRegistrar.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1187,53 +1190,56 @@
     <ClInclude Include="Source\Engine\UI\UIButton.h">
       <Filter>Source\Engine\UI\UIButton</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphDocumentBase.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphTypes.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase\GraphTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineDocument.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineTypes.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument\StateMachineTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeTypes.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument\BehaviorTreeTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeDocument.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphTypes.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument\ConditionGraphTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphDocument.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\IdGenerator.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\GraphIdGenerator.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator\GraphIdGenerator</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\NodeCatalog.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\NodeCatalogTypes.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\NodeCatalogTypes</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\StateMachineNodeRegistrar.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\BehaviorTreeNodeRegistrar.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\BehaviorTreeNodeRegistrar</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\ConditionGraphNodeRegistrar.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.h">
       <Filter>Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Asset\AssetRegistry.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\AssetRegistry</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument\BehaviorTreeTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument\ConditionGraphTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase\GraphTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphIdGenerator.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator\GraphIdGenerator</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument\StateMachineTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Catalog\BehaviorTreeNodeRegistrar.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\BehaviorTreeNodeRegistrar</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Catalog\ConditionGraphNodeRegistrar.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\ConditionGraphNodeRegistrar</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalogTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\NodeCatalogTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Catalog\StateMachineNodeRegistrar.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -2027,6 +2033,9 @@
     </Filter>
     <Filter Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow">
       <UniqueIdentifier>{36db875f-b3d7-41a2-a2d8-4218d7f46214}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\AssetRegistry">
+      <UniqueIdentifier>{d8f03468-ff11-4264-894f-7ad0e1aae7bf}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

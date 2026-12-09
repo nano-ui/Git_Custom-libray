@@ -21,7 +21,7 @@ void EditorGraph::NodeCatalog::Register(NodeDefinition& node_definiton)
 	}
 	node_definiton.type_id = ConvertUtility::CalculateHash(node_definiton.type_name);
 	const auto found = node_map.find(node_definiton.type_id);
-	if (found == node_map.end())
+	if (found != node_map.end())
 	{
 		LOG_WARNING({ u8"“o˜^" }, u8"Šù‚É“o˜^Ï‚İ‚Ìî•ñ‚Å‚·(ID:%u)", node_definiton.type_id);
 		return;

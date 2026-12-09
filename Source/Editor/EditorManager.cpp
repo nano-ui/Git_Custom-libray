@@ -13,6 +13,11 @@
 #include "EditorMediator.h"
 #include "Gameplay\GameObjects\Character\Character.h"
 #include "Engine\Core\Input.h"
+#include "Editor\StateMachineBehavior\Data\Catalog\NodeCatalog.h"
+#include "Editor\StateMachineBehavior\Data\Catalog\StateMachineNodeRegistrar.h"
+#include "Editor\StateMachineBehavior\Data\Catalog\BehaviorTreeNodeRegistrar.h"
+#include "Editor\StateMachineBehavior\Data\Catalog\ConditionGraphNodeRegistrar.h"
+#include "Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.h"
 
 #include <windows.h>
 #include <Engine\Core\MacroTracy.h>
@@ -45,6 +50,23 @@ void EditorManager::Initialize()
 	collider_attachment_editor = std::make_unique<ColliderAttachmentEditor>();
 	log_editor = std::make_unique<LogEditor>();
 	scene_preview_window = std::make_unique<ScenePreviewWindow>();
+
+	{
+		node_catalog = std::make_unique<EditorGraph::NodeCatalog>();
+		debug_windou = std::make_unique<EditorGraph::NodeCatalogDebugWindow>();
+		EditorGraph::StateMachineNodeRegistrar::RegisterAll(*node_catalog);
+		EditorGraph::BehaviorTreeNodeRegistrar::RegisterAll(*node_catalog);
+		EditorGraph::ConditionGraphNodeRegistrar::RegisterAll(*node_catalog);
+	}
+
+	//メニューバーに登録
+	EditorMenuBar::RegisterInfo info = {};
+	info.menu_name = u8"ログ";
+	info.is_open = log_editor->GetOpenFlagAddress();
+	menu_bar->RegisterEditor(info);
+	info.menu_name = u8"ノードカタログ確認";
+	info.is_open = debug_windou->GetOpenFlagAddress();
+	menu_bar->RegisterEditor(info);
 
 	object_editor->Initialize();
 	animation_sequencer_editor->Initialize();
@@ -92,7 +114,7 @@ void EditorManager::RenderGui()
 	Camera* active_camera = EditorMediator::Instance().GetActiveCamera();
 	CollisionManager* collision = EditorMediator::Instance().GetCollisionManager();
 
-	menu_bar->RenderGui(object_editor.get(),log_editor.get());
+	menu_bar->RenderGui(object_editor.get());
 	active_scene_type = tab_bar->Draw();
 
 	//画面全体のドッキング空間用の設定フラグ構築
@@ -191,6 +213,7 @@ void EditorManager::RenderGui()
 		break;
 	}
 	log_editor->Render();
+	debug_windou->Render(*node_catalog);
 }
 
 //プレビュー用のフレームバッファに3Dモデルをレンダリング

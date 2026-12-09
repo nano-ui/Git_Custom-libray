@@ -25,11 +25,11 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterStateNode(NodeCatalog& cata
 	new_definition.pin_rule.min_input_pins = 0;
 	new_definition.pin_rule.max_output_pins = unlimited;
 	new_definition.pin_rule.min_output_pins = 0;
-	new_definition.default_params["ビヘイビアID"] = InvalidAssetId;
+	new_definition.default_params[u8"ビヘイビアID"] = InvalidAssetId;
 	new_definition.display_name = "NewState";
 	new_definition.type_name = "State";
 	new_definition.category = "State";
-	new_definition.description = "ステートノード";
+	new_definition.description = u8"ステートノード";
 	catalog.Register(new_definition);
 }
 
@@ -43,11 +43,11 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterSubStateNode(NodeCatalog& c
 	new_definition.pin_rule.min_input_pins = 0;
 	new_definition.pin_rule.max_output_pins = unlimited;
 	new_definition.pin_rule.min_output_pins = 0;
-	new_definition.default_params["ビヘイビアID"] = InvalidAssetId;
+	new_definition.default_params[u8"ビヘイビアID"] = InvalidAssetId;
 	new_definition.display_name = "NewSubState";
 	new_definition.type_name = "SubState";
 	new_definition.category = "SubState";
-	new_definition.description = "サブステートノード";
+	new_definition.description = u8"サブステートノード";
 	catalog.Register(new_definition);
 }
 
@@ -63,7 +63,7 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterEntryExitNode(NodeCatalog& 
 	new_entry.display_name = "Entry";
 	new_entry.type_name = "Entry";
 	new_entry.category = "Entry";
-	new_entry.description = "入口ノード";
+	new_entry.description = u8"入口ノード";
 	catalog.Register(new_entry);
 
 	NodeDefinition new_exit = {};
@@ -76,6 +76,6 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterEntryExitNode(NodeCatalog& 
 	new_exit.display_name = "Exit";
 	new_exit.type_name = "Exit";
 	new_exit.category = "Exit";
-	new_exit.description = "出口ノード";
+	new_exit.description = u8"出口ノード";
 	catalog.Register(new_exit);
 }

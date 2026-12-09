@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstdint>
 #include <string_view>
+#include <string>
 
 struct HWND__;
 
@@ -16,6 +17,12 @@ public:
 
 	 //論理座標に変換
 	 static DirectX::XMFLOAT2 ConvertScreenToLogical(DirectX::XMFLOAT2 screen_pos, DirectX::XMFLOAT2 screen_size, DirectX::XMFLOAT2 logical_size, HWND__* hwnd);
+
+	 //相対パス変換
+	 static std::string ConvertRelativePath(const std::string& path, const std::string& base = "");
+
+	 //パス文字列の正規化
+	 static std::string NormalizationOfPathStrings(const std::string& path);
 
 	 //0.0f～1.0fの間に変換
 	 template<typename T>

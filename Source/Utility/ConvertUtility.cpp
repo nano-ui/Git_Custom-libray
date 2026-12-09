@@ -2,6 +2,8 @@
 #include "Engine\Core\Log\Log.h"
 
 #include <Windows.h>
+#include <filesystem>
+#include <cctype>
 
 //NDC座標に変換
 DirectX::XMFLOAT2 ConvertUtility::ConvertNDC(float width, float height, DirectX::XMFLOAT2 target_pos)
@@ -59,4 +61,80 @@ DirectX::XMFLOAT2 ConvertUtility::ConvertScreenToLogical(
 		return result_pos;
 	}
 	else return screen_pos;
+}
+
+//相対パス変換
+std::string ConvertUtility::ConvertRelativePath(const std::string& path, const std::string& base)
+{
+	//ガード処理
+	if (path.empty())
+	{
+		LOG_WARNING({ u8"引数" }, u8"引数の文字列が空です");
+		return "";
+	}
+	//基準パスの確認
+	std::filesystem::path current_path;
+	std::error_code error;
+	if (base.empty())
+	{
+		error.clear();
+		current_path = std::filesystem::current_path(error);
+		if (error || current_path.empty())
+		{
+			LOG_ERROR({ u8"変換" }, u8"%s", error.message().c_str());
+			return path;
+		}
+	}
+	else
+	{
+		current_path = base;
+		error.clear();
+		if (std::filesystem::is_regular_file(base, error))
+		{
+			if (current_path.has_parent_path())
+			{
+				current_path = current_path.parent_path();
+			}
+		}
+		if (error || current_path.empty())
+		{
+			LOG_ERROR({ u8"変換" }, u8"%s", error.message().c_str());
+			return path;
+		}
+	}
+	//相対パスに変換
+	std::filesystem::path relative_path;
+	error.clear();
+	relative_path = std::filesystem::relative(path, current_path, error);
+
+	if (error || relative_path.empty())
+	{
+		LOG_ERROR({ u8"変換" }, u8"%s", error.message().c_str());
+		return path;
+	}
+	return relative_path.generic_string();
+}
+
+//パス文字列の正規化
+std::string ConvertUtility::NormalizationOfPathStrings(const std::string& path)
+{
+	//ガード処理
+	if (path.empty())
+	{
+		LOG_WARNING({ u8"引数" }, u8"引数の文字列が空です");
+		return "";
+	}
+	//構造整理と/に統一
+	std::filesystem::path normaliza_path = path;
+	normaliza_path = normaliza_path.lexically_normal();
+	std::string result_path = normaliza_path.generic_string();
+
+	//ASCII文字の小文字化
+	std::transform(result_path.begin(), result_path.end(), result_path.begin(),
+		[](unsigned char c)
+		{
+			return static_cast<char>(std::tolower(c));
+		}
+	);
+	return result_path;
 }

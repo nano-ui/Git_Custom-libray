@@ -1,5 +1,5 @@
 #include "IdGenerator.h"
-#include "GraphTypes.h"
+#include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
 #include <algorithm>
 
 //コンストラクタ

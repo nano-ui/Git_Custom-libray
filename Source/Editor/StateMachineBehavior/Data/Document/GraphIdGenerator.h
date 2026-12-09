@@ -1,5 +1,5 @@
 #pragma once
-#include "GraphTypes.h"
+#include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
 #include "IdGenerator.h"
 
 namespace EditorGraph
