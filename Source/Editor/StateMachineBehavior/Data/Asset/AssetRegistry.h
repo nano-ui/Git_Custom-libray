@@ -36,7 +36,7 @@ namespace EditorGraph
 
 	public:
 		//“o˜^
-		void RegisterAsset(AssetId id, const MetaInfo& meta_info)const;
+		void RegisterAsset(AssetId id, MetaInfo& meta_info);
 
 		//ˆêŠ‡“o˜^
 		void RegisterBulkAsset(const std::string& folder_path)const;
@@ -59,7 +59,7 @@ namespace EditorGraph
 		const MetaInfo* FindMetaInfo(const std::string& path);
 
 		//ƒOƒ‰ƒtí•Ê‚²‚Æ‚Ìˆê——æ“¾
-		const std::vector<MetaInfo> GetGraphTypeMetaInfo(GraphType type);
+		const std::vector<MetaInfo> GetGraphTypeMetaInfo(GraphType type)const;
 
 	public:
 		//ID‚Ì“o˜^Ï‚İ”»’è
