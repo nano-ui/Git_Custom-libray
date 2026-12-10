@@ -1,5 +1,6 @@
 #pragma once
 #include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
+#include "Editor\StateMachineBehavior\Data\Asset\AssetTypes.h"
 
 #include <unordered_map>
 #include <string>
@@ -12,34 +13,18 @@ namespace EditorGraph
 	class AssetRegistry
 	{
 	public:
-		//メタ情報
-		struct MetaInfo
-		{
-			GraphType type;			//グラフ種別
-			std::string asset_name;	//アセット名	
-			std::string path;		//パス
-
-			MetaInfo()
-			{
-				type = GraphType::StateMachine;
-				asset_name = "";
-				path = "";
-			}
-		};
-
-	public:
 		//コンストラクタ
-		AssetRegistry() = default;
+		AssetRegistry();
 
 		//デストラクタ
-		~AssetRegistry() = default;
+		~AssetRegistry();
 
 	public:
 		//登録
 		void RegisterAsset(AssetId id, MetaInfo& meta_info);
 
 		//一括登録
-		void RegisterBulkAsset(const std::string& folder_path)const;
+		void RegisterBulkAsset(const std::string& folder_path);
 
 	public:
 		//IDから削除

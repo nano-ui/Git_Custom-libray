@@ -1,8 +1,14 @@
 #include "AssetRegistry.h"
 #include "Engine\Core\Log\Log.h"
 #include "Utility\ConvertUtility.h"
+#include "Editor\StateMachineBehavior\Data\Serializer\GraphSerializer.h"
 
 #include <filesystem>
+
+//コンストラクタ
+EditorGraph::AssetRegistry::AssetRegistry() = default;
+//デストラクタ
+EditorGraph::AssetRegistry::~AssetRegistry() = default;
 
 //登録
 void EditorGraph::AssetRegistry::RegisterAsset(AssetId id, MetaInfo& meta_info)
@@ -33,9 +39,44 @@ void EditorGraph::AssetRegistry::RegisterAsset(AssetId id, MetaInfo& meta_info)
 }
 
 //一括登録
-void EditorGraph::AssetRegistry::RegisterBulkAsset(const std::string& folder_path) const
+void EditorGraph::AssetRegistry::RegisterBulkAsset(const std::string& folder_path)
 {
-
+	//ガード処理
+	std::error_code error;
+	if (folder_path.empty())
+	{
+		LOG_WARNING({ u8"引数" }, u8"渡されたパスが空です");
+		return;
+	}
+	if (!std::filesystem::is_directory(folder_path, error))
+	{
+		LOG_WARNING({ u8"フォルダ" }, u8"ディレクトリ上に存在しないフォルダパスを渡しています(パス:%s)", folder_path.c_str());
+		return;
+	}
+	if (error)
+	{
+		LOG_ERROR({ u8"フォルダ" }, u8"%s", error.message().c_str());
+		return;
+	}
+	//再帰走査と .json フィルタリング
+	GraphSerializer serializer;
+	error.clear();
+	for (const auto& entry : std::filesystem::recursive_directory_iterator(
+		folder_path,
+		std::filesystem::directory_options::skip_permission_denied,
+		error))
+	{
+		if (error)
+		{
+			LOG_WARNING({ u8"再帰走査" }, u8"%s", error.message().c_str());
+			return;
+		}
+		if (entry.is_regular_file(error) || entry.path().extension() != ".json")continue;
+		MetaInfo info = {};
+		//ヘッダ軽量読込と単体登録の呼び出し
+		if (!serializer.LoadMetaInfo(entry.path().string(), info))continue;
+		RegisterAsset(info.id, info);
+	}
 }
 
 //IDから削除
@@ -59,7 +100,7 @@ void EditorGraph::AssetRegistry::RemoveAsset(const std::string& path)
 {
 	//検索
 	std::string remove_path = ConvertUtility::ConvertRelativePath(path);
-	remove_path = ConvertUtility::NormalizationOfPathStrings(path);
+	remove_path = ConvertUtility::NormalizationOfPathStrings(remove_path);
 	auto found = normalize_path_map.find(remove_path);
 	if (found == normalize_path_map.end())
 	{
@@ -78,7 +119,7 @@ void EditorGraph::AssetRegistry::Clear()
 }
 
 //メタ情報の検索・取得
-const EditorGraph::AssetRegistry::MetaInfo* EditorGraph::AssetRegistry::FindMetaInfo(AssetId id)
+const EditorGraph::MetaInfo* EditorGraph::AssetRegistry::FindMetaInfo(AssetId id)
 {
 	auto found = asset_map.find(id);
 	if (found != asset_map.end())
@@ -89,10 +130,10 @@ const EditorGraph::AssetRegistry::MetaInfo* EditorGraph::AssetRegistry::FindMeta
 }
 
 //メタ情報の検索・取得
-const EditorGraph::AssetRegistry::MetaInfo* EditorGraph::AssetRegistry::FindMetaInfo(const std::string& path)
+const EditorGraph::MetaInfo* EditorGraph::AssetRegistry::FindMetaInfo(const std::string& path)
 {
 	std::string target_path = ConvertUtility::ConvertRelativePath(path);
-	target_path = ConvertUtility::NormalizationOfPathStrings(path);
+	target_path = ConvertUtility::NormalizationOfPathStrings(target_path);
 	auto path_found = normalize_path_map.find(target_path);
 	if (path_found != normalize_path_map.end())
 	{
@@ -102,7 +143,7 @@ const EditorGraph::AssetRegistry::MetaInfo* EditorGraph::AssetRegistry::FindMeta
 }
 
 //グラフ種別ごとの一覧取得
-const std::vector<EditorGraph::AssetRegistry::MetaInfo> EditorGraph::AssetRegistry::GetGraphTypeMetaInfo(GraphType type)const
+const std::vector<EditorGraph::MetaInfo> EditorGraph::AssetRegistry::GetGraphTypeMetaInfo(GraphType type)const
 {
 	std::vector<MetaInfo> info_list = {};
 	for (auto& [id, info] : asset_map)
@@ -127,7 +168,7 @@ bool EditorGraph::AssetRegistry::IsRegisterAsset(AssetId id) const
 bool EditorGraph::AssetRegistry::BrokenLinkCheck(AssetId id) const
 {
 	auto found = asset_map.find(id);
-	if (found != asset_map.end())
+	if (found == asset_map.end())
 	{
 		return true;
 	}

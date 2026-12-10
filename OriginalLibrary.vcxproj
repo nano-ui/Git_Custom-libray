@@ -266,6 +266,7 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\GraphIdGenerator.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument.cpp" />
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Serializer\GraphSerializer.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.cpp" />
     <ClCompile Include="Source\Editor\StateMachineEditor\StateCanvasInteractionHandler.cpp" />
     <ClCompile Include="Source\Editor\StateMachineEditor\StateGraphCameraController.cpp" />
@@ -445,6 +446,7 @@
     <ClInclude Include="Source\Editor\Sequence\AnimationSequencerEditor.h" />
     <ClInclude Include="Source\Editor\Sequence\SequenceSceneBace.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Asset\AssetRegistry.h" />
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Asset\AssetTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Catalog\BehaviorTreeNodeRegistrar.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Catalog\ConditionGraphNodeRegistrar.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog.h" />
@@ -460,6 +462,7 @@
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineTypes.h" />
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Serializer\GraphSerializer.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.h" />
     <ClInclude Include="Source\Editor\StateMachineEditor\StateCanvasInteractionHandler.h" />
     <ClInclude Include="Source\Editor\StateMachineEditor\StateGraphCameraController.h" />

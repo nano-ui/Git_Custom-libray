@@ -618,6 +618,9 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Catalog\StateMachineNodeRegistrar.cpp">
       <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Serializer\GraphSerializer.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Serialization\GraphSerializer</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1240,6 +1243,12 @@
     </ClInclude>
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Catalog\StateMachineNodeRegistrar.h">
       <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeRegistrar</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Serializer\GraphSerializer.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Serialization\GraphSerializer</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Asset\AssetTypes.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\AssetRegistry\AssetTypes</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -2036,6 +2045,15 @@
     </Filter>
     <Filter Include="Source\Editor\StateMachineBehavior\Data\AssetRegistry">
       <UniqueIdentifier>{d8f03468-ff11-4264-894f-7ad0e1aae7bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Serialization">
+      <UniqueIdentifier>{eb5b575b-d97d-46e9-a711-5c6943f4dafc}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Serialization\GraphSerializer">
+      <UniqueIdentifier>{bee0d69f-b895-48e0-84c6-d09e870fb112}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\AssetRegistry\AssetTypes">
+      <UniqueIdentifier>{c0e837df-da82-4314-9ad6-0dc9e0bdf8ce}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
