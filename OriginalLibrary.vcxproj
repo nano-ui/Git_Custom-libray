@@ -250,6 +250,7 @@
     <ClCompile Include="Source\Editor\Log\FilteredLogList.cpp" />
     <ClCompile Include="Source\Editor\Log\LogEditor.cpp" />
     <ClCompile Include="Source\Editor\Log\LogFilterWindow.cpp" />
+    <ClCompile Include="Source\Editor\NodeGraph\Data\GraphIdGenerator.cpp" />
     <ClCompile Include="Source\Editor\ObjectEditor\ObjectEditor.cpp" />
     <ClCompile Include="Source\Editor\PathHelper.cpp" />
     <ClCompile Include="Source\Editor\Picker\ObjectPicker.cpp" />
@@ -263,7 +264,6 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Catalog\StateMachineNodeRegistrar.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument.cpp" />
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\GraphIdGenerator.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Serializer\GraphSerializer.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.cpp" />
@@ -437,6 +437,8 @@
     <ClInclude Include="Source\Editor\Log\FilteredLogList.h" />
     <ClInclude Include="Source\Editor\Log\LogEditor.h" />
     <ClInclude Include="Source\Editor\Log\LogFilterWindow.h" />
+    <ClInclude Include="Source\Editor\NodeGraph\Data\GraphIdGenerator.h" />
+    <ClInclude Include="Source\Editor\NodeGraph\Data\IdGenerator.h" />
     <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphFormat.h" />
     <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphIdTypes.h" />
     <ClInclude Include="Source\Editor\ObjectEditor\ObjectEditor.h" />
@@ -458,9 +460,7 @@
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase.h" />
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphIdGenerator.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphTypes.h" />
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Serializer\GraphSerializer.h" />

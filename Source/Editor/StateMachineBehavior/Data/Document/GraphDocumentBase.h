@@ -1,6 +1,6 @@
 #pragma once
 #include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
-#include "GraphIdGenerator.h"
+#include "Editor\NodeGraph\Data\GraphIdGenerator.h"
 
 namespace EditorGraph
 {

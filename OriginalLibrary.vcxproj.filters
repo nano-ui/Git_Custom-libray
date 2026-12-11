@@ -597,9 +597,6 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument.cpp">
       <Filter>Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\GraphIdGenerator.cpp">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator\GraphIdGenerator</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument.cpp">
       <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument</Filter>
     </ClCompile>
@@ -617,6 +614,9 @@
     </ClCompile>
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Serializer\GraphSerializer.cpp">
       <Filter>Source\Editor\StateMachineBehavior\Data\Serialization\GraphSerializer</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Editor\NodeGraph\Data\GraphIdGenerator.cpp">
+      <Filter>Source\Editor\NodeGraph\Data\GraphIdGenerator</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
@@ -1214,12 +1214,6 @@
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphTypes.h">
       <Filter>Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase\GraphTypes</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphIdGenerator.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator\GraphIdGenerator</Filter>
-    </ClInclude>
-    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator.h">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator</Filter>
-    </ClInclude>
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument.h">
       <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument</Filter>
     </ClInclude>
@@ -1252,6 +1246,12 @@
     </ClInclude>
     <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphFormat.h">
       <Filter>Source\Editor\NodeGraph\Data\NodeGraphFormat</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\NodeGraph\Data\GraphIdGenerator.h">
+      <Filter>Source\Editor\NodeGraph\Data\GraphIdGenerator</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\NodeGraph\Data\IdGenerator.h">
+      <Filter>Source\Editor\NodeGraph\Data\GraphIdGenerator\IdGenerator</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -2010,12 +2010,6 @@
     <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase\GraphTypes">
       <UniqueIdentifier>{7df77d44-ce43-4fa2-a833-8fa0866448a0}</UniqueIdentifier>
     </Filter>
-    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator">
-      <UniqueIdentifier>{4681dbc1-257a-4d60-9857-7a228fc2fe82}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator\GraphIdGenerator">
-      <UniqueIdentifier>{003c9a3c-a163-4eea-ba4a-4d966e90f808}</UniqueIdentifier>
-    </Filter>
     <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument">
       <UniqueIdentifier>{4a14401f-fcdb-4cc7-a103-f553acafaac3}</UniqueIdentifier>
     </Filter>
@@ -2069,6 +2063,12 @@
     </Filter>
     <Filter Include="Source\Editor\NodeGraph\Data\NodeGraphFormat">
       <UniqueIdentifier>{76f6baf0-5a54-4898-8d4e-d01387952640}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\NodeGraph\Data\GraphIdGenerator">
+      <UniqueIdentifier>{003c9a3c-a163-4eea-ba4a-4d966e90f808}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\NodeGraph\Data\GraphIdGenerator\IdGenerator">
+      <UniqueIdentifier>{4681dbc1-257a-4d60-9857-7a228fc2fe82}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
