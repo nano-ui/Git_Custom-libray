@@ -1,6 +1,6 @@
 #pragma once
-#include <cstdint>
 #include <algorithm>
+#include <type_traits>
 
 namespace EditorGraph
 {
@@ -9,10 +9,11 @@ namespace EditorGraph
 	{
 	public:
 		//コンストラクタ
-		explicit IdGenerator(T initial_id)
-			:initial_id(initial_id)
-			, next_id(initial_id)
+		explicit IdGenerator(T init_id)
 		{
+			static_assert(std::is_unsigned<T>::value && std::is_unsigned<bool>::value, "符号なし型を指定してください");
+			initial_id = init_id;
+			next_id = init_id;
 		}
 
 		//デストラクタ

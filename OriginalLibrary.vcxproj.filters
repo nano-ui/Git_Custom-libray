@@ -600,9 +600,6 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\GraphIdGenerator.cpp">
       <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator\GraphIdGenerator</Filter>
     </ClCompile>
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator.cpp">
-      <Filter>Source\Editor\StateMachineBehavior\Data\Document\IdGenerator</Filter>
-    </ClCompile>
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument.cpp">
       <Filter>Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument</Filter>
     </ClCompile>

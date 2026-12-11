@@ -264,7 +264,6 @@
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\GraphIdGenerator.cpp" />
-    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\IdGenerator.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Serializer\GraphSerializer.cpp" />
     <ClCompile Include="Source\Editor\StateMachineBehavior\UI\NodeCatalogDebugWindow.cpp" />
