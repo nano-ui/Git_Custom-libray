@@ -19,7 +19,7 @@ namespace EditorGraph
 		NodeGraph::NodeId id;						//ノードID
 		BehaviorNodeCategory category;	//ノードの種類
 		std::string type;				//ノード名
-		ParamMap params;				//パラメータ辞書
+		NodeGraph::ParamMap params;				//パラメータ辞書
 
 		BehaviorNodeData()
 		{

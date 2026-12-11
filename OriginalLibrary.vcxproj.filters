@@ -1253,6 +1253,9 @@
     <ClInclude Include="Source\Editor\NodeGraph\Data\IdGenerator.h">
       <Filter>Source\Editor\NodeGraph\Data\GraphIdGenerator\IdGenerator</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphParamTypes.h">
+      <Filter>Source\Editor\NodeGraph\Data\NodeGraphParamTypes</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\SoureCode\fullscreen_quad.hlsli">
@@ -2069,6 +2072,9 @@
     </Filter>
     <Filter Include="Source\Editor\NodeGraph\Data\GraphIdGenerator\IdGenerator">
       <UniqueIdentifier>{4681dbc1-257a-4d60-9857-7a228fc2fe82}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\NodeGraph\Data\NodeGraphParamTypes">
+      <UniqueIdentifier>{27f2775f-0afc-43fb-bdc9-58c7fb93a190}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

@@ -441,6 +441,7 @@
     <ClInclude Include="Source\Editor\NodeGraph\Data\IdGenerator.h" />
     <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphFormat.h" />
     <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphIdTypes.h" />
+    <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphParamTypes.h" />
     <ClInclude Include="Source\Editor\ObjectEditor\ObjectEditor.h" />
     <ClInclude Include="Source\Editor\PathHelper.h" />
     <ClInclude Include="Source\Editor\Picker\ObjectPicker.h" />

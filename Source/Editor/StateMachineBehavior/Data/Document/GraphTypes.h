@@ -1,10 +1,7 @@
 #pragma once
 #include "Editor\NodeGraph\Data\NodeGraphIdTypes.h"
+#include "Editor\NodeGraph\Data\NodeGraphParamTypes.h"
 
-#include <cstdint>
-#include <string>
-#include <variant>
-#include <unordered_map>
 #include <DirectXMath.h>
 
 //エディタグラフ情報
@@ -17,9 +14,6 @@ namespace EditorGraph
 		BehaviorTree,	//ビヘイビアツリー
 		ConditionGraph	//遷移条件評価グラフ
 	};
-
-	using ParamValue = std::variant<int, float, bool, uint64_t, std::string>;	//可変パラメータ値の汎用型
-	using ParamMap = std::unordered_map<std::string, ParamValue>;				//パラメータ名をキーとした辞書
 
 	//ルートノードを導入したら削除する
 	constexpr NodeGraph::NodeId RootParentId = 0;
@@ -42,7 +36,7 @@ namespace EditorGraph
 	{
 		NodeGraph::NodeId id;			//ノードID
 		std::string type;	//ノードの種類名
-		ParamMap params;	//パラメータマップ
+		NodeGraph::ParamMap params;	//パラメータマップ
 
 		ActionNodeData()
 		{

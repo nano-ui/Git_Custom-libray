@@ -21,7 +21,7 @@ namespace EditorGraph
 	{
 		NodeGraph::NodeId id;	//ノードID
 		ConditionNodeType type;	//条件ノードの種類
-		ParamMap params;		//パラメータ辞書
+		NodeGraph::ParamMap params;		//パラメータ辞書
 
 		ConditionNodeData()
 		{

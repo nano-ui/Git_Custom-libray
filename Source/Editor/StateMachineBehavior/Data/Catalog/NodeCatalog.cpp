@@ -48,7 +48,6 @@ const EditorGraph::NodeDefinition* EditorGraph::NodeCatalog::FindDefinition(Node
 	auto found = node_map.find(target_node_type_id);
 	if (found == node_map.end())
 	{
-		LOG_WARNING({ u8"ŒŸõ" }, u8"ŒŸõ‘ÎÛ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ‚Å‚µ‚½(ID:" NODEGRAPH_FORMAT_NODETYPEID ")", target_node_type_id);
 		return nullptr;
 	}
 	return &found->second;

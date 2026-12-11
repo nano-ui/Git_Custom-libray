@@ -34,7 +34,7 @@ namespace EditorGraph
 		std::string description;				//説明文
 		GraphType target_graph;					//対象のグラフ種類
 		NodePinRule pin_rule;					//ピンの最小・最大数
-		ParamMap default_params;				//初期パラメータ
+		NodeGraph::ParamMap default_params;				//初期パラメータ
 
 		NodeDefinition()
 		{
