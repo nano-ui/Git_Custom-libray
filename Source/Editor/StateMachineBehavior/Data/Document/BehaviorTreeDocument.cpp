@@ -1,5 +1,6 @@
 #include "BehaviorTreeDocument.h"
 #include "Engine\Core\Log\Log.h"
+#include "Editor\NodeGraph\Data\NodeGraphFormat.h"
 
 #include <algorithm>
 
@@ -27,12 +28,12 @@ void EditorGraph::BehaviorTreeDocument::AddNode(const BehaviorNodeData& node)
 {
 	if (node.id == NodeGraph::InvalidNodeId)
 	{
-		LOG_WARNING({ u8"追加" }, u8"無効なノードIDが設定されています(ID:%zu)", node.id);
+		LOG_WARNING({ u8"追加" }, u8"無効なノードIDが設定されています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
 		return;
 	}
 	if (FindBehaviorNodeData(node.id))
 	{
-		LOG_WARNING({ u8"追加" }, u8"ノードIDが重複しています(ID:%zu)", node.id);
+		LOG_WARNING({ u8"追加" }, u8"ノードIDが重複しています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
 		return;
 	}
 	nodes.push_back(node);
@@ -45,12 +46,12 @@ void EditorGraph::BehaviorTreeDocument::AddLink(const BehaviorLinkVariant& link)
 	NodeGraph::LinkId id = std::visit([](const auto& data) {return data.id; }, link);
 	if (id == NodeGraph::InvalidLinkId)
 	{
-		LOG_WARNING({ u8"追加" }, u8"無効なリンクIDが設定されています(ID:%zu)", id);
+		LOG_WARNING({ u8"追加" }, u8"無効なリンクIDが設定されています(ID:%zu)", NODEGRAPH_FORMAT_LINKID);
 		return;
 	}
 	if (FindBehaviorLinkData(id))
 	{
-		LOG_WARNING({ u8"追加" }, u8"リンクIDが重複しています(ID:%zu)", id);
+		LOG_WARNING({ u8"追加" }, u8"リンクIDが重複しています(ID:%zu)", NODEGRAPH_FORMAT_LINKID);
 		return;
 	}
 	links.push_back(link);
@@ -62,7 +63,7 @@ EditorGraph::BehaviorNodeData* EditorGraph::BehaviorTreeDocument::FindBehaviorNo
 {
 	if (target_node_id == NodeGraph::InvalidNodeId)
 	{
-		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", target_node_id);
+		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
 		return nullptr;
 	}
 	for (size_t node = 0; node < nodes.size(); ++node)
@@ -77,7 +78,7 @@ const EditorGraph::BehaviorNodeData* EditorGraph::BehaviorTreeDocument::FindBeha
 {
 	if (target_node_id == NodeGraph::InvalidNodeId)
 	{
-		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", target_node_id);
+		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
 		return nullptr;
 	}
 	for (size_t node = 0; node < nodes.size(); ++node)
@@ -119,12 +120,12 @@ void EditorGraph::BehaviorTreeDocument::RemoveNode(const NodeGraph::NodeId targe
 	if (target_node_id == NodeGraph::InvalidNodeId)return;
 	if (target_node_id == root_node_id)
 	{
-		LOG_WARNING({ u8"削除" }, u8"ルートノードを削除しようとしています(ID:%zu)", target_node_id);
+		LOG_WARNING({ u8"削除" }, u8"ルートノードを削除しようとしています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
 		return;
 	}
 	if (!FindBehaviorNodeData(target_node_id))
 	{
-		LOG_WARNING({ u8"設定" }, u8"対象のノードが見つかりません(ID:%zu)", target_node_id);
+		LOG_WARNING({ u8"設定" }, u8"対象のノードが見つかりません(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
 		return;
 	}
 	RemoveNodeRecursive(target_node_id, visited);
@@ -142,7 +143,7 @@ void EditorGraph::BehaviorTreeDocument::RemoveLink(const NodeGraph::LinkId targe
 			return;
 		}
 	}
-	LOG_WARNING({ u8"削除" }, u8"削除対象のリンクが見つかりませんでした(ID:%zu)", target_link_id);
+	LOG_WARNING({ u8"削除" }, u8"削除対象のリンクが見つかりませんでした(ID:%zu)", NODEGRAPH_FORMAT_LINKID);
 }
 
 //サブツリー再帰削除
@@ -190,7 +191,7 @@ void EditorGraph::BehaviorTreeDocument::SetRootNodeId(const NodeGraph::NodeId no
 {
 	if (node_id == NodeGraph::InvalidNodeId)
 	{
-		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", node_id);
+		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
 		return;
 	}
 	root_node_id = node_id;

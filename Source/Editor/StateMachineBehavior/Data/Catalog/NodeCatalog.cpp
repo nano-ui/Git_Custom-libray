@@ -1,4 +1,5 @@
 #include "NodeCatalog.h"
+#include "Editor\NodeGraph\Data\NodeGraphFormat.h"
 #include "Utility\ConvertUtility.h"
 #include "Engine\Core\Log\Log.h"
 
@@ -35,7 +36,7 @@ EditorGraph::NodeDefinition* EditorGraph::NodeCatalog::FindDefinition(NodeGraph:
 	auto found = node_map.find(target_node_type_id);
 	if (found == node_map.end())
 	{
-		LOG_WARNING({ u8"ŒŸõ" }, u8"ŒŸõ‘ÎÛ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ‚Å‚µ‚½(ID:%u)", target_node_type_id);
+		LOG_WARNING({ u8"ŒŸõ" }, u8"ŒŸõ‘ÎÛ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ‚Å‚µ‚½(ID:%u)", NODEGRAPH_FORMAT_NODETYPEID);
 		return nullptr;
 	}
 	return &found->second;
@@ -47,7 +48,7 @@ const EditorGraph::NodeDefinition* EditorGraph::NodeCatalog::FindDefinition(Node
 	auto found = node_map.find(target_node_type_id);
 	if (found == node_map.end())
 	{
-		LOG_WARNING({ u8"ŒŸõ" }, u8"ŒŸõ‘ÎÛ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ‚Å‚µ‚½(ID:%u)", target_node_type_id);
+		LOG_WARNING({ u8"ŒŸõ" }, u8"ŒŸõ‘ÎÛ‚ªŒ©‚Â‚©‚è‚Ü‚¹‚ñ‚Å‚µ‚½(ID:%u)", NODEGRAPH_FORMAT_NODETYPEID);
 		return nullptr;
 	}
 	return &found->second;

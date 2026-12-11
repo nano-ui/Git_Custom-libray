@@ -19,7 +19,7 @@ namespace EditorGraph
 	//条件ノード情報
 	struct ConditionNodeData
 	{
-		NodeGraph::NodeId id;				//ノードID
+		NodeGraph::NodeId id;	//ノードID
 		ConditionNodeType type;	//条件ノードの種類
 		ParamMap params;		//パラメータ辞書
 
