@@ -1,6 +1,9 @@
 #pragma once
 #include <cstdint>
 
+//このhファイルにはIDのみを入れます
+
+//ノードグラフの共通基盤
 namespace NodeGraph
 {
 	using AssetId = uint64_t;		//アセットID

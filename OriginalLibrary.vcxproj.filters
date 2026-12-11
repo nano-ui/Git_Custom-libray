@@ -1250,7 +1250,9 @@
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Asset\AssetTypes.h">
       <Filter>Source\Editor\StateMachineBehavior\Data\AssetRegistry\AssetTypes</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphIdTypes.h" />
+    <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphIdTypes.h">
+      <Filter>Source\Editor\NodeGraph\Data\NodeGraphIdTypes</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\SoureCode\fullscreen_quad.hlsli">
@@ -2058,6 +2060,12 @@
     </Filter>
     <Filter Include="Source\Editor\NodeGraph">
       <UniqueIdentifier>{b3e21c92-7a2b-4a0f-a1b5-df534b6daf68}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\NodeGraph\Data">
+      <UniqueIdentifier>{73103dcf-17a8-4f00-9334-a3455ad19406}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\NodeGraph\Data\NodeGraphIdTypes">
+      <UniqueIdentifier>{b093757c-c3f4-4379-96fa-a1ed6f94ee39}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
