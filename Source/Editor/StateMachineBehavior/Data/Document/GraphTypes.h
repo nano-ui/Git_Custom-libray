@@ -2,6 +2,7 @@
 #include "Editor\NodeGraph\Data\NodeGraphIdTypes.h"
 #include "Editor\NodeGraph\Data\NodeGraphParamTypes.h"
 
+#include <cstdint>
 #include <DirectXMath.h>
 
 //エディタグラフ情報
@@ -34,8 +35,8 @@ namespace EditorGraph
 	//アクションノード情報
 	struct ActionNodeData
 	{
-		NodeGraph::NodeId id;			//ノードID
-		std::string type;	//ノードの種類名
+		NodeGraph::NodeId id;		//ノードID
+		std::string type;			//ノードの種類名
 		NodeGraph::ParamMap params;	//パラメータマップ
 
 		ActionNodeData()

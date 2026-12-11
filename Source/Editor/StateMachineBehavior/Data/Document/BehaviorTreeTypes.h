@@ -1,5 +1,6 @@
 #pragma once
 #include "GraphDocumentBase.h"
+#include "Editor\NodeGraph\Data\NodeGraphParamTypes.h"
 #include <vector>
 
 namespace EditorGraph
