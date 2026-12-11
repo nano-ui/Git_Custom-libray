@@ -27,12 +27,12 @@ void EditorGraph::ConditionGraphDocument::AddNode(const ConditionNodeData& node)
 {
 	if (node.id == NodeGraph::InvalidNodeId)
 	{
-		LOG_WARNING({ u8"追加" }, u8"無効なノードIDが設定されています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+		LOG_WARNING({ u8"追加" }, u8"無効なノードIDが設定されています(ID:" NODEGRAPH_FORMAT_NODEID ")", node.id);
 		return;
 	}
 	if (FindConditionNodeData(node.id))
 	{
-		LOG_WARNING({ u8"追加" }, u8"設定したノードIDが重複しています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+		LOG_WARNING({ u8"追加" }, u8"設定したノードIDが重複しています(ID:" NODEGRAPH_FORMAT_NODEID ")", node.id);
 		return;
 	}
 	node_list.push_back(node);
@@ -44,12 +44,12 @@ void EditorGraph::ConditionGraphDocument::AddLink(const ConditionLinkData& link)
 {
 	if (link.id == NodeGraph::InvalidLinkId)
 	{
-		LOG_WARNING({ u8"追加" }, u8"無効なリンクIDが設定されています(ID:%zu)", NODEGRAPH_FORMAT_LINKID);
+		LOG_WARNING({ u8"追加" }, u8"無効なリンクIDが設定されています(ID:" NODEGRAPH_FORMAT_LINKID ")", link.id);
 		return;
 	}
 	if (FindConditionLinkData(link.id))
 	{
-		LOG_WARNING({ u8"追加" }, u8"設定したリンクIDが重複しています(ID:%zu)", NODEGRAPH_FORMAT_LINKID);
+		LOG_WARNING({ u8"追加" }, u8"設定したリンクIDが重複しています(ID:" NODEGRAPH_FORMAT_LINKID")", link.id);
 		return;
 	}
 	link_list.push_back(link);
@@ -62,12 +62,12 @@ void EditorGraph::ConditionGraphDocument::RemoveNode(NodeGraph::NodeId target_no
 	//ガード処理
 	if (target_node_id == NodeGraph::InvalidNodeId)
 	{
-		LOG_WARNING({ u8"削除" }, u8"無効なノードIDを持つノードを削除しようとしています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+		LOG_WARNING({ u8"削除" }, u8"無効なノードIDを持つノードを削除しようとしています(ID:" NODEGRAPH_FORMAT_NODEID ")", target_node_id);
 		return;
 	}
 	if (target_node_id == result_id)
 	{
-		LOG_WARNING({ u8"削除" }, u8"結果ノードを削除しようとしています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+		LOG_WARNING({ u8"削除" }, u8"結果ノードを削除しようとしています(ID:"  NODEGRAPH_FORMAT_NODEID ")", target_node_id);
 		return;
 	}
 
@@ -84,7 +84,7 @@ void EditorGraph::ConditionGraphDocument::RemoveNode(NodeGraph::NodeId target_no
 	}
 	if (!is_found)
 	{
-		LOG_WARNING({ u8"削除" }, u8"削除対象のノードIDが存在しませんでした(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+		LOG_WARNING({ u8"削除" }, u8"削除対象のノードIDが存在しませんでした(ID:" NODEGRAPH_FORMAT_NODEID ")", target_node_id);
 		return;
 	}
 	//ノードに付随するリンクなどを削除
@@ -101,7 +101,7 @@ void EditorGraph::ConditionGraphDocument::RemoveLink(NodeGraph::LinkId target_li
 {
 	if (target_link_id == NodeGraph::InvalidLinkId)
 	{
-		LOG_WARNING({ u8"削除" }, u8"無効なリンクIDを持つリンクを削除しようとしています(ID:%zu)", NODEGRAPH_FORMAT_LINKID);
+		LOG_WARNING({ u8"削除" }, u8"無効なリンクIDを持つリンクを削除しようとしています(ID:" NODEGRAPH_FORMAT_LINKID ")", target_link_id);
 		return;
 	}
 	for (size_t link = 0; link < link_list.size(); ++link)
@@ -112,7 +112,7 @@ void EditorGraph::ConditionGraphDocument::RemoveLink(NodeGraph::LinkId target_li
 			return;
 		}
 	}
-	LOG_WARNING({ u8"削除" }, u8"削除対象のリンクIDが存在しませんでした(ID:%zu)", NODEGRAPH_FORMAT_LINKID);
+	LOG_WARNING({ u8"削除" }, u8"削除対象のリンクIDが存在しませんでした(ID:" NODEGRAPH_FORMAT_LINKID ")", target_link_id);
 }
 
 //ノード情報を検索
@@ -126,7 +126,7 @@ EditorGraph::ConditionNodeData* EditorGraph::ConditionGraphDocument::FindConditi
 			return &node_list[node];
 		}
 	}
-	LOG_WARNING({ u8"検索" }, u8"対象ノードIDが見つかりませんでした(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+	LOG_WARNING({ u8"検索" }, u8"対象ノードIDが見つかりませんでした(ID:" NODEGRAPH_FORMAT_NODEID ")", target_node_id);
 	return nullptr;
 }
 
@@ -141,7 +141,7 @@ const EditorGraph::ConditionNodeData* EditorGraph::ConditionGraphDocument::FindC
 			return &node_list[node];
 		}
 	}
-	LOG_WARNING({ u8"検索" }, u8"対象ノードIDが見つかりませんでした(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+	LOG_WARNING({ u8"検索" }, u8"対象ノードIDが見つかりませんでした(ID:" NODEGRAPH_FORMAT_NODEID ")", target_node_id);
 	return nullptr;
 }
 
@@ -184,7 +184,7 @@ void EditorGraph::ConditionGraphDocument::SetResultId(NodeGraph::NodeId id)
 {
 	if (id == NodeGraph::InvalidNodeId)
 	{
-		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:" NODEGRAPH_FORMAT_NODEID ")", id);
 		return;
 	}
 	result_id = id;

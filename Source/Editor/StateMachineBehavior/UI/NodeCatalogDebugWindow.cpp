@@ -1,4 +1,5 @@
 #include "NodeCatalogDebugWindow.h"
+#include "Editor\NodeGraph\Data\NodeGraphFormat.h"
 #include "Editor\StateMachineBehavior\Data\Catalog\NodeCatalog.h"
 #include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
 #include "Utility\ConvertUtility.h"
@@ -78,7 +79,7 @@ void EditorGraph::NodeCatalogDebugWindow::DrawSearchTestArea(const NodeCatalog& 
 		ImGui::TextColored({ 0.8f,0.0,0.0f,1.0f }, u8"未登録です");
 		return;
 	}
-	ImGui::Text("ID:%u", find_definition->type_id);
+	ImGui::Text("ID:" NODEGRAPH_FORMAT_NODETYPEID , find_definition->type_id);
 	ImGui::Text(u8"識別名:%s", find_definition->type_name.c_str());
 	ImGui::Text(u8"カテゴリ:%s", find_definition->category.c_str());
 	ImGui::Text(u8"表示名:%s", find_definition->display_name.c_str());
@@ -98,7 +99,7 @@ void EditorGraph::NodeCatalogDebugWindow::DrawDefinitionList(const NodeCatalog& 
 		
 		if (ImGui::CollapsingHeader(def->display_name.c_str(), ImGuiTreeNodeFlags_DrawLinesFull))
 		{
-			ImGui::Text(u8"種別ID:%u", def->type_id);
+			ImGui::Text(u8"種別ID:" NODEGRAPH_FORMAT_NODETYPEID , def->type_id);
 			ImGui::Text(u8"種別名:%s", def->type_name.c_str());
 			ImGui::Separator();
 			ImGui::Text(u8"ピン接続ルール");

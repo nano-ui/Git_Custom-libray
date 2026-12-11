@@ -65,24 +65,24 @@ bool EditorGraph::StateMachineDocument::IsUsedNodeId(NodeGraph::NodeId id) const
 {
 	if (id == NodeGraph::InvalidNodeId)
 	{
-		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されました(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されました(ID:" NODEGRAPH_FORMAT_NODEID ")", id);
 		return true;
 	}
 	if (FindState(id))
 	{
-		LOG_WARNING({ u8"検索" }, u8"ステートノードIDが重複しています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+		LOG_WARNING({ u8"検索" }, u8"ステートノードIDが重複しています(ID:" NODEGRAPH_FORMAT_NODEID ")", id);
 		return true;
 	}
 	if (FindActionNode(id))
 	{
-		LOG_WARNING({ u8"検索" }, u8"アクションノードIDが重複しています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+		LOG_WARNING({ u8"検索" }, u8"アクションノードIDが重複しています(ID:" NODEGRAPH_FORMAT_NODEID ")", id);
 		return true;
 	}
 	for (const auto& [parent_id, entry_exit] : layer_entries)
 	{
 		if (entry_exit.entry_node_id == id || entry_exit.exit_node_id == id)
 		{
-			LOG_WARNING({ u8"設定" }, u8"入退出ノードIDが重複しています(ID:%zu)", NODEGRAPH_FORMAT_NODEID);
+			LOG_WARNING({ u8"設定" }, u8"入退出ノードIDが重複しています(ID:" NODEGRAPH_FORMAT_NODEID ")", id);
 			return true;
 		}
 	}
@@ -221,7 +221,7 @@ void EditorGraph::StateMachineDocument::RemoveActionNode(NodeGraph::NodeId targe
 			return;
 		}
 	}
-	LOG_WARNING({ u8"削除" }, u8"削除対象のアクションノードが見つかりません(対象のノードID:%zu)", NODEGRAPH_FORMAT_NODEID);
+	LOG_WARNING({ u8"削除" }, u8"削除対象のアクションノードが見つかりません(対象のノードID:" NODEGRAPH_FORMAT_NODEID ")", target_node_id);
 }
 
 //子階層から遡って削除

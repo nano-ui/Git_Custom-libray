@@ -1,5 +1,6 @@
 #include "GraphSerializer.h"
 #include "Serialization\JsonSerializer.h"
+#include "Editor\NodeGraph\Data\NodeGraphFormat.h"
 #include "Editor\StateMachineBehavior\Data\Document\StateMachineDocument.h"
 #include "Editor\StateMachineBehavior\Data\Document\BehaviorTreeDocument.h"
 #include "Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument.h"
@@ -47,7 +48,7 @@ bool EditorGraph::GraphSerializer::LoadMetaInfo(const std::string& file_path, Me
 	}
 	if (id == NodeGraph::InvalidAssetId)
 	{
-		LOG_WARNING({ u8"読み込み" }, u8"無効なアセットIDを読み込んでいます(パス:%s ID:%u)", file_path.c_str(), id);
+		LOG_WARNING({ u8"読み込み" }, u8"無効なアセットIDを読み込んでいます(パス:%s ID:" NODEGRAPH_FORMAT_ASSETID ")", file_path.c_str(), id);
 		json_serializer->Clear();
 		return false;
 	}

@@ -2,6 +2,7 @@
 #include "Engine\Core\Log\Log.h"
 #include "Utility\ConvertUtility.h"
 #include "Editor\StateMachineBehavior\Data\Serializer\GraphSerializer.h"
+#include "Editor\NodeGraph\Data\NodeGraphFormat.h"
 
 #include <filesystem>
 
@@ -16,7 +17,7 @@ void EditorGraph::AssetRegistry::RegisterAsset(NodeGraph::AssetId id, MetaInfo& 
 	//ガード処理
 	if (id == NodeGraph::InvalidAssetId)
 	{
-		LOG_WARNING({ u8"引数" }, u8"無効なアセットIDが設定されています(ID:%u)", id);
+		LOG_WARNING({ u8"引数" }, u8"無効なアセットIDが設定されています(ID:" NODEGRAPH_FORMAT_ASSETID ")", id);
 		return;
 	}
 	//パスの変換と正規化
@@ -86,7 +87,7 @@ void EditorGraph::AssetRegistry::RemoveAsset(NodeGraph::AssetId id)
 	auto found = asset_map.find(id);
 	if (found == asset_map.end())
 	{
-		LOG_WARNING({ u8"削除" }, u8"削除対象のIDが登録されていませんでした(ID:%u)", id);
+		LOG_WARNING({ u8"削除" }, u8"削除対象のIDが登録されていませんでした(ID:" NODEGRAPH_FORMAT_ASSETID ")", id);
 		return;
 	}
 	//削除
