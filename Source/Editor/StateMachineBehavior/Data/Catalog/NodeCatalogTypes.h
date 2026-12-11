@@ -1,7 +1,6 @@
 #pragma once
-#include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
+#include "Editor\NodeGraph\Data\NodeGraphIdTypes.h"
 #include <string>
-#include <cstdint>
 
 namespace EditorGraph
 {
@@ -23,12 +22,11 @@ namespace EditorGraph
 		}
 	};
 
-	using NodeTypeId = uint32_t;	//種類ID
 
 	//ノード定義情報
 	struct NodeDefinition
 	{
-		NodeTypeId type_id;						//識別ID
+		NodeGraph::NodeTypeId type_id;			//識別ID
 		std::string type_name;					//識別名
 		std::string display_name;				//表示名
 		std::string category;					//メニュー階層

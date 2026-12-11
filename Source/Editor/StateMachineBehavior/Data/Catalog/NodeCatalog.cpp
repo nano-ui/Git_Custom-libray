@@ -30,7 +30,7 @@ void EditorGraph::NodeCatalog::Register(NodeDefinition& node_definiton)
 }
 
 //åüçı
-EditorGraph::NodeDefinition* EditorGraph::NodeCatalog::FindDefinition(NodeTypeId target_node_type_id)
+EditorGraph::NodeDefinition* EditorGraph::NodeCatalog::FindDefinition(NodeGraph::NodeTypeId target_node_type_id)
 {
 	auto found = node_map.find(target_node_type_id);
 	if (found == node_map.end())
@@ -42,7 +42,7 @@ EditorGraph::NodeDefinition* EditorGraph::NodeCatalog::FindDefinition(NodeTypeId
 }
 
 //åüçı(ì«Ç›éÊÇËêÍóp)
-const EditorGraph::NodeDefinition* EditorGraph::NodeCatalog::FindDefinition(NodeTypeId target_node_type_id) const
+const EditorGraph::NodeDefinition* EditorGraph::NodeCatalog::FindDefinition(NodeGraph::NodeTypeId target_node_type_id) const
 {
 	auto found = node_map.find(target_node_type_id);
 	if (found == node_map.end())

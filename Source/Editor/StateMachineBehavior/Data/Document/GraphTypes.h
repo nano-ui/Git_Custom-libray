@@ -21,7 +21,7 @@ namespace EditorGraph
 	using ParamValue = std::variant<int, float, bool, uint64_t, std::string>;	//可変パラメータ値の汎用型
 	using ParamMap = std::unordered_map<std::string, ParamValue>;				//パラメータ名をキーとした辞書
 
-	//一時的な橋渡し。ステップ2以降で削除
+	//ルートノードを導入したら削除する
 	constexpr NodeGraph::NodeId RootParentId = 0;
 
 	//ノードの見た目情報
