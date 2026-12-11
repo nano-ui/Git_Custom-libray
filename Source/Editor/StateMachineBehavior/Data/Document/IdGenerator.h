@@ -10,10 +10,10 @@ namespace EditorGraph
 	public:
 		//コンストラクタ
 		explicit IdGenerator(T init_id)
+			:initial_id(init_id)
+			, next_id(init_id)
 		{
-			static_assert(std::is_unsigned<T>::value && std::is_unsigned<bool>::value, "符号なし型を指定してください");
-			initial_id = init_id;
-			next_id = init_id;
+			static_assert(std::is_unsigned_v<T> && !std::is_same_v<T, bool>, "bool以外の符号なし型を指定してください");
 		}
 
 		//デストラクタ
