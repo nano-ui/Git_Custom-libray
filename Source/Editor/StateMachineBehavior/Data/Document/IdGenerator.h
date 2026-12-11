@@ -1,5 +1,4 @@
 #pragma once
-#include <algorithm>
 #include <type_traits>
 
 namespace EditorGraph
@@ -8,12 +7,13 @@ namespace EditorGraph
 	class IdGenerator
 	{
 	public:
+		static_assert(std::is_unsigned_v<T> && !std::is_same_v<T, bool>, "bool以外の符号なし型を指定してください");
+
 		//コンストラクタ
 		explicit IdGenerator(T init_id)
 			:initial_id(init_id)
 			, next_id(init_id)
 		{
-			static_assert(std::is_unsigned_v<T> && !std::is_same_v<T, bool>, "bool以外の符号なし型を指定してください");
 		}
 
 		//デストラクタ
@@ -29,7 +29,8 @@ namespace EditorGraph
 		void SyncMaxId(T used_id)
 		{
 			if (used_id < initial_id)return;
-			next_id = (std::max)(next_id, used_id + 1);
+			T value = static_cast<T>(used_id + 1);
+			if (value > next_id)next_id = value;
 		}
 
 		//次のIDの確認
