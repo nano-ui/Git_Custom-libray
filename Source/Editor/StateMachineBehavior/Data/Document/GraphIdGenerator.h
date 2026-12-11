@@ -35,7 +35,7 @@ namespace EditorGraph
 		void Reset();
 
 	private:
-		IdGenerator node_id_generator;	//ノードIDの生成
-		IdGenerator link_id_generator;	//リンクIDの生成
+		IdGenerator<NodeId> node_id_generator;	//ノードIDの生成
+		IdGenerator<LinkId> link_id_generator;	//リンクIDの生成
 	};
 }
