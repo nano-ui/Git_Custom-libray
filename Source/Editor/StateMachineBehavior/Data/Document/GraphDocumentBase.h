@@ -51,10 +51,10 @@ namespace EditorGraph
 		void RemoveNodeLayout(NodeGraph::NodeId node_id) { editor_layout.erase(node_id); }
 
 		//ID発行クラスを取得
-		GraphIdGenerator& GetGraphIdGenerator() { return id_generator; }
+		NodeGraph::GraphIdGenerator& GetGraphIdGenerator() { return id_generator; }
 
 		//ID発行クラスを取得(読み取り専用)
-		const GraphIdGenerator& GetGraphIdGenerator()const { return id_generator; }
+		const NodeGraph::GraphIdGenerator& GetGraphIdGenerator()const { return id_generator; }
 
 	public:
 		//指定ノードのレイアウト情報を検索
@@ -72,7 +72,7 @@ namespace EditorGraph
 		}
 
 	private:
-		GraphIdGenerator id_generator;	//IDの発行
+		NodeGraph::GraphIdGenerator id_generator;	//IDの発行
 
 	private:
 		NodeGraph::AssetId asset_id;			//アセットID

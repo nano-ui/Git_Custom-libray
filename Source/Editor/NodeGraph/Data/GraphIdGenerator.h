@@ -2,7 +2,7 @@
 #include "Editor\NodeGraph\Data\NodeGraphIdTypes.h"
 #include "IdGenerator.h"
 
-namespace EditorGraph
+namespace NodeGraph
 {
 	class GraphIdGenerator
 	{

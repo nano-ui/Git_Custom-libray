@@ -1,7 +1,7 @@
 #pragma once
 #include <type_traits>
 
-namespace EditorGraph
+namespace NodeGraph
 {
 	template<typename T>
 	class IdGenerator
