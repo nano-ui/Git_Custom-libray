@@ -7,14 +7,14 @@ namespace EditorGraph
 	struct MetaInfo
 	{
 		GraphType type;			//グラフ種別
-		AssetId id;				//アセットID
+		NodeGraph::AssetId id;				//アセットID
 		std::string asset_name;	//アセット名	
 		std::string path;		//パス
 
 		MetaInfo()
 		{
 			type = GraphType::StateMachine;
-			id = InvalidAssetId;
+			id = NodeGraph::InvalidAssetId;
 			asset_name = "";
 			path = "";
 		}

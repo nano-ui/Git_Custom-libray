@@ -8,7 +8,7 @@ namespace EditorGraph
 	{
 	public:
 		//コンストラクタ
-		ConditionGraphDocument(AssetId id = InvalidAssetId);
+		ConditionGraphDocument(NodeGraph::AssetId id = NodeGraph::InvalidAssetId);
 
 		//デストラクタ
 		~ConditionGraphDocument()override;
@@ -24,30 +24,30 @@ namespace EditorGraph
 		void AddLink(const ConditionLinkData& link);
 
 		//ノードを削除
-		void RemoveNode(NodeId target_node_id);
+		void RemoveNode(NodeGraph::NodeId target_node_id);
 
 		//リンクを削除
-		void RemoveLink(LinkId target_link_id);
+		void RemoveLink(NodeGraph::LinkId target_link_id);
 
 	public:
 		//ノード情報を検索
-		ConditionNodeData* FindConditionNodeData(NodeId target_node_id);
+		ConditionNodeData* FindConditionNodeData(NodeGraph::NodeId target_node_id);
 
 		//ノード情報を検索(読み取り専用)
-		const ConditionNodeData* FindConditionNodeData(NodeId target_node_id)const;
+		const ConditionNodeData* FindConditionNodeData(NodeGraph::NodeId target_node_id)const;
 
 		//リンク情報を検索
-		ConditionLinkData* FindConditionLinkData(LinkId target_link_id);
+		ConditionLinkData* FindConditionLinkData(NodeGraph::LinkId target_link_id);
 
 		//リンク情報を検索(読み取り専用)
-		const ConditionLinkData* FindConditionLinkData(LinkId target_link_id)const;
+		const ConditionLinkData* FindConditionLinkData(NodeGraph::LinkId target_link_id)const;
 
 	public:
 		//終点IDの取得
-		NodeId GetResultId()const;
+		NodeGraph::NodeId GetResultId()const;
 
 		//終点IDの設定
-		void SetResultId(NodeId id);
+		void SetResultId(NodeGraph::NodeId id);
 
 		//ノード配列の取得
 		const ConditionNodeList& GetNodeList()const;
@@ -56,7 +56,7 @@ namespace EditorGraph
 		const ConditionLinkList& GetLinkList()const;
 
 	private:
-		NodeId result_id;				//終点ID
+		NodeGraph::NodeId result_id;				//終点ID
 		ConditionNodeList node_list;	//ノード配列
 		ConditionLinkList link_list;	//リンク配列
 	};

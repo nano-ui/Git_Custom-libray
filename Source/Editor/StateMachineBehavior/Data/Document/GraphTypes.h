@@ -1,4 +1,6 @@
 #pragma once
+#include "Editor\NodeGraph\Data\NodeGraphIdTypes.h"
+
 #include <cstdint>
 #include <string>
 #include <variant>
@@ -8,16 +10,6 @@
 //エディタグラフ情報
 namespace EditorGraph
 {
-	//各種IDの型エイリアス
-	using AssetId = uint64_t;	//アセットID
-	using NodeId = uint64_t;	//ノードID
-	using LinkId = uint64_t;	//リンクID
-
-	constexpr AssetId InvalidAssetId = 0;	//アセットIDの無効値
-	constexpr NodeId InvalidNodeId = 0;		//ノードIDの無効値
-	constexpr LinkId InvalidLinkId = 0;		//リンクIDの無効値
-	constexpr NodeId RootParentId = 0;		//ルート階層ID
-
 	//グラフの種類
 	enum class GraphType :uint8_t
 	{
@@ -28,6 +20,9 @@ namespace EditorGraph
 
 	using ParamValue = std::variant<int, float, bool, uint64_t, std::string>;	//可変パラメータ値の汎用型
 	using ParamMap = std::unordered_map<std::string, ParamValue>;				//パラメータ名をキーとした辞書
+
+	//一時的な橋渡し。ステップ2以降で削除
+	constexpr NodeGraph::NodeId RootParentId = 0;
 
 	//ノードの見た目情報
 	struct NodeLayout
@@ -45,17 +40,17 @@ namespace EditorGraph
 	//アクションノード情報
 	struct ActionNodeData
 	{
-		NodeId id;			//ノードID
+		NodeGraph::NodeId id;			//ノードID
 		std::string type;	//ノードの種類名
 		ParamMap params;	//パラメータマップ
 
 		ActionNodeData()
 		{
-			id = InvalidNodeId;
+			id = NodeGraph::InvalidNodeId;
 			type = "";
 			params = {};
 		}
 	};
 
-	using EditorLayout = std::unordered_map<NodeId, NodeLayout>;	//ノードIDをキーとしたレイアウト情報マップ
+	using EditorLayout = std::unordered_map<NodeGraph::NodeId, NodeLayout>;	//ノードIDをキーとしたレイアウト情報マップ
 }

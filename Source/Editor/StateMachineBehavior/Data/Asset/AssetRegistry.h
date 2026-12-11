@@ -21,14 +21,14 @@ namespace EditorGraph
 
 	public:
 		//登録
-		void RegisterAsset(AssetId id, MetaInfo& meta_info);
+		void RegisterAsset(NodeGraph::AssetId id, MetaInfo& meta_info);
 
 		//一括登録
 		void RegisterBulkAsset(const std::string& folder_path);
 
 	public:
 		//IDから削除
-		void RemoveAsset(AssetId id);
+		void RemoveAsset(NodeGraph::AssetId id);
 
 		//パスから削除
 		void RemoveAsset(const std::string& path);
@@ -38,7 +38,7 @@ namespace EditorGraph
 
 	public:
 		//メタ情報の検索・取得
-		const MetaInfo* FindMetaInfo(AssetId id);
+		const MetaInfo* FindMetaInfo(NodeGraph::AssetId id);
 
 		//メタ情報の検索・取得
 		const MetaInfo* FindMetaInfo(const std::string& path);
@@ -48,16 +48,16 @@ namespace EditorGraph
 
 	public:
 		//IDの登録済み判定
-		bool IsRegisterAsset(AssetId id)const;
+		bool IsRegisterAsset(NodeGraph::AssetId id)const;
 
 		//IDでのリンク切れ判定
-		bool BrokenLinkCheck(AssetId id)const;
+		bool BrokenLinkCheck(NodeGraph::AssetId id)const;
 
 		//パスでのリンク切れ判定
 		bool BrokenLinkCheck(const std::string& path)const;
 
 	private:
-		std::unordered_map<AssetId, MetaInfo> asset_map;				//アセット辞書
-		std::unordered_map<std::string, AssetId> normalize_path_map;	//正規化済みの辞書
+		std::unordered_map<NodeGraph::AssetId, MetaInfo> asset_map;				//アセット辞書
+		std::unordered_map<std::string, NodeGraph::AssetId> normalize_path_map;	//正規化済みの辞書
 	};
 }

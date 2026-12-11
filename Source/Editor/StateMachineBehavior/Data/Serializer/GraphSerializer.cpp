@@ -30,7 +30,7 @@ bool EditorGraph::GraphSerializer::LoadMetaInfo(const std::string& file_path, Me
 
 	//受け皿とバインドのセットアップ
 	float version = 0.0f;
-	AssetId id = InvalidAssetId;
+	NodeGraph::AssetId id = NodeGraph::InvalidAssetId;
 	std::string asset_name = "";
 	std::string graph_name = "";
 	json_serializer->RegisterVariable(u8"フォーマットバージョン", &version, SerializeTarget::Base);
@@ -45,7 +45,7 @@ bool EditorGraph::GraphSerializer::LoadMetaInfo(const std::string& file_path, Me
 		json_serializer->Clear();
 		return false;
 	}
-	if (id == InvalidAssetId)
+	if (id == NodeGraph::InvalidAssetId)
 	{
 		LOG_WARNING({ u8"読み込み" }, u8"無効なアセットIDを読み込んでいます(パス:%s ID:%u)", file_path.c_str(), id);
 		json_serializer->Clear();

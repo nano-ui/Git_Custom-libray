@@ -3,10 +3,10 @@
 #include <algorithm>
 
 //コンストラクタ
-EditorGraph::ConditionGraphDocument::ConditionGraphDocument(AssetId id)
+EditorGraph::ConditionGraphDocument::ConditionGraphDocument(NodeGraph::AssetId id)
 	:GraphDocumentBase(EditorGraph::GraphType::ConditionGraph, id)
 {
-	result_id = InvalidNodeId;
+	result_id = NodeGraph::InvalidNodeId;
 }
 
 //デストラクタ
@@ -18,13 +18,13 @@ void EditorGraph::ConditionGraphDocument::Reset()
 	GraphDocumentBase::Reset();
 	node_list.clear();
 	link_list.clear();
-	result_id = InvalidNodeId;
+	result_id = NodeGraph::InvalidNodeId;
 }
 
 //ノードを追加
 void EditorGraph::ConditionGraphDocument::AddNode(const ConditionNodeData& node)
 {
-	if (node.id == InvalidNodeId)
+	if (node.id == NodeGraph::InvalidNodeId)
 	{
 		LOG_WARNING({ u8"追加" }, u8"無効なノードIDが設定されています(ID:%zu)", node.id);
 		return;
@@ -41,7 +41,7 @@ void EditorGraph::ConditionGraphDocument::AddNode(const ConditionNodeData& node)
 //リンクを追加
 void EditorGraph::ConditionGraphDocument::AddLink(const ConditionLinkData& link)
 {
-	if (link.id == InvalidLinkId)
+	if (link.id == NodeGraph::InvalidLinkId)
 	{
 		LOG_WARNING({ u8"追加" }, u8"無効なリンクIDが設定されています(ID:%zu)", link.id);
 		return;
@@ -56,10 +56,10 @@ void EditorGraph::ConditionGraphDocument::AddLink(const ConditionLinkData& link)
 }
 
 //ノードを削除
-void EditorGraph::ConditionGraphDocument::RemoveNode(NodeId target_node_id)
+void EditorGraph::ConditionGraphDocument::RemoveNode(NodeGraph::NodeId target_node_id)
 {
 	//ガード処理
-	if (target_node_id == InvalidNodeId)
+	if (target_node_id == NodeGraph::InvalidNodeId)
 	{
 		LOG_WARNING({ u8"削除" }, u8"無効なノードIDを持つノードを削除しようとしています(ID:%zu)", target_node_id);
 		return;
@@ -96,9 +96,9 @@ void EditorGraph::ConditionGraphDocument::RemoveNode(NodeId target_node_id)
 }
 
 //リンクを削除
-void EditorGraph::ConditionGraphDocument::RemoveLink(LinkId target_link_id)
+void EditorGraph::ConditionGraphDocument::RemoveLink(NodeGraph::LinkId target_link_id)
 {
-	if (target_link_id == InvalidLinkId)
+	if (target_link_id == NodeGraph::InvalidLinkId)
 	{
 		LOG_WARNING({ u8"削除" }, u8"無効なリンクIDを持つリンクを削除しようとしています(ID:%zu)", target_link_id);
 		return;
@@ -115,11 +115,11 @@ void EditorGraph::ConditionGraphDocument::RemoveLink(LinkId target_link_id)
 }
 
 //ノード情報を検索
-EditorGraph::ConditionNodeData* EditorGraph::ConditionGraphDocument::FindConditionNodeData(NodeId target_node_id)
+EditorGraph::ConditionNodeData* EditorGraph::ConditionGraphDocument::FindConditionNodeData(NodeGraph::NodeId target_node_id)
 {
 	for (size_t node = 0; node < node_list.size(); ++node)
 	{
-		if (node_list[node].id == InvalidNodeId)continue;
+		if (node_list[node].id == NodeGraph::InvalidNodeId)continue;
 		if (node_list[node].id == target_node_id)
 		{
 			return &node_list[node];
@@ -130,11 +130,11 @@ EditorGraph::ConditionNodeData* EditorGraph::ConditionGraphDocument::FindConditi
 }
 
 //ノード情報を検索(読み取り専用)
-const EditorGraph::ConditionNodeData* EditorGraph::ConditionGraphDocument::FindConditionNodeData(NodeId target_node_id) const
+const EditorGraph::ConditionNodeData* EditorGraph::ConditionGraphDocument::FindConditionNodeData(NodeGraph::NodeId target_node_id) const
 {
 	for (size_t node = 0; node < node_list.size(); ++node)
 	{
-		if (node_list[node].id == InvalidNodeId)continue;
+		if (node_list[node].id == NodeGraph::InvalidNodeId)continue;
 		if (node_list[node].id == target_node_id)
 		{
 			return &node_list[node];
@@ -145,11 +145,11 @@ const EditorGraph::ConditionNodeData* EditorGraph::ConditionGraphDocument::FindC
 }
 
 //リンク情報を検索
-EditorGraph::ConditionLinkData* EditorGraph::ConditionGraphDocument::FindConditionLinkData(LinkId target_link_id)
+EditorGraph::ConditionLinkData* EditorGraph::ConditionGraphDocument::FindConditionLinkData(NodeGraph::LinkId target_link_id)
 {
 	for (size_t link = 0; link < link_list.size(); ++link)
 	{
-		if (link_list[link].id == InvalidLinkId)continue;
+		if (link_list[link].id == NodeGraph::InvalidLinkId)continue;
 		if (link_list[link].id == target_link_id)
 		{
 			return &link_list[link];
@@ -159,11 +159,11 @@ EditorGraph::ConditionLinkData* EditorGraph::ConditionGraphDocument::FindConditi
 }
 
 //リンク情報を検索(読み取り専用)
-const EditorGraph::ConditionLinkData* EditorGraph::ConditionGraphDocument::FindConditionLinkData(LinkId target_link_id) const
+const EditorGraph::ConditionLinkData* EditorGraph::ConditionGraphDocument::FindConditionLinkData(NodeGraph::LinkId target_link_id) const
 {
 	for (size_t link = 0; link < link_list.size(); ++link)
 	{
-		if (link_list[link].id == InvalidLinkId)continue;
+		if (link_list[link].id == NodeGraph::InvalidLinkId)continue;
 		if (link_list[link].id == target_link_id)
 		{
 			return &link_list[link];
@@ -173,15 +173,15 @@ const EditorGraph::ConditionLinkData* EditorGraph::ConditionGraphDocument::FindC
 }
 
 //終点IDの取得
-EditorGraph::NodeId EditorGraph::ConditionGraphDocument::GetResultId() const
+NodeGraph::NodeId EditorGraph::ConditionGraphDocument::GetResultId() const
 {
 	return result_id;
 }
 
 //終点IDの設定
-void EditorGraph::ConditionGraphDocument::SetResultId(NodeId id)
+void EditorGraph::ConditionGraphDocument::SetResultId(NodeGraph::NodeId id)
 {
-	if (id == InvalidNodeId)
+	if (id == NodeGraph::InvalidNodeId)
 	{
 		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されています(ID:%zu)", id);
 		return;

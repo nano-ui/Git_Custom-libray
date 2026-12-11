@@ -19,13 +19,13 @@ namespace EditorGraph
 	//条件ノード情報
 	struct ConditionNodeData
 	{
-		NodeId id;				//ノードID
+		NodeGraph::NodeId id;				//ノードID
 		ConditionNodeType type;	//条件ノードの種類
 		ParamMap params;		//パラメータ辞書
 
 		ConditionNodeData()
 		{
-			id = InvalidNodeId;
+			id = NodeGraph::InvalidNodeId;
 			type = ConditionNodeType::None;
 			params = {};
 		}
@@ -34,15 +34,15 @@ namespace EditorGraph
 	//条件リンク情報
 	struct ConditionLinkData
 	{
-		LinkId id;				//リンクID
-		NodeId from_node_id;	//遷移元ノードID
-		NodeId to_node_id;		//遷移先ノードID
+		NodeGraph::LinkId id;				//リンクID
+		NodeGraph::NodeId from_node_id;	//遷移元ノードID
+		NodeGraph::NodeId to_node_id;		//遷移先ノードID
 
 		ConditionLinkData()
 		{
-			id = InvalidLinkId;
-			from_node_id = InvalidNodeId;
-			to_node_id = InvalidNodeId;
+			id = NodeGraph::InvalidLinkId;
+			from_node_id = NodeGraph::InvalidNodeId;
+			to_node_id = NodeGraph::InvalidNodeId;
 		}
 	};
 

@@ -8,7 +8,7 @@ namespace EditorGraph
 	{
 	public:
 		//コンストラクタ
-		StateMachineDocument(AssetId id = InvalidAssetId);
+		StateMachineDocument(NodeGraph::AssetId id = NodeGraph::InvalidAssetId);
 
 		//デストラクタ
 		~StateMachineDocument()override;
@@ -24,59 +24,59 @@ namespace EditorGraph
 		void AddTransition(const TransitionData& transition);
 
 		//入退出ノードの設定
-		void SetLayerEntryExit(NodeId parent_id, const LayerEntryExit& layer_entry_exit);
+		void SetLayerEntryExit(NodeGraph::NodeId parent_id, const LayerEntryExit& layer_entry_exit);
 
 		//指定階層にアクションを追加
-		void AddActionNode(NodeId parent_id, const ActionNodeData& action);
+		void AddActionNode(NodeGraph::NodeId parent_id, const ActionNodeData& action);
 
 	private:
 		//IDの重複確認
-		bool IsUsedNodeId(NodeId id)const;
+		bool IsUsedNodeId(NodeGraph::NodeId id)const;
 
 	public:
 		//対象のステート情報を取得
-		StateData* FindState(const NodeId target_node_id);
+		StateData* FindState(const NodeGraph::NodeId target_node_id);
 
 		//対象のステート情報を取得(読み取り専用)
-		const StateData* FindState(const NodeId target_node_id)const;
+		const StateData* FindState(const NodeGraph::NodeId target_node_id)const;
 
 		//対象の遷移情報を取得
-		TransitionData* FindTransition(const LinkId target_link_id);
+		TransitionData* FindTransition(const NodeGraph::LinkId target_link_id);
 
 		//対象の遷移情報を取得(読み取り専用)
-		const TransitionData* FindTransition(const LinkId target_link_id)const;
+		const TransitionData* FindTransition(const NodeGraph::LinkId target_link_id)const;
 
 		//対象の入退出情報を取得
-		LayerEntryExit* FindLayerEntryExit(const NodeId target_parent_id);
+		LayerEntryExit* FindLayerEntryExit(const NodeGraph::NodeId target_parent_id);
 
 		//対象の入退出情報を取得(読み取り専用)
-		const LayerEntryExit* FindLayerEntryExit(const NodeId target_parent_id)const;
+		const LayerEntryExit* FindLayerEntryExit(const NodeGraph::NodeId target_parent_id)const;
 
 		//対象のアクション情報を取得
-		ActionNodeData* FindActionNode(const NodeId target_id);
+		ActionNodeData* FindActionNode(const NodeGraph::NodeId target_id);
 
 		//対象のアクション情報を取得(読み取り専用)
-		const ActionNodeData* FindActionNode(const NodeId target_id)const;
+		const ActionNodeData* FindActionNode(const NodeGraph::NodeId target_id)const;
 
 		//指定階層のアクション配列を取得
-		ActionNodeList* FindLayerActions(const NodeId parent_id);
+		ActionNodeList* FindLayerActions(const NodeGraph::NodeId parent_id);
 
 		//指定階層のアクション配列を取得(読み取り専用)
-		const ActionNodeList* FindLayerActions(const NodeId parent_id)const;
+		const ActionNodeList* FindLayerActions(const NodeGraph::NodeId parent_id)const;
 
 	public:
 		//対象ステートと関連する要素を削除
-		void RemoveState(const NodeId target_node_id);
+		void RemoveState(const NodeGraph::NodeId target_node_id);
 
 		//対象の遷移情報を削除
-		void RemoveTransition(const LinkId target_link_id);
+		void RemoveTransition(const NodeGraph::LinkId target_link_id);
 
 		//対象のアクションノードと関連する要素を削除
-		void RemoveActionNode(NodeId target_node_id);
+		void RemoveActionNode(NodeGraph::NodeId target_node_id);
 
 	private:
 		//子階層から遡って削除
-		void RemoveStateRecursive(const NodeId target_node_id);
+		void RemoveStateRecursive(const NodeGraph::NodeId target_node_id);
 
 	public:
 		//全階層のステート一覧を取得

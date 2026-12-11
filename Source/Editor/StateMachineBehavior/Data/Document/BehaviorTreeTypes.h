@@ -16,14 +16,14 @@ namespace EditorGraph
 	//ビヘイビアノード情報
 	struct BehaviorNodeData
 	{
-		NodeId id;						//ノードID
+		NodeGraph::NodeId id;						//ノードID
 		BehaviorNodeCategory category;	//ノードの種類
 		std::string type;				//ノード名
 		ParamMap params;				//パラメータ辞書
 
 		BehaviorNodeData()
 		{
-			id = InvalidNodeId;
+			id = NodeGraph::InvalidNodeId;
 			category = BehaviorNodeCategory::Root;
 			type = "";
 			params = {};
@@ -33,15 +33,15 @@ namespace EditorGraph
 	//親子関係リンク情報
 	struct BehaviorLinkData
 	{
-		LinkId id;				//リンクID
-		NodeId parent_node_id;	//親ノードID
-		NodeId child_node_id;	//子ノードID
+		NodeGraph::LinkId id;				//リンクID
+		NodeGraph::NodeId parent_node_id;	//親ノードID
+		NodeGraph::NodeId child_node_id;	//子ノードID
 
 		BehaviorLinkData()
 		{
-			id = InvalidLinkId;
-			parent_node_id = InvalidNodeId;
-			child_node_id = InvalidNodeId;
+			id = NodeGraph::InvalidLinkId;
+			parent_node_id = NodeGraph::InvalidNodeId;
+			child_node_id = NodeGraph::InvalidNodeId;
 		}
 	};
 

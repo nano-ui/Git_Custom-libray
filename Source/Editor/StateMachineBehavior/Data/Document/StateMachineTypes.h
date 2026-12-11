@@ -7,52 +7,52 @@ namespace EditorGraph
 	//ステート情報
 	struct StateData
 	{
-		NodeId id;				//ステートノードID
-		NodeId parent_state_id;	//親ステートノードID
+		NodeGraph::NodeId id;				//ステートノードID
+		NodeGraph::NodeId parent_state_id;	//親ステートノードID
 		std::string name;		//ステートノード名
-		AssetId behavior_id;	//ビヘイビアツリーID
+		NodeGraph::AssetId behavior_id;	//ビヘイビアツリーID
 
 		StateData()
 		{
-			id = InvalidNodeId;
-			parent_state_id = InvalidNodeId;
+			id = NodeGraph::InvalidNodeId;
+			parent_state_id = NodeGraph::InvalidNodeId;
 			name = "";
-			behavior_id = InvalidAssetId;
+			behavior_id = NodeGraph::InvalidAssetId;
 		}
 	};
 
 	//遷移条件情報
 	struct TransitionData
 	{
-		LinkId id;					//リンクID
-		NodeId from_state_id;		//遷移元のステートID
-		NodeId to_state_id;			//遷移先のステートID
-		AssetId condition_graph_id;	//遷移条件グラフID
+		NodeGraph::LinkId id;					//リンクID
+		NodeGraph::NodeId from_state_id;		//遷移元のステートID
+		NodeGraph::NodeId to_state_id;			//遷移先のステートID
+		NodeGraph::AssetId condition_graph_id;	//遷移条件グラフID
 
 		TransitionData()
 		{
-			id = InvalidLinkId;
-			from_state_id = InvalidNodeId;
-			to_state_id = InvalidNodeId;
-			condition_graph_id = InvalidAssetId;
+			id = NodeGraph::InvalidLinkId;
+			from_state_id = NodeGraph::InvalidNodeId;
+			to_state_id = NodeGraph::InvalidNodeId;
+			condition_graph_id = NodeGraph::InvalidAssetId;
 		}
 	};
 
 	//階層入退出情報
 	struct LayerEntryExit
 	{
-		NodeId entry_node_id;	//入場ノードID
-		NodeId exit_node_id;	//退出ノードID
+		NodeGraph::NodeId entry_node_id;	//入場ノードID
+		NodeGraph::NodeId exit_node_id;	//退出ノードID
 
 		LayerEntryExit()
 		{
-			entry_node_id = InvalidNodeId;
-			exit_node_id = InvalidNodeId;
+			entry_node_id = NodeGraph::InvalidNodeId;
+			exit_node_id = NodeGraph::InvalidNodeId;
 		}
 	};
 	using ActionNodeList = std::vector<ActionNodeData>;					//アクションノード配列
-	using LayerActionMap = std::unordered_map<NodeId, ActionNodeList>;	//階層アクションマップ
+	using LayerActionMap = std::unordered_map<NodeGraph::NodeId, ActionNodeList>;	//階層アクションマップ
 	using StateList = std::vector<StateData>;							//ステート配列
 	using TransitionList = std::vector<TransitionData>;					//遷移配列
-	using LayerEntryMap = std::unordered_map<NodeId, LayerEntryExit>;	//階層マップ
+	using LayerEntryMap = std::unordered_map<NodeGraph::NodeId, LayerEntryExit>;	//階層マップ
 }

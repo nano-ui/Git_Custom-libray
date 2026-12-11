@@ -9,7 +9,7 @@ namespace EditorGraph
 	{
 	public:
 		//コンストラクタ
-		GraphDocumentBase(const GraphType type, const AssetId id = InvalidAssetId)
+		GraphDocumentBase(const GraphType type, const NodeGraph::AssetId id = NodeGraph::InvalidAssetId)
 			: id_generator(), asset_id(id), graph_type(type) 
 		{
 		}
@@ -20,17 +20,17 @@ namespace EditorGraph
 		//初期状態にクリア
 		virtual void Reset()
 		{
-			asset_id = InvalidAssetId;
+			asset_id = NodeGraph::InvalidAssetId;
 			editor_layout.clear();
 			id_generator.Reset();
 		}
 
 	public:
 		//アセットIDの取得
-		AssetId GetAssetId()const { return asset_id; }
+		NodeGraph::AssetId GetAssetId()const { return asset_id; }
 
 		//アセットIDの設定
-		void SetAssetId(AssetId id) { asset_id = id; }
+		void SetAssetId(NodeGraph::AssetId id) { asset_id = id; }
 
 		//グラフの種類の取得
 		GraphType GetGraphType()const { return graph_type; }
@@ -45,10 +45,10 @@ namespace EditorGraph
 		EditorLayout& GetEditorLayout() { return editor_layout; }
 
 		//指定ノードのレイアウト情報を登録・更新
-		void SetNodeLayout(NodeId node_id, const NodeLayout& layout) { editor_layout[node_id] = layout; }
+		void SetNodeLayout(NodeGraph::NodeId node_id, const NodeLayout& layout) { editor_layout[node_id] = layout; }
 
 		//指定ノードのレイアウト情報を削除
-		void RemoveNodeLayout(NodeId node_id) { editor_layout.erase(node_id); }
+		void RemoveNodeLayout(NodeGraph::NodeId node_id) { editor_layout.erase(node_id); }
 
 		//ID発行クラスを取得
 		GraphIdGenerator& GetGraphIdGenerator() { return id_generator; }
@@ -58,14 +58,14 @@ namespace EditorGraph
 
 	public:
 		//指定ノードのレイアウト情報を検索
-		NodeLayout* FindNodeLayout(NodeId node_id)
+		NodeLayout* FindNodeLayout(NodeGraph::NodeId node_id)
 		{
 			auto it = editor_layout.find(node_id);
 			return (it != editor_layout.end()) ? &it->second : nullptr;
 		}
 
 		//指定ノードのレイアウト情報を検索(読み取り専用)
-		const NodeLayout* FindNodeLayout(NodeId node_id)const
+		const NodeLayout* FindNodeLayout(NodeGraph::NodeId node_id)const
 		{
 			auto it = editor_layout.find(node_id);
 			return (it != editor_layout.end()) ? &it->second : nullptr;
@@ -75,7 +75,7 @@ namespace EditorGraph
 		GraphIdGenerator id_generator;	//IDの発行
 
 	private:
-		AssetId asset_id;			//アセットID
+		NodeGraph::AssetId asset_id;			//アセットID
 		GraphType graph_type;		//グラフの種類
 		EditorLayout editor_layout;	//レイアウト情報
 	};

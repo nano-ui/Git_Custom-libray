@@ -11,10 +11,10 @@ EditorGraph::AssetRegistry::AssetRegistry() = default;
 EditorGraph::AssetRegistry::~AssetRegistry() = default;
 
 //登録
-void EditorGraph::AssetRegistry::RegisterAsset(AssetId id, MetaInfo& meta_info)
+void EditorGraph::AssetRegistry::RegisterAsset(NodeGraph::AssetId id, MetaInfo& meta_info)
 {
 	//ガード処理
-	if (id == InvalidAssetId)
+	if (id == NodeGraph::InvalidAssetId)
 	{
 		LOG_WARNING({ u8"引数" }, u8"無効なアセットIDが設定されています(ID:%u)", id);
 		return;
@@ -80,7 +80,7 @@ void EditorGraph::AssetRegistry::RegisterBulkAsset(const std::string& folder_pat
 }
 
 //IDから削除
-void EditorGraph::AssetRegistry::RemoveAsset(AssetId id)
+void EditorGraph::AssetRegistry::RemoveAsset(NodeGraph::AssetId id)
 {
 	//検索
 	auto found = asset_map.find(id);
@@ -119,7 +119,7 @@ void EditorGraph::AssetRegistry::Clear()
 }
 
 //メタ情報の検索・取得
-const EditorGraph::MetaInfo* EditorGraph::AssetRegistry::FindMetaInfo(AssetId id)
+const EditorGraph::MetaInfo* EditorGraph::AssetRegistry::FindMetaInfo(NodeGraph::AssetId id)
 {
 	auto found = asset_map.find(id);
 	if (found != asset_map.end())
@@ -157,7 +157,7 @@ const std::vector<EditorGraph::MetaInfo> EditorGraph::AssetRegistry::GetGraphTyp
 }
 
 //IDの登録済み判定
-bool EditorGraph::AssetRegistry::IsRegisterAsset(AssetId id) const
+bool EditorGraph::AssetRegistry::IsRegisterAsset(NodeGraph::AssetId id) const
 {
 	auto found = asset_map.find(id);
 	if (found != asset_map.end())return true;
@@ -165,7 +165,7 @@ bool EditorGraph::AssetRegistry::IsRegisterAsset(AssetId id) const
 }
 
 //IDでのリンク切れ判定
-bool EditorGraph::AssetRegistry::BrokenLinkCheck(AssetId id) const
+bool EditorGraph::AssetRegistry::BrokenLinkCheck(NodeGraph::AssetId id) const
 {
 	auto found = asset_map.find(id);
 	if (found == asset_map.end())

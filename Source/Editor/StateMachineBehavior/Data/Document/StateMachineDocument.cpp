@@ -3,7 +3,7 @@
 #include <algorithm>
 
 //コンストラクタ
-EditorGraph::StateMachineDocument::StateMachineDocument(AssetId id)
+EditorGraph::StateMachineDocument::StateMachineDocument(NodeGraph::AssetId id)
 	:GraphDocumentBase(GraphType::StateMachine, id)
 {
 
@@ -36,14 +36,14 @@ void EditorGraph::StateMachineDocument::AddState(const StateData& state)
 void EditorGraph::StateMachineDocument::AddTransition(const TransitionData& transition)
 {
 	//ガード処理
-	if (FindTransition(transition.id) || transition.id == InvalidLinkId)return;
+	if (FindTransition(transition.id) || transition.id == NodeGraph::InvalidLinkId)return;
 	//追加
 	transitions.push_back(transition);
 	GetGraphIdGenerator().SyncMaxLinkId(transition.id);
 }
 
 //入退出ノードの設定
-void EditorGraph::StateMachineDocument::SetLayerEntryExit(NodeId parent_id, const LayerEntryExit& layer_entry_exit)
+void EditorGraph::StateMachineDocument::SetLayerEntryExit(NodeGraph::NodeId parent_id, const LayerEntryExit& layer_entry_exit)
 {
 	if (IsUsedNodeId(layer_entry_exit.entry_node_id) || IsUsedNodeId(layer_entry_exit.exit_node_id))return;
 	layer_entries[parent_id] = layer_entry_exit;
@@ -52,7 +52,7 @@ void EditorGraph::StateMachineDocument::SetLayerEntryExit(NodeId parent_id, cons
 }
 
 //指定階層にアクションを追加
-void EditorGraph::StateMachineDocument::AddActionNode(NodeId parent_id, const ActionNodeData& action)
+void EditorGraph::StateMachineDocument::AddActionNode(NodeGraph::NodeId parent_id, const ActionNodeData& action)
 {
 	if (IsUsedNodeId(action.id))return;
 	action_map[parent_id].push_back(action);
@@ -60,9 +60,9 @@ void EditorGraph::StateMachineDocument::AddActionNode(NodeId parent_id, const Ac
 }
 
 //IDの重複確認
-bool EditorGraph::StateMachineDocument::IsUsedNodeId(NodeId id) const
+bool EditorGraph::StateMachineDocument::IsUsedNodeId(NodeGraph::NodeId id) const
 {
-	if (id == InvalidNodeId)
+	if (id == NodeGraph::InvalidNodeId)
 	{
 		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されました(ID:%zu)", id);
 		return true;
@@ -89,7 +89,7 @@ bool EditorGraph::StateMachineDocument::IsUsedNodeId(NodeId id) const
 }
 
 //対象のステート情報を取得
-EditorGraph::StateData* EditorGraph::StateMachineDocument::FindState(const NodeId target_node_id)
+EditorGraph::StateData* EditorGraph::StateMachineDocument::FindState(const NodeGraph::NodeId target_node_id)
 {
 	for (size_t node = 0; node < states.size(); ++node)
 	{
@@ -99,7 +99,7 @@ EditorGraph::StateData* EditorGraph::StateMachineDocument::FindState(const NodeI
 }
 
 //対象のステート情報を取得(読み取り専用)
-const EditorGraph::StateData* EditorGraph::StateMachineDocument::FindState(const NodeId target_node_id) const
+const EditorGraph::StateData* EditorGraph::StateMachineDocument::FindState(const NodeGraph::NodeId target_node_id) const
 {
 	for (size_t node = 0; node < states.size(); ++node)
 	{
@@ -109,7 +109,7 @@ const EditorGraph::StateData* EditorGraph::StateMachineDocument::FindState(const
 }
 
 //対象の遷移情報を取得
-EditorGraph::TransitionData* EditorGraph::StateMachineDocument::FindTransition(const LinkId target_link_id)
+EditorGraph::TransitionData* EditorGraph::StateMachineDocument::FindTransition(const NodeGraph::LinkId target_link_id)
 {
 	for (size_t link = 0; link < transitions.size(); ++link)
 	{
@@ -119,7 +119,7 @@ EditorGraph::TransitionData* EditorGraph::StateMachineDocument::FindTransition(c
 }
 
 //対象の遷移情報を取得(読み取り専用)
-const EditorGraph::TransitionData* EditorGraph::StateMachineDocument::FindTransition(const LinkId target_link_id) const
+const EditorGraph::TransitionData* EditorGraph::StateMachineDocument::FindTransition(const NodeGraph::LinkId target_link_id) const
 {
 	for (size_t link = 0; link < transitions.size(); ++link)
 	{
@@ -129,7 +129,7 @@ const EditorGraph::TransitionData* EditorGraph::StateMachineDocument::FindTransi
 }
 
 //対象の入退出情報を取得
-EditorGraph::LayerEntryExit* EditorGraph::StateMachineDocument::FindLayerEntryExit(const NodeId target_parent_id)
+EditorGraph::LayerEntryExit* EditorGraph::StateMachineDocument::FindLayerEntryExit(const NodeGraph::NodeId target_parent_id)
 {
 	auto found = layer_entries.find(target_parent_id);
 	if (found != layer_entries.end())return &found->second;
@@ -137,7 +137,7 @@ EditorGraph::LayerEntryExit* EditorGraph::StateMachineDocument::FindLayerEntryEx
 }
 
 //対象の入退出情報を取得(読み取り専用)
-const EditorGraph::LayerEntryExit* EditorGraph::StateMachineDocument::FindLayerEntryExit(const NodeId target_parent_id) const
+const EditorGraph::LayerEntryExit* EditorGraph::StateMachineDocument::FindLayerEntryExit(const NodeGraph::NodeId target_parent_id) const
 {
 	auto found = layer_entries.find(target_parent_id);
 	if (found != layer_entries.end())return &found->second;
@@ -145,7 +145,7 @@ const EditorGraph::LayerEntryExit* EditorGraph::StateMachineDocument::FindLayerE
 }
 
 //対象のアクション情報を取得
-EditorGraph::ActionNodeData* EditorGraph::StateMachineDocument::FindActionNode(const NodeId target_id)
+EditorGraph::ActionNodeData* EditorGraph::StateMachineDocument::FindActionNode(const NodeGraph::NodeId target_id)
 {
 	for (auto& [parent_id, action_list] : action_map)
 	{
@@ -158,7 +158,7 @@ EditorGraph::ActionNodeData* EditorGraph::StateMachineDocument::FindActionNode(c
 }
 
 //対象のアクション情報を取得(読み取り専用)
-const EditorGraph::ActionNodeData* EditorGraph::StateMachineDocument::FindActionNode(const NodeId target_id) const
+const EditorGraph::ActionNodeData* EditorGraph::StateMachineDocument::FindActionNode(const NodeGraph::NodeId target_id) const
 {
 	for (auto& [parent_id, action_list] : action_map)
 	{
@@ -171,7 +171,7 @@ const EditorGraph::ActionNodeData* EditorGraph::StateMachineDocument::FindAction
 }
 
 //指定階層のアクション配列を取得
-EditorGraph::ActionNodeList* EditorGraph::StateMachineDocument::FindLayerActions(const NodeId parent_id)
+EditorGraph::ActionNodeList* EditorGraph::StateMachineDocument::FindLayerActions(const NodeGraph::NodeId parent_id)
 {
 	auto found = action_map.find(parent_id);
 	if (found != action_map.end())return &found->second;
@@ -179,7 +179,7 @@ EditorGraph::ActionNodeList* EditorGraph::StateMachineDocument::FindLayerActions
 }
 
 //指定階層のアクション配列を取得(読み取り専用)
-const EditorGraph::ActionNodeList* EditorGraph::StateMachineDocument::FindLayerActions(const NodeId parent_id) const
+const EditorGraph::ActionNodeList* EditorGraph::StateMachineDocument::FindLayerActions(const NodeGraph::NodeId parent_id) const
 {
 	auto found = action_map.find(parent_id);
 	if (found != action_map.end())return &found->second;
@@ -187,13 +187,13 @@ const EditorGraph::ActionNodeList* EditorGraph::StateMachineDocument::FindLayerA
 }
 
 //対象ステートと関連する要素を削除
-void EditorGraph::StateMachineDocument::RemoveState(const NodeId target_node_id)
+void EditorGraph::StateMachineDocument::RemoveState(const NodeGraph::NodeId target_node_id)
 {
 	RemoveStateRecursive(target_node_id);
 }
 
 //対象の遷移情報を削除
-void EditorGraph::StateMachineDocument::RemoveTransition(const LinkId target_link_id)
+void EditorGraph::StateMachineDocument::RemoveTransition(const NodeGraph::LinkId target_link_id)
 {
 	for (size_t link = 0; link < transitions.size(); ++link)
 	{
@@ -206,7 +206,7 @@ void EditorGraph::StateMachineDocument::RemoveTransition(const LinkId target_lin
 }
 
 //対象のアクションノードと関連する要素を削除
-void EditorGraph::StateMachineDocument::RemoveActionNode(NodeId target_node_id)
+void EditorGraph::StateMachineDocument::RemoveActionNode(NodeGraph::NodeId target_node_id)
 {
 	//アクションノード本体の削除
 	for (auto& [parent_id, action_list] : action_map)
@@ -224,10 +224,10 @@ void EditorGraph::StateMachineDocument::RemoveActionNode(NodeId target_node_id)
 }
 
 //子階層から遡って削除
-void EditorGraph::StateMachineDocument::RemoveStateRecursive(const NodeId target_node_id)
+void EditorGraph::StateMachineDocument::RemoveStateRecursive(const NodeGraph::NodeId target_node_id)
 {
 	//子ステートのIDリストを集める
-	std::vector<NodeId> child_ids = {};
+	std::vector<NodeGraph::NodeId> child_ids = {};
 	for (size_t child_node = 0; child_node < states.size(); ++child_node)
 	{
 		if (states[child_node].parent_state_id == target_node_id)child_ids.push_back(states[child_node].id);
@@ -245,7 +245,7 @@ void EditorGraph::StateMachineDocument::RemoveStateRecursive(const NodeId target
 	auto found = action_map.find(target_node_id);
 	if (found != action_map.end())
 	{
-		std::vector<NodeId> actions = {};
+		std::vector<NodeGraph::NodeId> actions = {};
 		for (size_t action = 0; action < found->second.size(); ++action)
 		{
 			actions.push_back(found->second[action].id);
@@ -261,10 +261,10 @@ void EditorGraph::StateMachineDocument::RemoveStateRecursive(const NodeId target
 	auto entry_it = layer_entries.find(target_node_id);
 	if (entry_it != layer_entries.end())
 	{
-		const NodeId entry_id = entry_it->second.entry_node_id;
-		const NodeId exit_id = entry_it->second.exit_node_id;
-		if (entry_id != InvalidNodeId) std::erase_if(transitions, [entry_id](const TransitionData& transition) {return transition.from_state_id == entry_id || transition.to_state_id == entry_id; });
-		if (exit_id != InvalidNodeId) std::erase_if(transitions, [exit_id](const TransitionData& transition) {return transition.from_state_id == exit_id || transition.to_state_id == exit_id; });
+		const NodeGraph::NodeId entry_id = entry_it->second.entry_node_id;
+		const NodeGraph::NodeId exit_id = entry_it->second.exit_node_id;
+		if (entry_id != NodeGraph::InvalidNodeId) std::erase_if(transitions, [entry_id](const TransitionData& transition) {return transition.from_state_id == entry_id || transition.to_state_id == entry_id; });
+		if (exit_id != NodeGraph::InvalidNodeId) std::erase_if(transitions, [exit_id](const TransitionData& transition) {return transition.from_state_id == exit_id || transition.to_state_id == exit_id; });
 		RemoveNodeLayout(entry_id);
 		RemoveNodeLayout(exit_id);
 		layer_entries.erase(entry_it);
