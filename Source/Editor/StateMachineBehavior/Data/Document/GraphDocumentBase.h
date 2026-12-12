@@ -1,6 +1,7 @@
 #pragma once
 #include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
 #include "Editor\NodeGraph\Data\GraphIdGenerator.h"
+#include "Editor\NodeGraph\Data\NodeGraphLayoutTypes.h"
 
 namespace EditorGraph
 {
@@ -39,13 +40,13 @@ namespace EditorGraph
 		void SetGraphType(GraphType type) { graph_type = type; }
 
 		//レイアウトマップ全体の取得(読み取り専用)
-		const EditorLayout& GetEditorLayout() const { return editor_layout; }
+		const NodeGraph::EditorLayout& GetEditorLayout() const { return editor_layout; }
 
 		//レイアウトマップ全体の取得
-		EditorLayout& GetEditorLayout() { return editor_layout; }
+		NodeGraph::EditorLayout& GetEditorLayout() { return editor_layout; }
 
 		//指定ノードのレイアウト情報を登録・更新
-		void SetNodeLayout(NodeGraph::NodeId node_id, const NodeLayout& layout) { editor_layout[node_id] = layout; }
+		void SetNodeLayout(NodeGraph::NodeId node_id, const NodeGraph::NodeLayout& layout) { editor_layout[node_id] = layout; }
 
 		//指定ノードのレイアウト情報を削除
 		void RemoveNodeLayout(NodeGraph::NodeId node_id) { editor_layout.erase(node_id); }
@@ -58,14 +59,14 @@ namespace EditorGraph
 
 	public:
 		//指定ノードのレイアウト情報を検索
-		NodeLayout* FindNodeLayout(NodeGraph::NodeId node_id)
+		NodeGraph::NodeLayout* FindNodeLayout(NodeGraph::NodeId node_id)
 		{
 			auto it = editor_layout.find(node_id);
 			return (it != editor_layout.end()) ? &it->second : nullptr;
 		}
 
 		//指定ノードのレイアウト情報を検索(読み取り専用)
-		const NodeLayout* FindNodeLayout(NodeGraph::NodeId node_id)const
+		const NodeGraph::NodeLayout* FindNodeLayout(NodeGraph::NodeId node_id)const
 		{
 			auto it = editor_layout.find(node_id);
 			return (it != editor_layout.end()) ? &it->second : nullptr;
@@ -76,8 +77,8 @@ namespace EditorGraph
 
 	private:
 		NodeGraph::AssetId asset_id;			//アセットID
-		GraphType graph_type;		//グラフの種類
-		EditorLayout editor_layout;	//レイアウト情報
+		GraphType graph_type;					//グラフの種類
+		NodeGraph::EditorLayout editor_layout;	//レイアウト情報
 	};
 }
 

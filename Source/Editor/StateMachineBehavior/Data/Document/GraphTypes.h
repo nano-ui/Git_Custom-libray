@@ -3,7 +3,6 @@
 #include "Editor\NodeGraph\Data\NodeGraphParamTypes.h"
 
 #include <cstdint>
-#include <DirectXMath.h>
 
 //エディタグラフ情報
 namespace EditorGraph
@@ -19,19 +18,6 @@ namespace EditorGraph
 	//ルートノードを導入したら削除する
 	constexpr NodeGraph::NodeId RootParentId = 0;
 
-	//ノードの見た目情報
-	struct NodeLayout
-	{
-		DirectX::XMFLOAT2 position;		//ノード座標
-		DirectX::XMFLOAT4 link_color;	//リンクの色
-
-		NodeLayout()
-		{
-			position = { 0.0f,0.0f };
-			link_color = { 1.0f,1.0f,1.0f,1.0f };
-		}
-	};
-
 	//アクションノード情報
 	struct ActionNodeData
 	{
@@ -46,6 +32,4 @@ namespace EditorGraph
 			params = {};
 		}
 	};
-
-	using EditorLayout = std::unordered_map<NodeGraph::NodeId, NodeLayout>;	//ノードIDをキーとしたレイアウト情報マップ
 }

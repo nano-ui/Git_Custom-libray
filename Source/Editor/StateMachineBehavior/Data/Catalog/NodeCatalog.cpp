@@ -36,6 +36,7 @@ EditorGraph::NodeDefinition* EditorGraph::NodeCatalog::FindDefinition(NodeGraph:
 	auto found = node_map.find(target_node_type_id);
 	if (found == node_map.end())
 	{
+		//見つからない場合は nullptr を返す。ログは出さない
 		return nullptr;
 	}
 	return &found->second;
@@ -47,6 +48,7 @@ const EditorGraph::NodeDefinition* EditorGraph::NodeCatalog::FindDefinition(Node
 	auto found = node_map.find(target_node_type_id);
 	if (found == node_map.end())
 	{
+		//見つからない場合は nullptr を返す。ログは出さない
 		return nullptr;
 	}
 	return &found->second;
