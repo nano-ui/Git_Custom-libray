@@ -1,25 +1,28 @@
 #pragma once
 #include "Editor\NodeGraph\Data\NodeGraphIdTypes.h"
+#include "Editor\NodeGraph\Data\NodeGraphParamTypes.h"
+
+#include <cstdint>
+
+//リンクの実物の型のみを置く
 
 namespace NodeGraph
 {
-	//リンクのパラメータは今は各Documentが持つ(あとで変更)
-
-	using PinMunber = uint8_t;	//ピン番号
+	using PinNunber = uint8_t;	//ピン番号
 
 	//どのノードの何番目のピンかを指し示す
 	struct PinMark
 	{
-		NodeId id = InvalidNodeId;	//ノードID
-		PinMunber pin = 0;			//ピン番号
+		NodeId pin_node_id = InvalidNodeId;		//ノードID
+		PinNunber pin_number = 0;				//ピン番号
 	};
 
 	//リンク情報
 	struct LinkData
 	{
 		LinkId id = InvalidLinkId;	//リンクID
-		PinMark starting_point;		//始点
-		PinMark last_stop;			//終点
-		
+		PinMark from_link_id;		//始点
+		PinMark to_link_id;			//終点
+		ParamMap params;			//パラメータ情報辞書
 	};
 }
