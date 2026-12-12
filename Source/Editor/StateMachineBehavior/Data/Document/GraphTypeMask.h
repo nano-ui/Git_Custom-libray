@@ -16,13 +16,20 @@ namespace EditorGraph
 		BehaviorTree = 1 << 1,	//ビヘイビアツリー
 		Condition = 1 << 2,	//遷移条件
 	};
+}
+template<>struct EnableBitmaskOperators<EditorGraph::GraphTypeMask> : std::true_type {};
+
+namespace EditorGraph
+{
 	//グラフ種別をマスクに変換
 	constexpr GraphTypeMask ToGraphTypeMask(GraphType type)
 	{
-		return static_cast<GraphTypeMask>(static_cast<int>(type));
+		auto mask = static_cast<std::underlying_type_t<GraphType>>(type);
+		mask = (1 << mask);
+		return static_cast<GraphTypeMask>(mask);
 	}
 	//マスクの中に指定したグラフ種別が含まれているか確認
-	constexpr bool IsGraphTypeMask(GraphTypeMask mask, GraphType type)
+	constexpr bool HasGraphType(GraphTypeMask mask, GraphType type)
 	{
 		GraphTypeMask type_mask = ToGraphTypeMask(type);
 		return ((mask & type_mask) != GraphTypeMask::None);
@@ -31,4 +38,3 @@ namespace EditorGraph
 	static_assert(ToGraphTypeMask(GraphType::BehaviorTree) == GraphTypeMask::BehaviorTree, "GraphTypeMaskに新しいグラフ種別を追加しているか確認してください");
 	static_assert(ToGraphTypeMask(GraphType::ConditionGraph) == GraphTypeMask::Condition, "GraphTypeMaskに新しいグラフ種別を追加しているか確認してください");
 }
-template<>struct EnableBitmaskOperators<EditorGraph::GraphTypeMask> : std::true_type {};

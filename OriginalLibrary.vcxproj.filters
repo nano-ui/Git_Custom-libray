@@ -1265,7 +1265,7 @@
     <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphNodeTypes.h">
       <Filter>Source\Editor\NodeGraph\Data\NodeGraphNodeTypes</Filter>
     </ClInclude>
-    <ClInclude Include="Source\Editor\NodeGraph\Data\GraphTypeMask.h">
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphTypeMask.h">
       <Filter>Source\Editor\StateMachineBehavior\Data\Document\GraphTypeMask</Filter>
     </ClInclude>
   </ItemGroup>

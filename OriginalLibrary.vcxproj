@@ -438,7 +438,6 @@
     <ClInclude Include="Source\Editor\Log\LogEditor.h" />
     <ClInclude Include="Source\Editor\Log\LogFilterWindow.h" />
     <ClInclude Include="Source\Editor\NodeGraph\Data\GraphIdGenerator.h" />
-    <ClInclude Include="Source\Editor\NodeGraph\Data\GraphTypeMask.h" />
     <ClInclude Include="Source\Editor\NodeGraph\Data\IdGenerator.h" />
     <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphFormat.h" />
     <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphIdTypes.h" />
@@ -465,6 +464,7 @@
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphDocument.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\ConditionGraphTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase.h" />
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphTypeMask.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphTypes.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineDocument.h" />
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\StateMachineTypes.h" />
