@@ -12,9 +12,9 @@ namespace EditorGraph
 	enum class GraphTypeMask :uint8_t
 	{
 		None = 0,	//無し
-		StateMachine = 1 << 0,	//ステートマシン
-		BehaviorTree = 1 << 1,	//ビヘイビアツリー
-		Condition = 1 << 2,	//遷移条件
+		StateMachine	= 1 << 0,	//ステートマシン
+		BehaviorTree	= 1 << 1,	//ビヘイビアツリー
+		ConditionGraph	= 1 << 2,	//遷移条件
 	};
 }
 template<>struct EnableBitmaskOperators<EditorGraph::GraphTypeMask> : std::true_type {};
@@ -36,5 +36,5 @@ namespace EditorGraph
 	}
 	static_assert(ToGraphTypeMask(GraphType::StateMachine) == GraphTypeMask::StateMachine, "GraphTypeMaskに新しいグラフ種別を追加しているか確認してください");
 	static_assert(ToGraphTypeMask(GraphType::BehaviorTree) == GraphTypeMask::BehaviorTree, "GraphTypeMaskに新しいグラフ種別を追加しているか確認してください");
-	static_assert(ToGraphTypeMask(GraphType::ConditionGraph) == GraphTypeMask::Condition, "GraphTypeMaskに新しいグラフ種別を追加しているか確認してください");
+	static_assert(ToGraphTypeMask(GraphType::ConditionGraph) == GraphTypeMask::ConditionGraph, "GraphTypeMaskに新しいグラフ種別を追加しているか確認してください");
 }
