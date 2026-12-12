@@ -1,0 +1,34 @@
+#pragma once
+#include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
+#include "Utility\BitmaskOperators.h"
+
+#include <cstdint>
+
+//グラフのビット演算関係のみを置く
+
+namespace EditorGraph
+{
+	//グラフ種別のマスク
+	enum class GraphTypeMask :uint8_t
+	{
+		None = 0,	//無し
+		StateMachine = 1 << 0,	//ステートマシン
+		BehaviorTree = 1 << 1,	//ビヘイビアツリー
+		Condition = 1 << 2,	//遷移条件
+	};
+	//グラフ種別をマスクに変換
+	constexpr GraphTypeMask ToGraphTypeMask(GraphType type)
+	{
+		return static_cast<GraphTypeMask>(static_cast<int>(type));
+	}
+	//マスクの中に指定したグラフ種別が含まれているか確認
+	constexpr bool IsGraphTypeMask(GraphTypeMask mask, GraphType type)
+	{
+		GraphTypeMask type_mask = ToGraphTypeMask(type);
+		return ((mask & type_mask) != GraphTypeMask::None);
+	}
+	static_assert(ToGraphTypeMask(GraphType::StateMachine) == GraphTypeMask::StateMachine, "GraphTypeMaskに新しいグラフ種別を追加しているか確認してください");
+	static_assert(ToGraphTypeMask(GraphType::BehaviorTree) == GraphTypeMask::BehaviorTree, "GraphTypeMaskに新しいグラフ種別を追加しているか確認してください");
+	static_assert(ToGraphTypeMask(GraphType::ConditionGraph) == GraphTypeMask::Condition, "GraphTypeMaskに新しいグラフ種別を追加しているか確認してください");
+}
+template<>struct EnableBitmaskOperators<EditorGraph::GraphTypeMask> : std::true_type {};
