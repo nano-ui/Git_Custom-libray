@@ -3,6 +3,7 @@
 #include "Editor\NodeGraph\Data\NodeGraphParamTypes.h"
 
 #include <cstdint>
+#include <string>
 
 //エディタグラフ情報
 namespace EditorGraph
@@ -18,6 +19,7 @@ namespace EditorGraph
 	//ルートノードを導入したら削除する
 	constexpr NodeGraph::NodeId RootParentId = 0;
 
+	//HSM と BT で共通・実装ステップ2で置き換えを検討
 	//アクションノード情報
 	struct ActionNodeData
 	{
