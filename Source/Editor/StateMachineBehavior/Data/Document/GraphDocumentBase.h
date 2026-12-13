@@ -2,6 +2,10 @@
 #include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
 #include "Editor\NodeGraph\Data\GraphIdGenerator.h"
 #include "Editor\NodeGraph\Data\NodeGraphLayoutTypes.h"
+#include "Editor\NodeGraph\Data\NodeGraphLinkTypes.h"
+#include "Editor\NodeGraph\Data\NodeGraphNodeTypes.h"
+
+#include <vector>
 
 namespace EditorGraph
 {
@@ -10,75 +14,95 @@ namespace EditorGraph
 	{
 	public:
 		//コンストラクタ
-		GraphDocumentBase(const GraphType type, const NodeGraph::AssetId id = NodeGraph::InvalidAssetId)
-			: id_generator(), asset_id(id), graph_type(type) 
-		{
-		}
+		GraphDocumentBase(const GraphType type, const NodeGraph::AssetId id = NodeGraph::InvalidAssetId);
 
 		//デストラクタ
-		virtual ~GraphDocumentBase() = default;
+		virtual ~GraphDocumentBase();
 
 		//初期状態にクリア
-		virtual void Reset()
-		{
-			asset_id = NodeGraph::InvalidAssetId;
-			editor_layout.clear();
-			id_generator.Reset();
-		}
+		virtual void Reset();
 
 	public:
-		//アセットIDの取得
-		NodeGraph::AssetId GetAssetId()const { return asset_id; }
+		//ノードの追加
+		void AddNode(const NodeGraph::NodeData& data);
 
-		//アセットIDの設定
-		void SetAssetId(NodeGraph::AssetId id) { asset_id = id; }
+		//リンクの追加
+		void AddLink(const NodeGraph::LinkData& data);
 
-		//グラフの種類の取得
-		GraphType GetGraphType()const { return graph_type; }
+		//ノードの削除
+		void RemoveNode(const NodeGraph::NodeData& data);
 
-		//グラフの種類の設定
-		void SetGraphType(GraphType type) { graph_type = type; }
-
-		//レイアウトマップ全体の取得(読み取り専用)
-		const NodeGraph::EditorLayout& GetEditorLayout() const { return editor_layout; }
-
-		//レイアウトマップ全体の取得
-		NodeGraph::EditorLayout& GetEditorLayout() { return editor_layout; }
-
-		//指定ノードのレイアウト情報を登録・更新
-		void SetNodeLayout(NodeGraph::NodeId node_id, const NodeGraph::NodeLayout& layout) { editor_layout[node_id] = layout; }
-
-		//指定ノードのレイアウト情報を削除
-		void RemoveNodeLayout(NodeGraph::NodeId node_id) { editor_layout.erase(node_id); }
-
-		//ID発行クラスを取得
-		NodeGraph::GraphIdGenerator& GetGraphIdGenerator() { return id_generator; }
-
-		//ID発行クラスを取得(読み取り専用)
-		const NodeGraph::GraphIdGenerator& GetGraphIdGenerator()const { return id_generator; }
+		//リンクの削除
+		void RemoveLink(const NodeGraph::LinkData& data);
 
 	public:
 		//指定ノードのレイアウト情報を検索
-		NodeGraph::NodeLayout* FindNodeLayout(NodeGraph::NodeId node_id)
-		{
-			auto it = editor_layout.find(node_id);
-			return (it != editor_layout.end()) ? &it->second : nullptr;
-		}
+		NodeGraph::NodeLayout* FindNodeLayout(NodeGraph::NodeId node_id);
 
 		//指定ノードのレイアウト情報を検索(読み取り専用)
-		const NodeGraph::NodeLayout* FindNodeLayout(NodeGraph::NodeId node_id)const
-		{
-			auto it = editor_layout.find(node_id);
-			return (it != editor_layout.end()) ? &it->second : nullptr;
-		}
+		const NodeGraph::NodeLayout* FindNodeLayout(NodeGraph::NodeId node_id)const;
+
+		//指定ノードのノード情報を検索
+		NodeGraph::NodeData* FindNodeData(NodeGraph::NodeId node_id);
+
+		//指定ノードのノード情報を検索(読み取り専用)
+		const NodeGraph::NodeData* FindNodeData(NodeGraph::NodeId node_id)const;
+
+		//種別IDからノード情報の検索
+		NodeGraph::NodeData* FindNodeType(NodeGraph::NodeTypeId node_type_id);
+
+		//指定リンクのリンク情報を検索
+		NodeGraph::LinkData* FindLinkData(NodeGraph::LinkId link_id);
+
+		//指定リンクのリンク情報を検索(読み取り専用)
+		const NodeGraph::LinkData* FindLinkData(NodeGraph::LinkId link_id)const;
+
+	public:
+		//アセットIDの取得
+		NodeGraph::AssetId GetAssetId()const;
+
+		//アセットIDの設定
+		void SetAssetId(NodeGraph::AssetId id);
+
+		//グラフの種類の取得
+		GraphType GetGraphType()const;
+
+		//グラフの種類の設定
+		void SetGraphType(GraphType type);
+
+		//レイアウトマップ全体の取得(読み取り専用)
+		const NodeGraph::EditorLayout& GetEditorLayout() const;
+
+		//レイアウトマップ全体の取得
+		NodeGraph::EditorLayout& GetEditorLayout();
+
+		//ノード情報配列の取得
+		const std::vector<NodeGraph::NodeData>& GetNodeDataList()const;
+
+		//リンク情報配列の取得
+		const std::vector<NodeGraph::LinkData>& GetLinkDataList()const;
+
+		//指定ノードのレイアウト情報を登録・更新
+		void SetNodeLayout(NodeGraph::NodeId node_id, const NodeGraph::NodeLayout& layout);
+
+		//指定ノードのレイアウト情報を削除
+		void RemoveNodeLayout(NodeGraph::NodeId node_id);
+
+		//ID発行クラスを取得
+		NodeGraph::GraphIdGenerator* GetGraphIdGenerator();
+
+		//ID発行クラスを取得(読み取り専用)
+		const NodeGraph::GraphIdGenerator* GetGraphIdGenerator()const;
 
 	private:
 		NodeGraph::GraphIdGenerator id_generator;	//IDの発行
 
 	private:
-		NodeGraph::AssetId asset_id;			//アセットID
-		GraphType graph_type;					//グラフの種類
-		NodeGraph::EditorLayout editor_layout;	//レイアウト情報
+		NodeGraph::AssetId asset_id;						//アセットID
+		GraphType graph_type;								//グラフの種類
+		NodeGraph::EditorLayout editor_layout;				//レイアウト情報
+		std::vector<NodeGraph::LinkData> link_data_list;	//リンク情報配列
+		std::vector<NodeGraph::NodeData> node_data_list;	//ノード情報配列
 	};
 }
 

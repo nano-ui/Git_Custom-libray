@@ -37,7 +37,7 @@ void EditorGraph::BehaviorTreeDocument::AddNode(const BehaviorNodeData& node)
 		return;
 	}
 	nodes.push_back(node);
-	GetGraphIdGenerator().SyncMaxNodeId(node.id);
+	GetGraphIdGenerator()->SyncMaxNodeId(node.id);
 }
 
 //リンク追加
@@ -55,7 +55,7 @@ void EditorGraph::BehaviorTreeDocument::AddLink(const BehaviorLinkVariant& link)
 		return;
 	}
 	links.push_back(link);
-	GetGraphIdGenerator().SyncMaxLinkId(id);
+	GetGraphIdGenerator()->SyncMaxLinkId(id);
 }
 
 //ビヘイビアノードを検索
@@ -195,7 +195,7 @@ void EditorGraph::BehaviorTreeDocument::SetRootNodeId(const NodeGraph::NodeId no
 		return;
 	}
 	root_node_id = node_id;
-	GetGraphIdGenerator().SyncMaxNodeId(node_id);
+	GetGraphIdGenerator()->SyncMaxNodeId(node_id);
 }
 
 //ビヘイビアノード配列を取得

@@ -30,7 +30,7 @@ void EditorGraph::StateMachineDocument::AddState(const StateData& state)
 	if (IsUsedNodeId(state.id))return;
 	//追加
 	states.push_back(state);
-	GetGraphIdGenerator().SyncMaxNodeId(state.id);
+	GetGraphIdGenerator()->SyncMaxNodeId(state.id);
 }
 
 //遷移ノードの追加
@@ -40,7 +40,7 @@ void EditorGraph::StateMachineDocument::AddTransition(const TransitionData& tran
 	if (FindTransition(transition.id) || transition.id == NodeGraph::InvalidLinkId)return;
 	//追加
 	transitions.push_back(transition);
-	GetGraphIdGenerator().SyncMaxLinkId(transition.id);
+	GetGraphIdGenerator()->SyncMaxLinkId(transition.id);
 }
 
 //入退出ノードの設定
@@ -48,8 +48,8 @@ void EditorGraph::StateMachineDocument::SetLayerEntryExit(NodeGraph::NodeId pare
 {
 	if (IsUsedNodeId(layer_entry_exit.entry_node_id) || IsUsedNodeId(layer_entry_exit.exit_node_id))return;
 	layer_entries[parent_id] = layer_entry_exit;
-	GetGraphIdGenerator().SyncMaxNodeId(layer_entry_exit.entry_node_id);
-	GetGraphIdGenerator().SyncMaxNodeId(layer_entry_exit.exit_node_id);
+	GetGraphIdGenerator()->SyncMaxNodeId(layer_entry_exit.entry_node_id);
+	GetGraphIdGenerator()->SyncMaxNodeId(layer_entry_exit.exit_node_id);
 }
 
 //指定階層にアクションを追加
@@ -57,7 +57,7 @@ void EditorGraph::StateMachineDocument::AddActionNode(NodeGraph::NodeId parent_i
 {
 	if (IsUsedNodeId(action.id))return;
 	action_map[parent_id].push_back(action);
-	GetGraphIdGenerator().SyncMaxNodeId(action.id);
+	GetGraphIdGenerator()->SyncMaxNodeId(action.id);
 }
 
 //IDの重複確認

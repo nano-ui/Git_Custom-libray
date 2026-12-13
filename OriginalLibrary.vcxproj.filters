@@ -618,6 +618,9 @@
     <ClCompile Include="Source\Gameplay\GameObjects\Character\Character.cpp">
       <Filter>Source\Gameplay\GameObjects\Character</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase.cpp">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Document\GraphDocumentBase</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">

@@ -36,7 +36,7 @@ void EditorGraph::ConditionGraphDocument::AddNode(const ConditionNodeData& node)
 		return;
 	}
 	node_list.push_back(node);
-	GetGraphIdGenerator().SyncMaxNodeId(node.id);
+	GetGraphIdGenerator()->SyncMaxNodeId(node.id);
 }
 
 //リンクを追加
@@ -53,7 +53,7 @@ void EditorGraph::ConditionGraphDocument::AddLink(const ConditionLinkData& link)
 		return;
 	}
 	link_list.push_back(link);
-	GetGraphIdGenerator().SyncMaxLinkId(link.id);
+	GetGraphIdGenerator()->SyncMaxLinkId(link.id);
 }
 
 //ノードを削除
@@ -188,7 +188,7 @@ void EditorGraph::ConditionGraphDocument::SetResultId(NodeGraph::NodeId id)
 		return;
 	}
 	result_id = id;
-	GetGraphIdGenerator().SyncMaxNodeId(id);
+	GetGraphIdGenerator()->SyncMaxNodeId(id);
 }
 
 //ノード配列の取得
