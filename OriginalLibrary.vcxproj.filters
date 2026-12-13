@@ -1268,6 +1268,12 @@
     <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Document\GraphTypeMask.h">
       <Filter>Source\Editor\StateMachineBehavior\Data\Document\GraphTypeMask</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Editor\StateMachineBehavior\Data\Catalog\StateMachineNodeNames.h">
+      <Filter>Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeNames</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Utility\ConvertHash.h">
+      <Filter>Source\Utility\ConvertUtility\ConvertHash</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\SoureCode\fullscreen_quad.hlsli">
@@ -2099,6 +2105,12 @@
     </Filter>
     <Filter Include="Source\Editor\StateMachineBehavior\Data\Document\GraphTypeMask">
       <UniqueIdentifier>{50f3597f-387f-4554-8891-4f477984c57d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\StateMachineBehavior\Data\Catalog\NodeCatalog\StateMachineNodeNames">
+      <UniqueIdentifier>{c25b8944-4360-47bb-840c-e48ab4ad6269}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Utility\ConvertUtility\ConvertHash">
+      <UniqueIdentifier>{f27a9655-d239-41ce-a6e2-8a9c3aa990ab}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
