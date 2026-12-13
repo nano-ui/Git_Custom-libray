@@ -1274,6 +1274,9 @@
     <ClInclude Include="Source\Utility\ConvertHash.h">
       <Filter>Source\Utility\ConvertUtility\ConvertHash</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Editor\NodeGraph\Data\NodeGraphConvert.h">
+      <Filter>Source\Editor\NodeGraph\Data\NodeGraphConvert</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\SoureCode\fullscreen_quad.hlsli">
@@ -2111,6 +2114,9 @@
     </Filter>
     <Filter Include="Source\Utility\ConvertUtility\ConvertHash">
       <UniqueIdentifier>{f27a9655-d239-41ce-a6e2-8a9c3aa990ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\NodeGraph\Data\NodeGraphConvert">
+      <UniqueIdentifier>{3fa2a8ea-aa31-4a21-8e7f-20d0b3cc10e0}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

@@ -1,6 +1,6 @@
 #include "NodeCatalog.h"
 #include "Editor\NodeGraph\Data\NodeGraphFormat.h"
-#include "Utility\ConvertUtility.h"
+#include "Editor\NodeGraph\Data\NodeGraphConvert.h"
 #include "Engine\Core\Log\Log.h"
 
 //コンストラクタ
@@ -20,7 +20,7 @@ void EditorGraph::NodeCatalog::Register(NodeDefinition& node_definiton)
 		LOG_WARNING({ u8"登録" }, u8"識別名が空のノード定義は登録できません");
 		return;
 	}
-	node_definiton.type_id = ConvertUtility::CalculateHash(node_definiton.type_name);
+	node_definiton.type_id = NodeGraph::ToGraphTypeId(node_definiton.type_name);
 	const auto found = node_map.find(node_definiton.type_id);
 	if (found != node_map.end())
 	{
