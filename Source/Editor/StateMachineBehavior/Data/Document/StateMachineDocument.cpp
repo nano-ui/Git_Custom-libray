@@ -1,5 +1,7 @@
 #include "StateMachineDocument.h"
 #include "Editor\NodeGraph\Data\NodeGraphFormat.h"
+#include "Editor\NodeGraph\Data\NodeGraphConvert.h"
+#include "Editor\StateMachineBehavior\Data\Catalog\StateMachineNodeNames.h"
 #include "Engine\Core\Log\Log.h"
 #include <algorithm>
 
@@ -21,6 +23,12 @@ void EditorGraph::StateMachineDocument::Reset()
 	transitions.clear();
 	layer_entries.clear();
 	action_map.clear();
+}
+
+//ルートノードの種別IDを取得
+const NodeGraph::NodeTypeId EditorGraph::StateMachineDocument::GetRootNodeTypeId()
+{
+	return NodeGraph::ToNodeTypeId(EditorGraph::StateMachineTopContainer);
 }
 
 //ステートノードの追加

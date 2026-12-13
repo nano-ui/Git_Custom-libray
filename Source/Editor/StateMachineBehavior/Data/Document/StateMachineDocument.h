@@ -16,6 +16,9 @@ namespace EditorGraph
 		//リセット
 		void Reset()override;
 
+		//ルートノードの種別IDを取得
+		const NodeGraph::NodeTypeId GetRootNodeTypeId()override;
+
 	public:
 		//ステートノードの追加
 		void AddState(const StateData& state);

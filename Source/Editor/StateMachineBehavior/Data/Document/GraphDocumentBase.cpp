@@ -8,8 +8,8 @@ EditorGraph::GraphDocumentBase::GraphDocumentBase(const GraphType type, const No
 	, graph_type(type)
 	, node_data_list({})
 	, link_data_list({})
+	, id_generator()
 {
-	id_generator = {};
 }
 
 //デストラクタ
@@ -35,7 +35,7 @@ void EditorGraph::GraphDocumentBase::AddNode(const NodeGraph::NodeData& data)
 	}
 	if (FindNodeData(data.id))
 	{
-		LOG_WARNING({ u8"追加" }, u8"引数のIDが重複しています(ID" NODEGRAPH_FORMAT_NODEID ")", data.id);
+		LOG_WARNING({ u8"追加" }, u8"引数のIDが重複しています(ID:" NODEGRAPH_FORMAT_NODEID ")", data.id);
 		return;
 	}
 	node_data_list.push_back(data);
@@ -47,12 +47,12 @@ void EditorGraph::GraphDocumentBase::AddLink(const NodeGraph::LinkData& data)
 {
 	if (data.id == NodeGraph::InvalidLinkId)
 	{
-		LOG_WARNING({ u8"追加" }, u8"無効なノードIDが設定されています(ID:" NODEGRAPH_FORMAT_LINKID ")", data.id);
+		LOG_WARNING({ u8"追加" }, u8"無効なリンクIDが設定されています(ID:" NODEGRAPH_FORMAT_LINKID ")", data.id);
 		return;
 	}
 	if (FindLinkData(data.id))
 	{
-		LOG_WARNING({ u8"追加" }, u8"引数のIDが重複しています(ID" NODEGRAPH_FORMAT_LINKID ")", data.id);
+		LOG_WARNING({ u8"追加" }, u8"引数のIDが重複しています(ID:" NODEGRAPH_FORMAT_LINKID ")", data.id);
 		return;
 	}
 	link_data_list.push_back(data);
@@ -169,6 +169,25 @@ const NodeGraph::LinkData* EditorGraph::GraphDocumentBase::FindLinkData(NodeGrap
 	return nullptr;
 }
 
+//ルートを存在する状態にする
+void EditorGraph::GraphDocumentBase::EnsureRootExists()
+{
+	NodeGraph::NodeTypeId type_id = GetRootNodeTypeId();
+	if (type_id == NodeGraph::InvalidNodeTypeId)return;
+	if (FindNodeType(type_id))return;
+	NodeGraph::NodeData root_node;
+	root_node.id = id_generator.NodeIdGenerate();
+	root_node.type_id = type_id;
+	root_node.params = {};
+	AddNode(root_node);
+}
+
+//ルートノードの種別IDを取得
+const NodeGraph::NodeTypeId EditorGraph::GraphDocumentBase::GetRootNodeTypeId()
+{
+	return NodeGraph::InvalidNodeTypeId;
+}
+
 //アセットIDの取得
 NodeGraph::AssetId EditorGraph::GraphDocumentBase::GetAssetId() const
 {
@@ -187,6 +206,7 @@ EditorGraph::GraphType EditorGraph::GraphDocumentBase::GetGraphType() const
 	return graph_type;
 }
 
+//グラフの種類の設定
 void EditorGraph::GraphDocumentBase::SetGraphType(GraphType type)
 {
 	graph_type = type;

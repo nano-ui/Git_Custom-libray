@@ -22,7 +22,12 @@ namespace EditorGraph
 		//初期状態にクリア
 		virtual void Reset();
 
+		//ルートノードの種別IDを取得
+		virtual const NodeGraph::NodeTypeId GetRootNodeTypeId();
+
 	public:
+		//BT・条件グラフの AddNode などが基底クラスを隠している
+
 		//ノードの追加
 		void AddNode(const NodeGraph::NodeData& data);
 
@@ -58,6 +63,11 @@ namespace EditorGraph
 		const NodeGraph::LinkData* FindLinkData(NodeGraph::LinkId link_id)const;
 
 	public:
+		//ルートを存在する状態にする
+		void EnsureRootExists();
+
+	public:
+
 		//アセットIDの取得
 		NodeGraph::AssetId GetAssetId()const;
 
