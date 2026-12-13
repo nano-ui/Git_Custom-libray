@@ -34,7 +34,7 @@ namespace EditorGraph
 		std::string display_name;				//表示名
 		std::string category;					//メニュー階層
 		std::string description;				//説明文
-		GraphTypeMask target_graphs;				//対象のグラフ種類
+		GraphTypeMask target_graphs;			//対象のグラフ種類群
 		NodePinRule pin_rule;					//ピンの最小・最大数
 		NodeGraph::ParamMap default_params;		//初期パラメータ
 
