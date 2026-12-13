@@ -17,19 +17,18 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterAll(NodeCatalog& catalog)
 	RegisterEntryExitNode(catalog);
 }
 
-//最上位(開始)ノードの登録
+//最上位ノードの登録
 void EditorGraph::StateMachineNodeRegistrar::RegisterTopNode(NodeCatalog& catalog)
 {
 	NodeDefinition new_definition = {};
-	//int unlimited = new_definition.pin_rule.UnlimitedConnections;
 	new_definition.target_graphs = GraphTypeMask::StateMachine;
 	new_definition.pin_rule.max_input_pins = 0;
 	new_definition.pin_rule.min_input_pins = 0;
 	new_definition.pin_rule.max_output_pins = 0;
 	new_definition.pin_rule.min_output_pins = 0;
-	new_definition.display_name = StateContainerName;
-	new_definition.type_name = StateContainerName;
-	new_definition.category = StateContainerName;
+	new_definition.display_name = StateMachineTopContainer;
+	new_definition.type_name = StateMachineTopContainer;
+	new_definition.category = StateMachineTopContainer;
 	new_definition.description = u8"ステートマシンの最上位の入れ物";
 	catalog.Register(new_definition);
 }

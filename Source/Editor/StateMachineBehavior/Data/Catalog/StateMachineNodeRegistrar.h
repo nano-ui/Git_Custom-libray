@@ -18,7 +18,7 @@ namespace EditorGraph
 		static void RegisterAll(NodeCatalog& catalog);
 
 	private:
-		//最上位(開始)ノードの登録
+		//最上位ノードの登録
 		static void RegisterTopNode(NodeCatalog& catalog);
 
 		//ステートノードの登録

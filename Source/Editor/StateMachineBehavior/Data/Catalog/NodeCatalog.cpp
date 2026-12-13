@@ -20,7 +20,7 @@ void EditorGraph::NodeCatalog::Register(NodeDefinition& node_definiton)
 		LOG_WARNING({ u8"“o˜^" }, u8"¯•Ê–¼‚ª‹ó‚Ìƒm[ƒh’è‹`‚Í“o˜^‚Å‚«‚Ü‚¹‚ñ");
 		return;
 	}
-	node_definiton.type_id = NodeGraph::ToGraphTypeId(node_definiton.type_name);
+	node_definiton.type_id = NodeGraph::ToNodeTypeId(node_definiton.type_name);
 	const auto found = node_map.find(node_definiton.type_id);
 	if (found != node_map.end())
 	{

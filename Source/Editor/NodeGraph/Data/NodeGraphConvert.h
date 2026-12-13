@@ -9,7 +9,7 @@
 namespace NodeGraph
 {
 	//Ž¯•Ê–¼‚©‚çŽí•ÊID‚É•ÏŠ·
-	constexpr NodeGraph::NodeTypeId ToGraphTypeId(std::string_view name)
+	constexpr NodeGraph::NodeTypeId ToNodeTypeId(std::string_view name)
 	{
 		return ConvertHash::CalculateHash(name);
 	}
