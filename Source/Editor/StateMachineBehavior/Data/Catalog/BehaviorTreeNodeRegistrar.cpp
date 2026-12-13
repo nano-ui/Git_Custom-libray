@@ -20,7 +20,7 @@ void EditorGraph::BehaviorTreeNodeRegistrar::RegisterAll(NodeCatalog& catalog)
 void EditorGraph::BehaviorTreeNodeRegistrar::RegistrarRootNode(NodeCatalog& catalog)
 {
 	NodeDefinition new_root = {};
-	new_root.target_graph = GraphType::BehaviorTree;
+	new_root.target_graphs = GraphTypeMask::BehaviorTree;
 	new_root.pin_rule.max_input_pins = 0;
 	new_root.pin_rule.min_input_pins = 0;
 	new_root.pin_rule.max_output_pins = 1;
@@ -44,7 +44,7 @@ void EditorGraph::BehaviorTreeNodeRegistrar::RegistrarSelectorNode(NodeCatalog& 
 {
 	NodeDefinition new_selector = {};
 	int unlimited = new_selector.pin_rule.UnlimitedConnections;
-	new_selector.target_graph = GraphType::BehaviorTree;
+	new_selector.target_graphs = GraphTypeMask::BehaviorTree;
 	new_selector.pin_rule.max_input_pins = 1;
 	new_selector.pin_rule.min_input_pins = 1;
 	new_selector.pin_rule.max_output_pins = unlimited;
@@ -61,7 +61,7 @@ void EditorGraph::BehaviorTreeNodeRegistrar::RegisterWeightedNode(NodeCatalog& c
 {
 	NodeDefinition new_weight = {};
 	int unlimited = new_weight.pin_rule.UnlimitedConnections;
-	new_weight.target_graph = GraphType::BehaviorTree;
+	new_weight.target_graphs = GraphTypeMask::BehaviorTree;
 	new_weight.pin_rule.max_input_pins = 1;
 	new_weight.pin_rule.min_input_pins = 1;
 	new_weight.pin_rule.max_output_pins = unlimited;
@@ -77,7 +77,7 @@ void EditorGraph::BehaviorTreeNodeRegistrar::RegisterWeightedNode(NodeCatalog& c
 void EditorGraph::BehaviorTreeNodeRegistrar::RegistrarActionNode(NodeCatalog& catalog)
 {
 	NodeDefinition new_action = {};
-	new_action.target_graph = GraphType::BehaviorTree;
+	new_action.target_graphs = GraphTypeMask::BehaviorTree;
 	new_action.pin_rule.max_input_pins = 1;
 	new_action.pin_rule.min_input_pins = 1;
 	new_action.pin_rule.max_output_pins = 0;
@@ -93,7 +93,7 @@ void EditorGraph::BehaviorTreeNodeRegistrar::RegistrarActionNode(NodeCatalog& ca
 void EditorGraph::BehaviorTreeNodeRegistrar::RegistrarAnimationNode(NodeCatalog& catalog)
 {
 	NodeDefinition new_animation = {};
-	new_animation.target_graph = GraphType::BehaviorTree;
+	new_animation.target_graphs = GraphTypeMask::BehaviorTree | GraphTypeMask::StateMachine;
 	new_animation.pin_rule.max_input_pins = 1;
 	new_animation.pin_rule.min_input_pins = 1;
 	new_animation.pin_rule.max_output_pins = 0;

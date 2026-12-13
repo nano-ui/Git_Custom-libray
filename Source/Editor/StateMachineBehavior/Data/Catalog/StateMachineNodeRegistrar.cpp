@@ -20,7 +20,7 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterStateNode(NodeCatalog& cata
 {
 	NodeDefinition new_definition = {};
 	int unlimited = new_definition.pin_rule.UnlimitedConnections;
-	new_definition.target_graph = GraphType::StateMachine;
+	new_definition.target_graphs = GraphTypeMask::StateMachine;
 	new_definition.pin_rule.max_input_pins = unlimited;
 	new_definition.pin_rule.min_input_pins = 0;
 	new_definition.pin_rule.max_output_pins = unlimited;
@@ -38,7 +38,7 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterSubStateNode(NodeCatalog& c
 {
 	NodeDefinition new_definition = {};
 	int unlimited = new_definition.pin_rule.UnlimitedConnections;
-	new_definition.target_graph = GraphType::StateMachine;
+	new_definition.target_graphs = GraphTypeMask::StateMachine;
 	new_definition.pin_rule.max_input_pins = unlimited;
 	new_definition.pin_rule.min_input_pins = 0;
 	new_definition.pin_rule.max_output_pins = unlimited;
@@ -55,7 +55,7 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterSubStateNode(NodeCatalog& c
 void EditorGraph::StateMachineNodeRegistrar::RegisterEntryExitNode(NodeCatalog& catalog)
 {
 	NodeDefinition new_entry = {};
-	new_entry.target_graph = GraphType::StateMachine;
+	new_entry.target_graphs = GraphTypeMask::StateMachine;
 	new_entry.pin_rule.min_input_pins = 0;
 	new_entry.pin_rule.max_input_pins = 0;
 	new_entry.pin_rule.min_output_pins = 1;
@@ -68,7 +68,7 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterEntryExitNode(NodeCatalog& 
 
 	NodeDefinition new_exit = {};
 	int unlimited = new_exit.pin_rule.UnlimitedConnections;
-	new_exit.target_graph = GraphType::StateMachine;
+	new_exit.target_graphs = GraphTypeMask::StateMachine;
 	new_exit.pin_rule.min_input_pins = 1;
 	new_exit.pin_rule.max_input_pins = unlimited;
 	new_exit.pin_rule.min_output_pins = 0;

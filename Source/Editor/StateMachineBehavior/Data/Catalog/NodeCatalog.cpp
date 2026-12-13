@@ -58,9 +58,10 @@ const EditorGraph::NodeDefinition* EditorGraph::NodeCatalog::FindDefinition(Node
 std::vector<const EditorGraph::NodeDefinition*> EditorGraph::NodeCatalog::GetDefinitionByGraphType(GraphType type)
 {
 	std::vector<const NodeDefinition*> result_list = {};
+	GraphTypeMask mask = EditorGraph::ToGraphTypeMask(type);
 	for (const auto& [id, node] : node_map)
 	{
-		if (node.target_graph == type)
+		if (node.target_graphs == mask)
 		{
 			result_list.push_back(&node);
 		}
@@ -72,9 +73,10 @@ std::vector<const EditorGraph::NodeDefinition*> EditorGraph::NodeCatalog::GetDef
 const std::vector<const EditorGraph::NodeDefinition*> EditorGraph::NodeCatalog::GetDefinitionByGraphType(GraphType type) const
 {
 	std::vector<const NodeDefinition*> result_list = {};
+	GraphTypeMask mask = EditorGraph::ToGraphTypeMask(type);
 	for (const auto& [id, node] : node_map)
 	{
-		if (node.target_graph == type)
+		if (node.target_graphs == mask)
 		{
 			result_list.push_back(&node);
 		}

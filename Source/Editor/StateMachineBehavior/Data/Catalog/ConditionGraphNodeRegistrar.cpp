@@ -29,7 +29,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterBaseCondition(NodeCatalog
 void EditorGraph::ConditionGraphNodeRegistrar::RegisterResult(NodeCatalog& catalog)
 {
 	NodeDefinition new_result = {};
-	new_result.target_graph = GraphType::ConditionGraph;
+	new_result.target_graphs = GraphTypeMask::ConditionGraph;
 	new_result.type_name = "Result";
 	new_result.display_name = "Result";
 	new_result.category = "BaseCondition";
@@ -46,7 +46,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterAnd(NodeCatalog& catalog)
 {
 	NodeDefinition new_and_node = {};
 	int unlimited = new_and_node.pin_rule.UnlimitedConnections;
-	new_and_node.target_graph = GraphType::ConditionGraph;
+	new_and_node.target_graphs = GraphTypeMask::ConditionGraph;
 	new_and_node.type_name = "AND";
 	new_and_node.display_name = "AND";
 	new_and_node.category = "BaseCondition";
@@ -63,7 +63,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterOR(NodeCatalog& catalog)
 {
 	NodeDefinition new_or_node = {};
 	int unlimited = new_or_node.pin_rule.UnlimitedConnections;
-	new_or_node.target_graph = GraphType::ConditionGraph;
+	new_or_node.target_graphs = GraphTypeMask::ConditionGraph;
 	new_or_node.type_name = "OR";
 	new_or_node.display_name = "OR";
 	new_or_node.category = "BaseCondition";
@@ -80,7 +80,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterNot(NodeCatalog& catalog)
 {
 	NodeDefinition new_not_node = {};
 	int unlimited = new_not_node.pin_rule.UnlimitedConnections;
-	new_not_node.target_graph = GraphType::ConditionGraph;
+	new_not_node.target_graphs = GraphTypeMask::ConditionGraph;
 	new_not_node.type_name = "NOT";
 	new_not_node.display_name = "NOT";
 	new_not_node.category = "BaseCondition";
@@ -104,7 +104,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterTypeNodes(NodeCatalog& ca
 void EditorGraph::ConditionGraphNodeRegistrar::RegisterTypeInt(NodeCatalog& catalog)
 {
 	NodeDefinition new_difiniton = {};
-	new_difiniton.target_graph = GraphType::ConditionGraph;
+	new_difiniton.target_graphs = GraphTypeMask::ConditionGraph;
 	new_difiniton.category = "Variable";
 	new_difiniton.type_name = "Int";
 	new_difiniton.display_name = "Int";
@@ -123,7 +123,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterTypeInt(NodeCatalog& cata
 void EditorGraph::ConditionGraphNodeRegistrar::RegisterTypeFloat(NodeCatalog& catalog)
 {
 	NodeDefinition new_difiniton = {};
-	new_difiniton.target_graph = GraphType::ConditionGraph;
+	new_difiniton.target_graphs = GraphTypeMask::ConditionGraph;
 	new_difiniton.category = "Variable";
 	new_difiniton.type_name = "Float";
 	new_difiniton.display_name = "Float";
@@ -142,7 +142,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterTypeFloat(NodeCatalog& ca
 void EditorGraph::ConditionGraphNodeRegistrar::RegisterTypeBool(NodeCatalog& catalog)
 {
 	NodeDefinition new_difiniton = {};
-	new_difiniton.target_graph = GraphType::ConditionGraph;
+	new_difiniton.target_graphs = GraphTypeMask::ConditionGraph;
 	new_difiniton.category = "Variable";
 	new_difiniton.type_name = "Bool";
 	new_difiniton.display_name = "Bool";
@@ -161,7 +161,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterTypeBool(NodeCatalog& cat
 void EditorGraph::ConditionGraphNodeRegistrar::RegisterCompartNodes(NodeCatalog& catalog)
 {
 	NodeDefinition new_difiniton = {};
-	new_difiniton.target_graph = GraphType::ConditionGraph;
+	new_difiniton.target_graphs = GraphTypeMask::ConditionGraph;
 	new_difiniton.category = "Compare";
 	new_difiniton.type_name = "Compare";
 	new_difiniton.display_name = "Compare";
@@ -186,7 +186,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterJudgmentNodes(NodeCatalog
 void EditorGraph::ConditionGraphNodeRegistrar::RegisterDistanceJudgment(NodeCatalog& catalog)
 {
 	NodeDefinition new_distance_node = {};
-	new_distance_node.target_graph = GraphType::ConditionGraph;
+	new_distance_node.target_graphs = GraphTypeMask::ConditionGraph;
 	new_distance_node.category = "JudgmentCondition";
 	new_distance_node.type_name = "DistanceJudgment";
 	new_distance_node.display_name = "DistanceJudgment";
@@ -203,7 +203,7 @@ void EditorGraph::ConditionGraphNodeRegistrar::RegisterDistanceJudgment(NodeCata
 void EditorGraph::ConditionGraphNodeRegistrar::RegisterRatioJudgment(NodeCatalog& catalog)
 {
 	NodeDefinition new_difiniton = {};
-	new_difiniton.target_graph = GraphType::ConditionGraph;
+	new_difiniton.target_graphs = GraphTypeMask::ConditionGraph;
 	new_difiniton.category = "JudgmentCondition";
 	new_difiniton.type_name = "RatioJudgment";
 	new_difiniton.display_name = "RatioJudgment";

@@ -2,6 +2,7 @@
 #include "Editor\NodeGraph\Data\NodeGraphIdTypes.h"
 #include "Editor\NodeGraph\Data\NodeGraphParamTypes.h"
 #include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
+#include "Editor\StateMachineBehavior\Data\Document\GraphTypeMask.h"
 #include <string>
 
 namespace EditorGraph
@@ -33,18 +34,18 @@ namespace EditorGraph
 		std::string display_name;				//表示名
 		std::string category;					//メニュー階層
 		std::string description;				//説明文
-		GraphType target_graph;					//対象のグラフ種類
+		GraphTypeMask target_graphs;				//対象のグラフ種類
 		NodePinRule pin_rule;					//ピンの最小・最大数
 		NodeGraph::ParamMap default_params;		//初期パラメータ
 
 		NodeDefinition()
 		{
+			target_graphs = GraphTypeMask::None;
 			type_id = 0;
 			type_name = "";
 			display_name = "";
 			category = "";
 			description = "";
-			target_graph = EditorGraph::GraphType::StateMachine;
 			pin_rule = {};
 			default_params = {};
 		}
