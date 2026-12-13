@@ -1,5 +1,6 @@
 #pragma once
 #include "NodeCatalogTypes.h"
+#include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
 
 #include <unordered_map>
 #include <vector>

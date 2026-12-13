@@ -1,7 +1,6 @@
 #pragma once
 #include "Editor\NodeGraph\Data\NodeGraphIdTypes.h"
 #include "Editor\NodeGraph\Data\NodeGraphParamTypes.h"
-#include "Editor\StateMachineBehavior\Data\Document\GraphTypes.h"
 #include "Editor\StateMachineBehavior\Data\Document\GraphTypeMask.h"
 #include <string>
 
