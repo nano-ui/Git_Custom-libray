@@ -85,7 +85,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 				LOG_WARNING({ u8"ŒŸõ" }, u8"“o˜^‚³‚ê‚Ä‚¢‚È‚¢ID‚ªŒÄ‚Ño‚³‚ê‚Ü‚µ‚½(ID:%zu)", id);
 				return;
 			}
-			blackboard->SetValue(solder_thouger, static_cast<int>(found->second));
+			blackboard->SetValue(soldier_thouger, static_cast<int>(found->second));
 		}
 	);
 }
