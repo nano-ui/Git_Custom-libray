@@ -63,7 +63,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return ConvertUtility::ConvertNormalized(health->GetHealth(), 0.0f, health->GetMaxHealth());
 		}
 	);
-	thougths_map[id] = SolderThougths::Attack;
+	thougths_map[id] = SoldierThougths::Attack;
 
 	id = utility_ai->RegisterAction(u8"‘Þ‚­");
 	utility_ai->AddRequirements(id, u8"‘Ì—Í", [this]()
@@ -73,7 +73,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return ConvertUtility::ConvertInverseNormalized(health->GetHealth(), 0.0f, health->GetMaxHealth());
 		}
 	);
-	thougths_map[id] = SolderThougths::Withdraw;
+	thougths_map[id] = SoldierThougths::Withdraw;
 
 	utility_ai->RegisterCallback([this](size_t id)
 		{

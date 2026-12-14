@@ -133,44 +133,9 @@
                 },
                 {
                     "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
-                            "CompOp": 0,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 5,
-                            "VariableName": "",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        }
-                    ],
+                    "Conditions": [],
                     "EndPinID": 101,
                     "ID": 163,
-                    "StartPinID": 130
-                },
-                {
-                    "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
-                            "CompOp": 0,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 5,
-                            "VariableName": "",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        }
-                    ],
-                    "EndPinID": 105,
-                    "ID": 164,
                     "StartPinID": 130
                 },
                 {
@@ -193,6 +158,40 @@
                     "EndPinID": 129,
                     "ID": 165,
                     "StartPinID": 106
+                },
+                {
+                    "BlendTime": 0.20000000298023224,
+                    "Conditions": [
+                        {
+                            "CompOp": 0,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 5,
+                            "VariableName": "",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        },
+                        {
+                            "CompOp": 2,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "移動速度",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
+                    "EndPinID": 105,
+                    "ID": 204,
+                    "StartPinID": 130
                 }
             ],
             "Nodes": [
@@ -964,6 +963,6 @@
             ]
         }
     ],
-    "NextID": 204,
+    "NextID": 205,
     "TargetModelPath": "Data\\Model\\Character\\Player\\Greystone_WhiteTiger.gltf"
 }

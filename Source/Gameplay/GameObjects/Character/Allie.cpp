@@ -9,6 +9,7 @@
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
 #include "Gameplay\Components\AI\Utility\UtilityAIComponent.h"
 #include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.h"
+#include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsTypes.h"
 #include "Gameplay\Components\Sensor\VisionSensorComponent.h"
 #include "Gameplay\Components\Movement\Move\LinearMove.h"
 #include "Gameplay\Components\Movement\MovementComponent.h"
@@ -69,20 +70,40 @@ void Allie::Update(float elapsed_time)
 	int int_action = static_cast<int>(TacticalAction::None);
 	int_action = blackboard->GetValue(current_tactical_action, int_action);
 	TacticalAction tactical_action = static_cast<TacticalAction>(int_action);
+	//デバッグ用に仮でNoneを入れる
+	tactical_action = TacticalAction::None;
 
 	//目標座標が設定されている場合は戦術に関わらず移動を最優先する
-	if (has_target)
-	{
-		MoveTarget(elapsed_time);
-		return;
-	}
-
+	//if (has_target)
+	//{
+	//	MoveTarget(elapsed_time);
+	//	return;
+	//}
+	
 	//戦術行動に応じた移動処理の分岐
 	switch (tactical_action)
 	{
 	case TacticalAction::None:
 	{
-		Character::Move(elapsed_time, 0.0f, 0.0f);
+		//Character::Move(elapsed_time, 0.0f, 0.0f);
+		int soldier = static_cast<int>(SoldierThougths::None);
+		soldier = blackboard->GetValue(soldier_thouger, int_action);
+		SoldierThougths thoughts = static_cast<SoldierThougths>(soldier);
+
+		switch (thoughts)
+		{
+		case SoldierThougths::None:
+			break;
+		case SoldierThougths::Attack:
+			UpdateChase(elapsed_time);
+			break;
+		case SoldierThougths::Withdraw:
+			UpdateWithdraw(elapsed_time);
+			break;
+		default:
+			break;
+		}
+		//UpdateChase(elapsed_time);
 		break;
 	}
 	case TacticalAction::Formation:
@@ -259,7 +280,59 @@ void Allie::UpdateChase(float elapsed_time)
 	//実際に移動
 	Character::Move(elapsed_time, dir_x, dir_z);
 	Character::Tuen(elapsed_time, dir_x, dir_z);
+}
 
+//対象から逃げる
+void Allie::UpdateWithdraw(float elapsed_time)
+{
+	constexpr float EPSILON_DISTANCE_SQ = 0.0001f;
+	target_transform = target_selector->GetTransformComponent();
+	DirectX::XMFLOAT3 move_velocity = { 0.0f,0.0f,0.0f };
+	if (!target_transform.lock())return;
+	else
+	{
+		//座標の取得
+		DirectX::XMFLOAT3 current_pos = transform_component->GetPosition();
+		DirectX::XMFLOAT3 target_pos = target_transform.lock()->GetPosition();
+		target_pos.y = current_pos.y;
+
+		//距離を算出
+		DirectX::XMVECTOR current_v = DirectX::XMLoadFloat3(&current_pos);
+		DirectX::XMVECTOR target_v = DirectX::XMLoadFloat3(&target_pos);
+		DirectX::XMVECTOR diff_v = DirectX::XMVectorSubtract(target_v, current_v);
+		DirectX::XMVECTOR dist_sq_v = DirectX::XMVector3LengthSq(diff_v);
+
+		float distance_sq = 0.0f;
+		DirectX::XMStoreFloat(&distance_sq, dist_sq_v);
+		float safe_dis = 20.0f;
+		if (distance_sq >= safe_dis*safe_dis)
+		{
+			Character::Move(elapsed_time, 0.0f, 0.0f);
+			return;
+		}
+		float stop_distance_sq = stop_distance * stop_distance;
+		if (distance_sq <= stop_distance_sq || distance_sq < EPSILON_DISTANCE_SQ)
+		{
+			Character::Move(elapsed_time, 0.0f, 0.0f);
+			return;
+		}
+
+		//移動速度を算出
+		move_velocity = linear_move->UpdateLiner(current_pos, target_pos, movement_component->GetMaxSpeed());
+	}
+	float length = std::sqrtf((move_velocity.x * move_velocity.x) + (move_velocity.z * move_velocity.z));
+	if (length < EPSILON_DISTANCE_SQ)
+	{
+		Character::Move(elapsed_time, 0.0f, 0.0f);
+		return;
+	}
+
+	float dir_x = move_velocity.x / length;
+	float dir_z = move_velocity.z / length;
+
+	//実際に移動
+	Character::Move(elapsed_time, -dir_x, -dir_z);
+	Character::Tuen(elapsed_time, -dir_x, -dir_z);
 }
 
 //デフォルトパスの取得

@@ -50,6 +50,6 @@ private:
 	std::weak_ptr<HealthComponent> health_component;		//体力
 
 private:
-	std::unordered_map<size_t, SolderThougths> thougths_map;	//思考の辞書
+	std::unordered_map<size_t, SoldierThougths> thougths_map;	//思考の辞書
 };
 
