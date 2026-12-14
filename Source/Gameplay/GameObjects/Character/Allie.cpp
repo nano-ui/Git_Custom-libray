@@ -7,6 +7,7 @@
 #include "Gameplay\Components\AI\HateComponent.h"
 #include "Gameplay\Components\AI\PerceptionComponent.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
+#include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.h"
 #include "Gameplay\Components\Sensor\VisionSensorComponent.h"
 #include "Gameplay\Components\Movement\Move\LinearMove.h"
 #include "Gameplay\Components\Movement\MovementComponent.h"
@@ -153,6 +154,10 @@ void Allie::SetupComponent()
 	target_selector->Initialize();
 	target_selector->SetTargetTransform(target_transform.lock());
 	target_selector->SetHateComponent(SquadManager::Instance().GetAlliesHate());
+
+	solder_thoughts = GetComponent<SoldierThoughtsComponent>();
+	if (!solder_thoughts)solder_thoughts = AddComponent<SoldierThoughtsComponent>();
+	solder_thoughts->SetHealthComponent(health_component);
 }
 
 

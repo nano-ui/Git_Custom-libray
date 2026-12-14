@@ -5,6 +5,7 @@
 class JsonSerializer;
 class Blackboard;
 class UtilityAIComponent;
+class HealthComponent;
 
 class SoldierThoughtsComponent : public Component
 {
@@ -27,11 +28,17 @@ public:
 	//JSON保存
 	void SetupSerialization(JsonSerializer* serializer)override;
 
-public:
+private:
+	//思考の枠組みの設定
+	void SetupThoughts();
 
+public:
+	//HealthComponentの設定
+	void SetHealthComponent(std::shared_ptr<HealthComponent> health_component);
 
 private:
 	std::shared_ptr<Blackboard> blackboard;			//ブラックボード
 	std::shared_ptr<UtilityAIComponent> utility_ai;	//ユーティリティAI
+	std::weak_ptr<HealthComponent> health;			//体力
 };
 
