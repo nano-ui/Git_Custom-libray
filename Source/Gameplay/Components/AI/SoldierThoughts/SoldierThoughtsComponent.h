@@ -1,8 +1,10 @@
 #pragma once
 #include "Gameplay\Components\Base\Component.h"
+#include <memory>
 
 class JsonSerializer;
 class Blackboard;
+class UtilityAIComponent;
 
 class SoldierThoughtsComponent : public Component
 {
@@ -25,7 +27,11 @@ public:
 	//JSON保存
 	void SetupSerialization(JsonSerializer* serializer)override;
 
-private:
+public:
 
+
+private:
+	std::shared_ptr<Blackboard> blackboard;			//ブラックボード
+	std::shared_ptr<UtilityAIComponent> utility_ai;	//ユーティリティAI
 };
 
