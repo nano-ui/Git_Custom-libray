@@ -3,6 +3,7 @@
 #include <string>
 #include <cstdint>
 #include <unordered_map>
+#include <unordered_set>
 
 #include "Editor\StateMachineEditor\StateGraphSimulator.h"
 #include "Editor\StateMachineEditor\StateMachineDataLoader.h"
@@ -30,6 +31,15 @@ public:
 
 	//更新
 	void Update(float elapsed_time, Blackboard* blackboard, bool is_anim_finished = false);
+
+	//シミュレーターの現在状態を取り込む
+	void SyncFromStateGraph();
+
+	//ビヘイビアツリー層に入った直後なら、ツリーを準備して1回実行する
+	void EnterBehaviorTreeIfNeeded(float elapsed_time, Blackboard* blackboard, bool is_anim_finished);
+
+	//アニメーション名が空のノードを警告（ノードごとに1回）
+	void WarnIfAnimationEmpty();
 
 	//モデル名設定
 	void SetModelName(const std::string& model_name);
@@ -111,5 +121,6 @@ private:
 	std::unordered_map<uint32_t, std::vector<SimulatorRuntimeNode>> bt_nodes_map;
 	std::unordered_map<uint32_t, std::vector<SimulatorRuntimeLink>> bt_links_map;
 	uint32_t last_bt_graph_id = UINT32_MAX;
+	std::unordered_set<uint32_t> warned_empty_animation_nodes;	//警告済みノードID
 };
 

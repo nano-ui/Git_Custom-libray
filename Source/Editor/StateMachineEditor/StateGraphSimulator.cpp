@@ -211,67 +211,77 @@ bool StateGraphSimulator::UpdateSimulation(float elapsed_time, Blackboard* black
 	//状態遷移の実行とコールバック通知
 	if (is_transition_triggered && next_node_id != current_node_id)
 	{
+		float blend_time = current_blend_time;
 		if (best_link)
 		{
-			current_blend_time = best_link->blend_time;
+			blend_time = best_link->blend_time;
 
 			if (on_transition_link_callback)
 			{
 				on_transition_link_callback(best_link->id);
 			}
 		}
-		current_node_id = next_node_id;
 
-		//サブグラフの自動潜り込み処理
-		bool check_sub_graph = true;	//サブグラフの展開継続フラグ
+		EnterNode(next_node_id, blend_time);
+		return true;
+	}
+	return false; }
 
-		while (check_sub_graph)
+//指定ノードへ遷移する（サブグラフなら入口ノードまで潜り、アニメーション情報を更新）
+void StateGraphSimulator::EnterNode(uint32_t node_id, float blend_time)
+{
+	current_node_id = ResolveEntryNode(node_id);
+	current_blend_time = blend_time;
+
+	//遷移先ノードのアニメーション情報を反映
+	for (size_t n = 0; n < runtime_nodes.size(); n++)
+	{
+		if (runtime_nodes[n].id == current_node_id)
 		{
-			check_sub_graph = false;
-
-			for (size_t n = 0; n < runtime_nodes.size(); n++)
-			{
-				if (current_node_id == runtime_nodes[n].id)
-				{
-					if (runtime_nodes[n].is_sub_graph)
-					{
-						auto sub_graph_entry = layer_entry_nades.find(runtime_nodes[n].sub_graph_id);	//下位グラフのエントリーノード検索イテレーター
-
-						if (sub_graph_entry != layer_entry_nades.end())
-						{
-							current_node_id = sub_graph_entry->second;
-							check_sub_graph = true;
-						}
-						else
-						{
-							LOG_WARNING({ u8"エディタ",u8"ステートマシン",u8"シミュレーター" }, u8"サブグラフ ID:%u にエントリーノードが設定されていません", runtime_nodes[n].sub_graph_id);
-						}
-					}
-					break;
-				}
-			}
+			current_animation_name = runtime_nodes[n].animation_name;
+			current_animation_loop = runtime_nodes[n].is_loop;
+			current_action_category = runtime_nodes[n].action_category;
+			return;
 		}
+	}
 
-		//アニメーション情報の同期と結果返却
-		bool found_node = false;
+	LOG_WARNING({ u8"エディタ",u8"ステートマシン" }, u8"遷移先ノード [ID:%u] のデータが見つかりませんでした", current_node_id);
+}
+
+//サブグラフの入口ノードまで潜ったノードIDを取得
+uint32_t StateGraphSimulator::ResolveEntryNode(uint32_t node_id) const
+{
+	uint32_t resolved_id = node_id;
+
+	//サブグラフが循環していても止まるよう、潜る回数の上限をノード数にする
+	for (size_t depth = 0; depth < runtime_nodes.size(); depth++)
+	{
+		const SimulatorRuntimeNode* node = nullptr;
 		for (size_t n = 0; n < runtime_nodes.size(); n++)
 		{
-			if (current_node_id == runtime_nodes[n].id)
+			if (runtime_nodes[n].id == resolved_id)
 			{
-				current_animation_name = runtime_nodes[n].animation_name;
-				current_animation_loop = runtime_nodes[n].is_loop;
-				current_action_category = runtime_nodes[n].action_category;
-				found_node = true;
+				node = &runtime_nodes[n];
 				break;
 			}
 		}
-		if (!found_node)
+
+		//サブグラフでなければ、ここが最終的な遷移先
+		if (!node || !node->is_sub_graph)
 		{
-			LOG_WARNING({ u8"エディタ",u8"ステートマシン" }, u8"遷移先ノード [ID:%u] のデータが見つかりませんでした", current_node_id);
+			return resolved_id;
 		}
-		return true;
+
+		auto entry_it = layer_entry_nades.find(node->sub_graph_id);
+		if (entry_it == layer_entry_nades.end())
+		{
+			LOG_WARNING({ u8"エディタ",u8"ステートマシン",u8"シミュレーター" }, u8"サブグラフ ID:%u にエントリーノードが設定されていません", node->sub_graph_id);
+			return resolved_id;
+		}
+
+		resolved_id = entry_it->second;
 	}
-	return false;
+	return resolved_id;
 }
 
 //ルートモーション有効フラグ取得

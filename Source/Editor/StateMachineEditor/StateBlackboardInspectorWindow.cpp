@@ -18,6 +18,12 @@ void BlackboardInspectorWindow::SyncBlackboardVariablesFromGraph(const GraphData
 		return;
 	}
 
+	//検証対象のブラックボードが変わったら、警告済みの記録をリセット
+	if (last_checked_blackboard != blackboard)
+	{
+		warned_variable_names.clear();
+		last_checked_blackboard = blackboard;
+	}
 	const std::vector<std::string> registered_names = blackboard->GetRegisteredNames();
 
 	//全リンクと遷移条件を走査し、未登録の変数名が使われていれば警告を出力
@@ -39,7 +45,7 @@ void BlackboardInspectorWindow::SyncBlackboardVariablesFromGraph(const GraphData
 			if (!cond.variable_name.empty())
 			{
 				const bool is_found = std::find(registered_names.begin(), registered_names.end(), cond.variable_name) != registered_names.end();
-				if (!is_found)
+				if (!is_found && warned_variable_names.insert(cond.variable_name).second)
 				{
 					LOG_WARNING({ u8"エディタ", u8"インスペクター" }, u8"グラフ上の遷移条件変数 [%s] はブラックボードに未登録です", cond.variable_name.c_str());
 				}
@@ -50,7 +56,7 @@ void BlackboardInspectorWindow::SyncBlackboardVariablesFromGraph(const GraphData
 				if (!cond.secondary_variable_name.empty())
 				{
 					const bool is_sec_found = std::find(registered_names.begin(), registered_names.end(), cond.secondary_variable_name) != registered_names.end();
-					if (!is_sec_found)
+					if (!is_sec_found && warned_variable_names.insert(cond.secondary_variable_name).second)
 					{
 						LOG_WARNING({ u8"エディタ", u8"インスペクター" }, u8"グラフ上の副遷移条件変数 [%s] はブラックボードに未登録です", cond.secondary_variable_name.c_str());
 					}

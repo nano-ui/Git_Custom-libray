@@ -42,6 +42,9 @@ struct TransitionCondition
 	//条件を満たしているか判定
 	bool IsJudgment(const Blackboard& blackboard) const;
 private:
+	//警告を出してよいか判定（条件ごとに最初の1回だけ true）
+	bool CanWarn() const;
+
 	//通常比較（数値・フラグ・ベクトル）の判定
 	bool EvaluateNormalCompare(const Blackboard& blackboard) const;
 
@@ -60,4 +63,5 @@ private:
 	static constexpr uint32_t INVALID_HASH_KEY = 0;				//未計算状態を表す無効なハッシュ値
 	mutable uint32_t cached_hash = INVALID_HASH_KEY;			//主変数名のキャッシュ済み検索キー
 	mutable uint32_t cached_secondary_hash = INVALID_HASH_KEY;	//副変数名のキャッシュ済み検索キー
+	mutable bool has_warned = false;	//警告済みフラグ
 };

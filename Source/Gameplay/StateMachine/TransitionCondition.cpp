@@ -38,9 +38,17 @@ bool TransitionCondition::IsJudgment(const Blackboard& blackboard) const
 		return CheckInputConditon();
 
 	default:
-		LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"未対応の条件判定タイプが指定されました: %d", static_cast<int>(type));
+		if (CanWarn()) LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"未対応の条件判定タイプが指定されました: %d", static_cast<int>(type));
 		return false;
 	}
+}
+
+//警告を出してよいか判定（条件ごとに最初の1回だけ true）
+bool TransitionCondition::CanWarn() const
+{
+	if (has_warned) return false;
+	has_warned = true;
+	return true;
 }
 
 //通常比較（数値・フラグ・ベクトル）の判定
@@ -49,7 +57,7 @@ bool TransitionCondition::EvaluateNormalCompare(const Blackboard& blackboard) co
 	//1. 変数名の有効性チェックと検索キーの初回キャッシュ
 	if (variable_name.empty())
 	{
-		LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"比較対象の変数名が空のため判定をスキップします");
+		if (CanWarn()) LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"比較対象の変数名が空のため判定をスキップします");
 		return false;
 	}
 
@@ -89,7 +97,7 @@ bool TransitionCondition::EvaluateNormalCompare(const Blackboard& blackboard) co
 	}
 
 	//3. 未登録または非対応の型だった場合の安全処理
-	LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"変数 [%s] がブラックボードに未登録、または非対応の型のため判定をスキップします", variable_name.c_str());
+	if (CanWarn()) LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"変数 [%s] がブラックボードに未登録、または非対応の型のため判定をスキップします", variable_name.c_str());
 	return false;
 }
 
@@ -99,7 +107,7 @@ bool TransitionCondition::EvaluateDistance(const Blackboard& blackboard) const
 	//1. 自身と対象の変数名チェックおよび検索キーのキャッシュ
 	if (variable_name.empty() || secondary_variable_name.empty())
 	{
-		LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"距離判定の座標変数名が未設定のためスキップします");
+		if (CanWarn()) LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"距離判定の座標変数名が未設定のためスキップします");
 		return false;
 	}
 
@@ -118,7 +126,7 @@ bool TransitionCondition::EvaluateDistance(const Blackboard& blackboard) const
 
 	if (!blackboard.TryGetValue(cached_hash, my_pos) || !blackboard.TryGetValue(cached_secondary_hash, target_pos))
 	{
-		LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"距離判定用の座標変数 [%s] または [%s] の取得に失敗しました", variable_name.c_str(), secondary_variable_name.c_str());
+		if (CanWarn()) LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"距離判定用の座標変数 [%s] または [%s] の取得に失敗しました", variable_name.c_str(), secondary_variable_name.c_str());
 		return false;
 	}
 
@@ -133,7 +141,7 @@ bool TransitionCondition::EvaluateRatio(const Blackboard& blackboard) const
 	//1. 現在値と最大値の変数名チェックおよび検索キーのキャッシュ
 	if (variable_name.empty() || secondary_variable_name.empty())
 	{
-		LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"割合判定の変数名が未設定のためスキップします");
+		if (CanWarn()) LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"割合判定の変数名が未設定のためスキップします");
 		return false;
 	}
 
@@ -152,7 +160,7 @@ bool TransitionCondition::EvaluateRatio(const Blackboard& blackboard) const
 
 	if (!blackboard.TryGetValue(cached_hash, current_val) || !blackboard.TryGetValue(cached_secondary_hash, max_val))
 	{
-		LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"割合判定用の変数 [%s] または [%s] の取得に失敗しました", variable_name.c_str(), secondary_variable_name.c_str());
+		if (CanWarn()) LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"割合判定用の変数 [%s] または [%s] の取得に失敗しました", variable_name.c_str(), secondary_variable_name.c_str());
 		return false;
 	}
 
@@ -177,7 +185,7 @@ bool TransitionCondition::CompareFloat(float value, float reference) const
 	case CompareOperator::GreaterEqual: return value >= reference;
 	case CompareOperator::LessEqual:    return value <= reference;
 	default:
-		LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"未定義の比較演算子が指定されました: %d", static_cast<int>(compart_op));
+		if (CanWarn()) LOG_WARNING({ u8"ステートマシン", u8"遷移判定" }, u8"未定義の比較演算子が指定されました: %d", static_cast<int>(compart_op));
 		return false;
 	}
 }
@@ -198,7 +206,7 @@ bool TransitionCondition::CheckInputConditon() const
 	}
 	catch (...)
 	{
-		LOG_WARNING({ u8"ステートマシン", u8"入力判定" }, u8"キーコードの変換に失敗しました: %s", variable_name.c_str());
+		if (CanWarn()) LOG_WARNING({ u8"ステートマシン", u8"入力判定" }, u8"キーコードの変換に失敗しました: %s", variable_name.c_str());
 		return false;
 	}
 

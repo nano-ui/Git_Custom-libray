@@ -2,6 +2,7 @@
 
 #include <memory>
 #include <string>
+#include <unordered_set>
 
 class Blackboard;
 struct GraphData;
@@ -25,4 +26,8 @@ public:
 private:
 	//変数の型に応じたImGui操作UIの描画
 	void DrawVariableControl(Blackboard* blackboard, const std::string& var_name);
+
+private:
+	std::unordered_set<std::string> warned_variable_names;	//警告済みの変数名
+	const Blackboard* last_checked_blackboard = nullptr;	//前回検証したブラックボード
 };

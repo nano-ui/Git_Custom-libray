@@ -67,6 +67,12 @@ public:
 		bool is_anim_finished = false
 	);
 
+	//指定ノードへ遷移する（サブグラフなら入口ノードまで潜り、アニメーション情報を更新）
+	void EnterNode(uint32_t node_id, float blend_time);
+
+	//サブグラフの入口ノードまで潜ったノードIDを取得
+	uint32_t ResolveEntryNode(uint32_t node_id)const;
+
 	//遷移確定時の通知コールバック登録
 	void SetOnTransitionLinkCallback(const std::function<void(uint32_t)>& callback)
 	{
