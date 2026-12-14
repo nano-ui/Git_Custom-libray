@@ -44,6 +44,9 @@ public:
 	//Blackboardの設定
 	void SetBlackboard(std::shared_ptr<Blackboard> board);
 
+	//現在の思考を取得
+	int GetCurrentThougths()const;
+
 private:
 	std::weak_ptr<Blackboard> blackboard_component;			//ブラックボード
 	std::weak_ptr<UtilityAIComponent> utility_ai_component;	//ユーティリティAI
@@ -51,5 +54,6 @@ private:
 
 private:
 	std::unordered_map<size_t, SoldierThougths> thougths_map;	//思考の辞書
+	SoldierThougths current_thougths;							//現在の施行
 };
 

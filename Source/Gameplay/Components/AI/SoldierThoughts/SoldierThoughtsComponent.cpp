@@ -13,6 +13,7 @@ SoldierThoughtsComponent::SoldierThoughtsComponent()
 {
 	SetComponentName(u8"兵士の思考");
 	thougths_map = {};
+	current_thougths = SoldierThougths::None;
 }
 
 //デストラクタ
@@ -53,7 +54,8 @@ void SoldierThoughtsComponent::SetupSerialization(JsonSerializer* serializer)
 void SoldierThoughtsComponent::SetupThoughts()
 {
 	std::shared_ptr<UtilityAIComponent> utility_ai = utility_ai_component.lock();
-	if (!utility_ai)return;
+	std::shared_ptr<Blackboard> blackboard = blackboard_component.lock();
+	if (!utility_ai || !blackboard)return;
 
 	size_t id = utility_ai->RegisterAction(u8"攻める");
 	utility_ai->AddRequirements(id, u8"体力", [this]()
@@ -85,7 +87,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 				LOG_WARNING({ u8"検索" }, u8"登録されていないIDが呼び出されました(ID:%zu)", id);
 				return;
 			}
-			blackboard->SetValue(soldier_thouger, static_cast<int>(found->second));
+			current_thougths = found->second;
 		}
 	);
 }
@@ -106,4 +108,10 @@ void SoldierThoughtsComponent::SetUtilityAiComponent(std::shared_ptr<UtilityAICo
 void SoldierThoughtsComponent::SetBlackboard(std::shared_ptr<Blackboard> board)
 {
 	blackboard_component = board;
+}
+
+//現在の思考を取得
+int SoldierThoughtsComponent::GetCurrentThougths() const
+{
+	return static_cast<int>(current_thougths);
 }

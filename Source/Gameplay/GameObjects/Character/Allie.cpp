@@ -198,6 +198,11 @@ void Allie::SetupBlackboard()
 			return (transform) ? transform->GetPosition() : dummy_pos;
 		}
 	);
+	blackboard->BindVariable(soldier_thouger, [this]()
+		{
+			return solder_thoughts->GetCurrentThougths();
+		}
+	);
 }
 
 //アニメーション終了イベント
