@@ -40,8 +40,8 @@ Allie::~Allie()
 void Allie::Initialize()
 {
 	//基底クラスとコンポーネントの初期化
-	Character::Initialize();
 	SetupComponent();
+	Character::Initialize();
 
 	//部隊への登録と移動関連パラメータの初期化
 	SquadManager::Instance().RegisterMember(this);
@@ -158,9 +158,11 @@ void Allie::SetupComponent()
 
 	utility_ai = GetComponent<UtilityAIComponent>();
 	if (!utility_ai)utility_ai = AddComponent<UtilityAIComponent>();
+	utility_ai->Initialize();
 
 	solder_thoughts = GetComponent<SoldierThoughtsComponent>();
 	if (!solder_thoughts)solder_thoughts = AddComponent<SoldierThoughtsComponent>();
+	solder_thoughts->Initialize();
 	solder_thoughts->SetHealthComponent(health_component);
 	solder_thoughts->SetBlackboard(blackboard);
 	solder_thoughts->SetUtilityAiComponent(utility_ai);

@@ -36,8 +36,6 @@ void Character::Initialize()
 {
 	is_active = true;
 
-	SetupComponent();
-
 	//モデルパスの確認
 	if (model_component->GetModelPath().empty())
 	{

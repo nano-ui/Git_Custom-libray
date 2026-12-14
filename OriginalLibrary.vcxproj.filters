@@ -585,6 +585,9 @@
     <ClCompile Include="Source\Engine\UI\UIButton.cpp">
       <Filter>Source\Engine\UI\UIButton</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.cpp">
+      <Filter>Source\Gameplay\Components\AI\SoldierThoughts</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1156,6 +1159,9 @@
     </ClInclude>
     <ClInclude Include="Source\Engine\UI\UIButton.h">
       <Filter>Source\Engine\UI\UIButton</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.h">
+      <Filter>Source\Gameplay\Components\AI\SoldierThoughts</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1886,6 +1892,9 @@
     </Filter>
     <Filter Include="Source\Engine\UI\UIButton">
       <UniqueIdentifier>{5df36305-25e1-4fca-b0c4-27604ad14fc7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\AI\SoldierThoughts">
+      <UniqueIdentifier>{b8831d87-e2c9-4e9b-aca7-bffd2cb02b51}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

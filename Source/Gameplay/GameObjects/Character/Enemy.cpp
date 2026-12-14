@@ -56,8 +56,8 @@ void Enemy::Initialize()
 {
 	BS_PROFILE_FUNCTION();
 	//Šî’êƒNƒ‰ƒX‚Ì‰Šú‰»
-	Character::Initialize();
 	SetupComponent();
+	Character::Initialize();
 	SetTag(GameObjectTag::Enemys);
 	perception->SetTargetTag(GameObjectTag::Player | GameObjectTag::Allies);
 	combat_component->SetAttackPower(50.0f);
