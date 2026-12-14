@@ -172,6 +172,29 @@ void StateMachineComponent::Update(float elapsed_time, Blackboard* blackboard, b
 							behavior_simulator->InvalidataTree();
 							last_bt_graph_id = UINT32_MAX;
 
+							//サブグラフなら入口ノードへ潜る（潜った先もサブグラフなら繰り返す）
+							bool is_descending = true;
+							while (is_descending)
+							{
+								is_descending = false;
+								for (size_t n = 0; n < runtime_nodes.size(); n++)
+								{
+									if (runtime_nodes[n].id != current_node_id) continue;
+
+									if (runtime_nodes[n].is_sub_graph)
+									{
+										auto entry_it = layer_entry_nodes.find(runtime_nodes[n].sub_graph_id);
+										if (entry_it != layer_entry_nodes.end())
+										{
+											current_node_id = entry_it->second;
+											is_descending = true;
+										}
+									}
+									break;
+								}
+							}
+
+							//潜った後のノードの情報を反映（処理は今までと同じ。対象が「潜った後」になる）
 							for (size_t n = 0; n < runtime_nodes.size(); n++)
 							{
 								if (runtime_nodes[n].id == current_node_id)
@@ -182,7 +205,27 @@ void StateMachineComponent::Update(float elapsed_time, Blackboard* blackboard, b
 								}
 							}
 
+							//シミュレーターに伝えるのは「潜った後」のノード（経路Aと同じ）
 							state_graph_simulator->SetCurreentNodeID(current_node_id);
+
+							//潜った先がビヘイビアツリー層なら、準備して1回動かす
+							const uint32_t next_graph_id = GetGraphIdFromNodeId(current_node_id);
+							auto next_layer_it = layer_types.find(next_graph_id);
+							if (next_layer_it != layer_types.end() && next_layer_it->second == LayerType::BehaviorTree)
+							{
+								behavior_simulator->SetupGraph(bt_nodes_map[next_graph_id], bt_links_map[next_graph_id]);
+								last_bt_graph_id = next_graph_id;
+								behavior_simulator->UpdateSimulation(elapsed_time, blackboard, is_anim_finished);
+
+								const uint32_t sim_active_id = behavior_simulator->GetCurrentActiveNodeId();
+								if (sim_active_id != UINT32_MAX)
+								{
+									current_node_id = sim_active_id;
+									current_animation_name = behavior_simulator->GetCurrentAnimationName();
+									current_animation_loop = behavior_simulator->GetCurrentAnimationLoop();
+								}
+							}
+
 							printf("StateMachineComponent: ビヘイビアツリー階層 (ID:%u) からノード (ID:%u) へ遷移しました。\n", current_graph_id, current_node_id);
 							return;
 						}
