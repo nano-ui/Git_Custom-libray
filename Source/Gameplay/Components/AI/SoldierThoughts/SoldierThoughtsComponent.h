@@ -1,6 +1,6 @@
 #pragma once
 #include "Gameplay\Components\Base\Component.h"
-#include "Gameplay\Components\AI\SoldierThoughts\SolderThoughtsTypes.h"
+#include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsTypes.h"
 #include <memory>
 #include <unordered_map>
 

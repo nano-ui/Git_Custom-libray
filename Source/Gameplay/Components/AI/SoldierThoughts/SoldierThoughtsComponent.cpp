@@ -12,6 +12,7 @@
 SoldierThoughtsComponent::SoldierThoughtsComponent()
 {
 	SetComponentName(u8"兵士の思考");
+	thougths_map = {};
 }
 
 //デストラクタ
@@ -22,7 +23,6 @@ void SoldierThoughtsComponent::Initialize()
 {
 	Component::Initialize();
 	SetupThoughts();
-	thougths_map = {};
 }
 
 //更新
@@ -53,7 +53,7 @@ void SoldierThoughtsComponent::SetupSerialization(JsonSerializer* serializer)
 void SoldierThoughtsComponent::SetupThoughts()
 {
 	std::shared_ptr<UtilityAIComponent> utility_ai = utility_ai_component.lock();
-	if (!!utility_ai)return;
+	if (!utility_ai)return;
 
 	size_t id = utility_ai->RegisterAction(u8"攻める");
 	utility_ai->AddRequirements(id, u8"体力", [this]()
@@ -85,7 +85,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 				LOG_WARNING({ u8"検索" }, u8"登録されていないIDが呼び出されました(ID:%zu)", id);
 				return;
 			}
-			blackboard->SetValue(thouger, static_cast<int>(found->second));
+			blackboard->SetValue(solder_thouger, static_cast<int>(found->second));
 		}
 	);
 }
