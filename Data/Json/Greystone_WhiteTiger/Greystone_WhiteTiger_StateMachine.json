@@ -549,21 +549,7 @@
                 },
                 {
                     "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
-                            "CompOp": 4,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "対象との座標",
-                            "VectorRefValue": [
-                                3.0,
-                                3.0,
-                                3.0
-                            ]
-                        }
-                    ],
+                    "Conditions": [],
                     "EndPinID": 202,
                     "ID": 203,
                     "StartPinID": 156
@@ -660,7 +646,7 @@
                             "Name": ""
                         }
                     ],
-                    "IsLoop": true,
+                    "IsLoop": false,
                     "IsRootMotion": false,
                     "IsSubGraph": false,
                     "LinkColorB": 1.0,

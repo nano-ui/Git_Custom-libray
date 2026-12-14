@@ -8,7 +8,7 @@
 StateGraphDataManager::StateGraphDataManager()
 {
 	next_id = 100;
-	GraphData root_graph;	//ƒ‹[ƒgŠK‘wî•ñ
+	GraphData root_graph;				//ƒ‹[ƒgŠK‘wî•ñ
 	root_graph.id = 0;
 	root_graph.name = u8"ƒ‹[ƒg";
 	layer_datas.push_back(root_graph);
