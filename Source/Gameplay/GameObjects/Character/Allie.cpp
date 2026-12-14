@@ -152,17 +152,14 @@ void Allie::SetupComponent()
 
 	target_selector = GetComponent<TargetSelectorComponent>();
 	if (!target_selector)target_selector = AddComponent<TargetSelectorComponent>();
-	target_selector->Initialize();
 	target_selector->SetTargetTransform(target_transform.lock());
 	target_selector->SetHateComponent(SquadManager::Instance().GetAlliesHate());
 
 	utility_ai = GetComponent<UtilityAIComponent>();
 	if (!utility_ai)utility_ai = AddComponent<UtilityAIComponent>();
-	utility_ai->Initialize();
 
 	solder_thoughts = GetComponent<SoldierThoughtsComponent>();
 	if (!solder_thoughts)solder_thoughts = AddComponent<SoldierThoughtsComponent>();
-	solder_thoughts->Initialize();
 	solder_thoughts->SetHealthComponent(health_component);
 	solder_thoughts->SetBlackboard(blackboard);
 	solder_thoughts->SetUtilityAiComponent(utility_ai);

@@ -21,18 +21,13 @@ SoldierThoughtsComponent::~SoldierThoughtsComponent() = default;
 void SoldierThoughtsComponent::Initialize()
 {
 	Component::Initialize();
-
 	SetupThoughts();
+	thougths_map = {};
 }
 
 //更新
 void SoldierThoughtsComponent::Update(float elapsed_time)
 {
-	//ガード処理
-	std::shared_ptr<HealthComponent> health = health_component.lock();
-	std::shared_ptr<UtilityAIComponent> utility_ai = utility_ai_component.lock();
-	std::shared_ptr<Blackboard> blackboard = blackboard_component.lock();
-	if (!health || !utility_ai|| !blackboard)return;
 
 
 
@@ -57,32 +52,40 @@ void SoldierThoughtsComponent::SetupSerialization(JsonSerializer* serializer)
 //思考の枠組みの設定
 void SoldierThoughtsComponent::SetupThoughts()
 {
-	std::shared_ptr<HealthComponent> health = health_component.lock();
 	std::shared_ptr<UtilityAIComponent> utility_ai = utility_ai_component.lock();
-	std::shared_ptr<Blackboard> blackboard = blackboard_component.lock();
-	if (!health || !utility_ai || !blackboard)return;
+	if (!!utility_ai)return;
 
 	size_t id = utility_ai->RegisterAction(u8"攻める");
 	utility_ai->AddRequirements(id, u8"体力", [this]()
 		{
 			std::shared_ptr<HealthComponent> health = health_component.lock();
+			if (!health)return 0.0f;
 			return ConvertUtility::ConvertNormalized(health->GetHealth(), 0.0f, health->GetMaxHealth());
 		}
 	);
+	thougths_map[id] = SolderThougths::Attack;
 
 	id = utility_ai->RegisterAction(u8"退く");
 	utility_ai->AddRequirements(id, u8"体力", [this]()
 		{
 			std::shared_ptr<HealthComponent> health = health_component.lock();
+			if (!health)return 0.0f;
 			return ConvertUtility::ConvertInverseNormalized(health->GetHealth(), 0.0f, health->GetMaxHealth());
 		}
 	);
+	thougths_map[id] = SolderThougths::Withdraw;
 
 	utility_ai->RegisterCallback([this](size_t id)
 		{
-			std::string thouger = u8"現在の思考";
 			std::shared_ptr<Blackboard> blackboard = blackboard_component.lock();
-			blackboard->SetValue(thouger, id);
+			if (!blackboard)return;
+			auto found = thougths_map.find(id);
+			if (found == thougths_map.end())
+			{
+				LOG_WARNING({ u8"検索" }, u8"登録されていないIDが呼び出されました(ID:%zu)", id);
+				return;
+			}
+			blackboard->SetValue(thouger, static_cast<int>(found->second));
 		}
 	);
 }

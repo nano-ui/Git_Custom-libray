@@ -1,6 +1,8 @@
 #pragma once
 #include "Gameplay\Components\Base\Component.h"
+#include "Gameplay\Components\AI\SoldierThoughts\SolderThoughtsTypes.h"
 #include <memory>
+#include <unordered_map>
 
 class JsonSerializer;
 class Blackboard;
@@ -46,5 +48,8 @@ private:
 	std::weak_ptr<Blackboard> blackboard_component;			//ブラックボード
 	std::weak_ptr<UtilityAIComponent> utility_ai_component;	//ユーティリティAI
 	std::weak_ptr<HealthComponent> health_component;		//体力
+
+private:
+	std::unordered_map<size_t, SolderThougths> thougths_map;	//思考の辞書
 };
 

@@ -1163,6 +1163,9 @@
     <ClInclude Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.h">
       <Filter>Source\Gameplay\Components\AI\SoldierThoughts</Filter>
     </ClInclude>
+    <ClInclude Include="Source\Gameplay\Components\AI\SoldierThoughts\SolderThoughtsTypes.h">
+      <Filter>Source\Gameplay\Components\AI\SoldierThoughts\SolderThoughtsTypes</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="Shaders\SoureCode\fullscreen_quad.hlsli">
@@ -1895,6 +1898,9 @@
     </Filter>
     <Filter Include="Source\Gameplay\Components\AI\SoldierThoughts">
       <UniqueIdentifier>{b8831d87-e2c9-4e9b-aca7-bffd2cb02b51}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\AI\SoldierThoughts\SolderThoughtsTypes">
+      <UniqueIdentifier>{00b44c5c-db12-446e-ad1e-4504559f4d1c}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

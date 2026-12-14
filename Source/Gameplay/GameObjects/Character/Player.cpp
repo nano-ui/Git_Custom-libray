@@ -33,6 +33,7 @@ Player::~Player()
 void Player::Initialize()
 {
 	BS_PROFILE_FUNCTION();
+	Character::SetupComponent();
 	// 基本コンポーネントの追加・設定
 	model_component = GetComponent<ModelComponent>();
 	if (!model_component) model_component = AddComponent<ModelComponent>();

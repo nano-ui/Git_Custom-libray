@@ -520,6 +520,7 @@
     <ClInclude Include="Source\Gameplay\Common\Blackboard.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\HateComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\PerceptionComponent.h" />
+    <ClInclude Include="Source\Gameplay\Components\AI\SoldierThoughts\SolderThoughtsTypes.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\TargetSelectorComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\Utility\UtilityAIComponent.h" />
