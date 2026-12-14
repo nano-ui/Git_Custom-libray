@@ -9,8 +9,8 @@ namespace EditorGraph
 	{
 		NodeGraph::NodeId id;				//ステートノードID
 		NodeGraph::NodeId parent_state_id;	//親ステートノードID
-		std::string name;		//ステートノード名
-		NodeGraph::AssetId behavior_id;	//ビヘイビアツリーID
+		std::string name;					//ステートノード名
+		NodeGraph::AssetId behavior_id;		//ビヘイビアツリーID
 
 		StateData()
 		{
@@ -42,7 +42,7 @@ namespace EditorGraph
 	struct LayerEntryExit
 	{
 		NodeGraph::NodeId entry_node_id;	//入場ノードID
-		NodeGraph::NodeId exit_node_id;	//退出ノードID
+		NodeGraph::NodeId exit_node_id;		//退出ノードID
 
 		LayerEntryExit()
 		{
@@ -50,9 +50,10 @@ namespace EditorGraph
 			exit_node_id = NodeGraph::InvalidNodeId;
 		}
 	};
-	using ActionNodeList = std::vector<ActionNodeData>;					//アクションノード配列
+	using ActionNodeList = std::vector<ActionNodeData>;								//アクションノード配列
 	using LayerActionMap = std::unordered_map<NodeGraph::NodeId, ActionNodeList>;	//階層アクションマップ
-	using StateList = std::vector<StateData>;							//ステート配列
-	using TransitionList = std::vector<TransitionData>;					//遷移配列
+	using TransitionList = std::vector<TransitionData>;								//遷移配列
 	using LayerEntryMap = std::unordered_map<NodeGraph::NodeId, LayerEntryExit>;	//階層マップ
+	using ParentMap = std::unordered_map<NodeGraph::NodeId, NodeGraph::NodeId>;		//親マップ
+	using ChildMap = std::unordered_map<NodeGraph::NodeId, std::vector<NodeGraph::NodeId>>;	//子供マップ
 }

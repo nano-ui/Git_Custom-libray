@@ -45,8 +45,8 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterStateNode(NodeCatalog& cata
 	new_definition.pin_rule.min_output_pins = 0;
 	new_definition.default_params[u8"ビヘイビアID"] = NodeGraph::InvalidAssetId;
 	new_definition.display_name = "NewState";
-	new_definition.type_name = "State";
-	new_definition.category = "State";
+	new_definition.type_name = State;
+	new_definition.category = State;
 	new_definition.description = u8"ステートノード";
 	catalog.Register(new_definition);
 }
@@ -63,8 +63,8 @@ void EditorGraph::StateMachineNodeRegistrar::RegisterSubStateNode(NodeCatalog& c
 	new_definition.pin_rule.min_output_pins = 0;
 	new_definition.default_params[u8"ビヘイビアID"] = NodeGraph::InvalidAssetId;
 	new_definition.display_name = "NewSubState";
-	new_definition.type_name = "SubState";
-	new_definition.category = "SubState";
+	new_definition.type_name = SubState;
+	new_definition.category = SubState;
 	new_definition.description = u8"サブステートノード";
 	catalog.Register(new_definition);
 }

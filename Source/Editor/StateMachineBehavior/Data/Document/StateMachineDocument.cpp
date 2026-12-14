@@ -5,11 +5,18 @@
 #include "Engine\Core\Log\Log.h"
 #include <algorithm>
 
+namespace
+{
+	constexpr NodeGraph::NodeTypeId state_id = NodeGraph::ToNodeTypeId(EditorGraph::State);			//ステートID
+	constexpr NodeGraph::NodeTypeId sub_state_id = NodeGraph::ToNodeTypeId(EditorGraph::SubState);	//サブステートID
+}
+
 //コンストラクタ
 EditorGraph::StateMachineDocument::StateMachineDocument(NodeGraph::AssetId id)
 	:GraphDocumentBase(GraphType::StateMachine, id)
 {
-
+	parent_map = {};
+	child_map = {};
 }
 
 //デストラクタ
@@ -19,10 +26,11 @@ EditorGraph::StateMachineDocument::~StateMachineDocument() = default;
 void EditorGraph::StateMachineDocument::Reset()
 {
 	GraphDocumentBase::Reset();
-	states.clear();
 	transitions.clear();
 	layer_entries.clear();
 	action_map.clear();
+	parent_map.clear();
+	child_map.clear();
 }
 
 //ルートノードの種別IDを取得
@@ -33,13 +41,19 @@ NodeGraph::NodeTypeId EditorGraph::StateMachineDocument::GetRootNodeTypeId() con
 }
 
 //ステートノードの追加
-void EditorGraph::StateMachineDocument::AddState(const StateData& state)
+void EditorGraph::StateMachineDocument::AddState(const NodeGraph::NodeData& node, NodeGraph::NodeId parent_id)
 {
 	//ガード処理
-	if (IsUsedNodeId(state.id))return;
+	if (IsUsedNodeId(node.id))return;
+	if (!FindNodeData(node.id))return;
+	if (IsParentNodeTypeId(node.type_id))
+	{
+		parent_map[node.id] = parent_id;
+		child_map[parent_id].push_back(node.id);
+	}
 	//追加
-	states.push_back(state);
-	GetGraphIdGenerator()->SyncMaxNodeId(state.id);
+	AddNode(node);
+	GetGraphIdGenerator()->SyncMaxNodeId(node.id);
 }
 
 //遷移ノードの追加
@@ -77,9 +91,9 @@ bool EditorGraph::StateMachineDocument::IsUsedNodeId(NodeGraph::NodeId id) const
 		LOG_WARNING({ u8"設定" }, u8"無効なノードIDが設定されました(ID:" NODEGRAPH_FORMAT_NODEID ")", id);
 		return true;
 	}
-	if (FindState(id))
+	if (FindNodeData(id))
 	{
-		LOG_WARNING({ u8"検索" }, u8"ステートノードIDが重複しています(ID:" NODEGRAPH_FORMAT_NODEID ")", id);
+		LOG_WARNING({ u8"検索" }, u8"ノードIDが重複しています(ID:" NODEGRAPH_FORMAT_NODEID ")", id);
 		return true;
 	}
 	if (FindActionNode(id))
@@ -98,24 +112,12 @@ bool EditorGraph::StateMachineDocument::IsUsedNodeId(NodeGraph::NodeId id) const
 	return false;
 }
 
-//対象のステート情報を取得
-EditorGraph::StateData* EditorGraph::StateMachineDocument::FindState(const NodeGraph::NodeId target_node_id)
+//子を持てる種類か確認
+bool EditorGraph::StateMachineDocument::IsParentNodeTypeId(NodeGraph::NodeTypeId type_id)
 {
-	for (size_t node = 0; node < states.size(); ++node)
-	{
-		if (states[node].id == target_node_id)return &states[node];
-	}
-	return nullptr;
-}
-
-//対象のステート情報を取得(読み取り専用)
-const EditorGraph::StateData* EditorGraph::StateMachineDocument::FindState(const NodeGraph::NodeId target_node_id) const
-{
-	for (size_t node = 0; node < states.size(); ++node)
-	{
-		if (states[node].id == target_node_id)return &states[node];
-	}
-	return nullptr;
+	if (type_id == GetRootNodeTypeId())return true;
+	if (type_id == sub_state_id)return true;
+	return false;
 }
 
 //対象の遷移情報を取得
@@ -238,9 +240,10 @@ void EditorGraph::StateMachineDocument::RemoveStateRecursive(const NodeGraph::No
 {
 	//子ステートのIDリストを集める
 	std::vector<NodeGraph::NodeId> child_ids = {};
-	for (size_t child_node = 0; child_node < states.size(); ++child_node)
+	for (size_t child_node = 0; child_node < GetNodeDataList().size(); ++child_node)
 	{
-		if (states[child_node].parent_state_id == target_node_id)child_ids.push_back(states[child_node].id);
+		//NodeGraph::NodeData data = 
+		//if (states[child_node].parent_state_id == target_node_id)child_ids.push_back(states[child_node].id);
 	}
 
 	//子ステートを先に再帰削除
@@ -280,5 +283,14 @@ void EditorGraph::StateMachineDocument::RemoveStateRecursive(const NodeGraph::No
 		layer_entries.erase(entry_it);
 	}
 	RemoveNodeLayout(target_node_id);
-	std::erase_if(states, [target_node_id](const StateData& state) {return state.id == target_node_id; });
+	auto parent_found = parent_map.find(target_node_id);
+	if (parent_found == parent_map.end())
+	{
+		auto child_found = child_map.find(parent_found->second);
+		if (child_found == child_map.end())
+		{
+			//for(size_t n = 0;n<child_map)
+		}
+		parent_map.erase(parent_found->second);
+	}
 }

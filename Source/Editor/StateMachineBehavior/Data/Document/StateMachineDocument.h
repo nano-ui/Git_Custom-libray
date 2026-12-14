@@ -2,8 +2,11 @@
 #include "GraphDocumentBase.h"
 #include "StateMachineTypes.h"
 
+#include <unordered_map>
+
 namespace EditorGraph
 {
+	//ステートマシンの文書
 	class StateMachineDocument : public EditorGraph::GraphDocumentBase
 	{
 	public:
@@ -21,7 +24,7 @@ namespace EditorGraph
 
 	public:
 		//ステートノードの追加
-		void AddState(const StateData& state);
+		void AddState(const NodeGraph::NodeData& node, NodeGraph::NodeId parent_id);
 
 		//遷移ノードの追加
 		void AddTransition(const TransitionData& transition);
@@ -36,13 +39,10 @@ namespace EditorGraph
 		//IDの重複確認
 		bool IsUsedNodeId(NodeGraph::NodeId id)const;
 
+		//子を持てる種類か確認
+		bool IsParentNodeTypeId(NodeGraph::NodeTypeId type_id);
+
 	public:
-		//対象のステート情報を取得
-		StateData* FindState(const NodeGraph::NodeId target_node_id);
-
-		//対象のステート情報を取得(読み取り専用)
-		const StateData* FindState(const NodeGraph::NodeId target_node_id)const;
-
 		//対象の遷移情報を取得
 		TransitionData* FindTransition(const NodeGraph::LinkId target_link_id);
 
@@ -82,9 +82,6 @@ namespace EditorGraph
 		void RemoveStateRecursive(const NodeGraph::NodeId target_node_id);
 
 	public:
-		//全階層のステート一覧を取得
-		const StateList& GetStates()const { return states; }
-
 		//全科層の遷移リンク一覧を取得
 		const TransitionList& GetTransitions()const { return transitions; }
 
@@ -92,9 +89,10 @@ namespace EditorGraph
 		const LayerActionMap& GetActionMap()const { return action_map; }
 
 	private:
-		StateList states;			//全階層のステート一覧
 		TransitionList transitions;	//全階層の遷移リンク一覧
 		LayerEntryMap layer_entries;//入退出ノードIDの辞書
 		LayerActionMap action_map;	//アクションノードの辞書
+		ParentMap parent_map;		//親の辞書
+		ChildMap child_map;			//子の辞書
 	};
 }
