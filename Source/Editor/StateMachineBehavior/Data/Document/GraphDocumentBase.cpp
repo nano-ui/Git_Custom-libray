@@ -183,7 +183,7 @@ void EditorGraph::GraphDocumentBase::EnsureRootExists()
 }
 
 //ルートノードの種別IDを取得
-const NodeGraph::NodeTypeId EditorGraph::GraphDocumentBase::GetRootNodeTypeId()
+NodeGraph::NodeTypeId EditorGraph::GraphDocumentBase::GetRootNodeTypeId()const
 {
 	return NodeGraph::InvalidNodeTypeId;
 }

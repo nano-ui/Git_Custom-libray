@@ -23,7 +23,7 @@ namespace EditorGraph
 		virtual void Reset();
 
 		//ルートノードの種別IDを取得
-		virtual const NodeGraph::NodeTypeId GetRootNodeTypeId();
+		virtual NodeGraph::NodeTypeId GetRootNodeTypeId()const;
 
 	public:
 		//BT・条件グラフの AddNode などが基底クラスを隠している

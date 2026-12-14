@@ -26,9 +26,10 @@ void EditorGraph::StateMachineDocument::Reset()
 }
 
 //ルートノードの種別IDを取得
-const NodeGraph::NodeTypeId EditorGraph::StateMachineDocument::GetRootNodeTypeId()
+NodeGraph::NodeTypeId EditorGraph::StateMachineDocument::GetRootNodeTypeId() const
 {
-	return NodeGraph::ToNodeTypeId(EditorGraph::StateMachineTopContainer);
+	constexpr NodeGraph::NodeTypeId id = NodeGraph::ToNodeTypeId(EditorGraph::StateMachineTopContainer);
+	return id;
 }
 
 //ステートノードの追加
