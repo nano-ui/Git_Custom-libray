@@ -125,6 +125,19 @@
                                 0.0,
                                 0.0
                             ]
+                        },
+                        {
+                            "CompOp": 0,
+                            "ParamSecond": 0.0,
+                            "RefValue": 1.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "現在の思考",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
                         }
                     ],
                     "EndPinID": 129,
@@ -133,7 +146,21 @@
                 },
                 {
                     "BlendTime": 0.20000000298023224,
-                    "Conditions": [],
+                    "Conditions": [
+                        {
+                            "CompOp": 0,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 5,
+                            "VariableName": "",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
                     "EndPinID": 101,
                     "ID": 163,
                     "StartPinID": 130
@@ -153,6 +180,19 @@
                                 0.0,
                                 0.0
                             ]
+                        },
+                        {
+                            "CompOp": 0,
+                            "ParamSecond": 0.0,
+                            "RefValue": 1.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "現在の思考",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
                         }
                     ],
                     "EndPinID": 129,
@@ -163,25 +203,12 @@
                     "BlendTime": 0.20000000298023224,
                     "Conditions": [
                         {
-                            "CompOp": 0,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 5,
-                            "VariableName": "",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        },
-                        {
                             "CompOp": 2,
                             "ParamSecond": 0.0,
                             "RefValue": 0.0,
                             "SecondaryVariableName": "",
                             "Type": 0,
-                            "VariableName": "移動速度",
+                            "VariableName": "体力",
                             "VectorRefValue": [
                                 0.0,
                                 0.0,
@@ -189,9 +216,37 @@
                             ]
                         }
                     ],
-                    "EndPinID": 105,
-                    "ID": 204,
+                    "EndPinID": 101,
+                    "ID": 214,
+                    "StartPinID": 111
+                },
+                {
+                    "BlendTime": 0.20000000298023224,
+                    "Conditions": [
+                        {
+                            "CompOp": 0,
+                            "ParamSecond": 0.0,
+                            "RefValue": 2.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "現在の思考",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
+                    "EndPinID": 101,
+                    "ID": 215,
                     "StartPinID": 130
+                },
+                {
+                    "BlendTime": 0.20000000298023224,
+                    "Conditions": [],
+                    "EndPinID": 129,
+                    "ID": 216,
+                    "StartPinID": 106
                 }
             ],
             "Nodes": [
@@ -491,67 +546,21 @@
         {
             "GraphID": 127,
             "GraphName": "攻撃",
-            "LayerType": 0,
-            "Links": [],
-            "Nodes": [
-                {
-                    "ActionCategory": 3,
-                    "AnimationName": "",
-                    "BehaviorData": {
-                        "ActionDuration": -1.0,
-                        "Category": 0,
-                        "CompositeType": 0,
-                        "CooldownRandomRange": 0.0,
-                        "CooldownTime": 0.0,
-                        "FinishResult": 0,
-                        "Weight": 1
-                    },
-                    "ID": 132,
-                    "Input": [
-                        {
-                            "ID": 133,
-                            "Kind": 0,
-                            "Name": "入力"
-                        }
-                    ],
-                    "IsLoop": true,
-                    "IsRootMotion": false,
-                    "IsSubGraph": true,
-                    "LinkColorB": 1.0,
-                    "LinkColorG": 1.0,
-                    "LinkColorR": 1.0,
-                    "Name": "近距離攻撃",
-                    "Output": [
-                        {
-                            "ID": 134,
-                            "Kind": 1,
-                            "Name": "出力"
-                        }
-                    ],
-                    "PosX": -91.3333740234375,
-                    "PosY": -19.14361572265625,
-                    "SubGraphID": 131
-                }
-            ]
-        },
-        {
-            "GraphID": 131,
-            "GraphName": "近距離攻撃",
             "LayerType": 1,
             "Links": [
                 {
                     "BlendTime": 0.20000000298023224,
                     "Conditions": [],
-                    "EndPinID": 155,
-                    "ID": 157,
-                    "StartPinID": 153
+                    "EndPinID": 208,
+                    "ID": 210,
+                    "StartPinID": 206
                 },
                 {
                     "BlendTime": 0.20000000298023224,
                     "Conditions": [],
-                    "EndPinID": 202,
-                    "ID": 203,
-                    "StartPinID": 156
+                    "EndPinID": 212,
+                    "ID": 213,
+                    "StartPinID": 209
                 }
             ],
             "Nodes": [
@@ -567,7 +576,7 @@
                         "FinishResult": 0,
                         "Weight": 1
                     },
-                    "ID": 152,
+                    "ID": 205,
                     "Input": [],
                     "IsLoop": true,
                     "IsRootMotion": false,
@@ -578,13 +587,13 @@
                     "Name": "Root",
                     "Output": [
                         {
-                            "ID": 153,
+                            "ID": 206,
                             "Kind": 1,
                             "Name": ""
                         }
                     ],
-                    "PosX": -189.0,
-                    "PosY": 81.25634765625,
+                    "PosX": 145.33349609375,
+                    "PosY": -100.33333587646484,
                     "SubGraphID": 0
                 },
                 {
@@ -599,10 +608,10 @@
                         "FinishResult": 0,
                         "Weight": 1
                     },
-                    "ID": 154,
+                    "ID": 207,
                     "Input": [
                         {
-                            "ID": 155,
+                            "ID": 208,
                             "Kind": 0,
                             "Name": ""
                         }
@@ -616,13 +625,13 @@
                     "Name": "Selector",
                     "Output": [
                         {
-                            "ID": 156,
+                            "ID": 209,
                             "Kind": 1,
                             "Name": ""
                         }
                     ],
-                    "PosX": 65.0,
-                    "PosY": 57.25634765625,
+                    "PosX": 389.33349609375,
+                    "PosY": -131.0,
                     "SubGraphID": 0
                 },
                 {
@@ -637,10 +646,10 @@
                         "FinishResult": 0,
                         "Weight": 1
                     },
-                    "ID": 201,
+                    "ID": 211,
                     "Input": [
                         {
-                            "ID": 202,
+                            "ID": 212,
                             "Kind": 0,
                             "Name": ""
                         }
@@ -653,11 +662,18 @@
                     "LinkColorR": 1.0,
                     "Name": "Action",
                     "Output": [],
-                    "PosX": 322.3333435058594,
-                    "PosY": 55.66666793823242,
+                    "PosX": 608.0001831054688,
+                    "PosY": -141.6666717529297,
                     "SubGraphID": 0
                 }
             ]
+        },
+        {
+            "GraphID": 131,
+            "GraphName": "近距離攻撃",
+            "LayerType": 1,
+            "Links": [],
+            "Nodes": []
         },
         {
             "GraphID": 141,
@@ -963,6 +979,6 @@
             ]
         }
     ],
-    "NextID": 205,
+    "NextID": 217,
     "TargetModelPath": "Data\\Model\\Character\\Player\\Greystone_WhiteTiger.gltf"
 }

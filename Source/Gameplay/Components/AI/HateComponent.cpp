@@ -55,17 +55,21 @@ void HateComponent::Update(float elapsed_time)
 
 	//減衰量の算出
 	float decay_amount = decay_rate * elapsed_time;
+	constexpr size_t only = 1;
 
 	//全てのヘイト値の減衰
-	for (auto it = hate_table.begin(); it != hate_table.end();)
+	if (hate_table.size() > only)
 	{
-		it->second -= decay_amount;
-		if (it->second <= 0.0f)
+		for (auto it = hate_table.begin(); it != hate_table.end();)
 		{
-			//対象IDをヘイトテーブルから削除
-			it = hate_table.erase(it);
+			it->second -= decay_amount;
+			if (it->second <= 0.0f)
+			{
+				//対象IDをヘイトテーブルから削除
+				it = hate_table.erase(it);
+			}
+			else ++it;
 		}
-		else ++it;
 	}
 
 	float max_hate = 0.0f;
