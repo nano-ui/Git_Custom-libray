@@ -169,40 +169,6 @@
                     "BlendTime": 0.20000000298023224,
                     "Conditions": [
                         {
-                            "CompOp": 0,
-                            "ParamSecond": 2.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "対象との座標",
-                            "Type": 2,
-                            "VariableName": "座標",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        },
-                        {
-                            "CompOp": 0,
-                            "ParamSecond": 0.0,
-                            "RefValue": 1.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "現在の思考",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        }
-                    ],
-                    "EndPinID": 129,
-                    "ID": 165,
-                    "StartPinID": 106
-                },
-                {
-                    "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
                             "CompOp": 2,
                             "ParamSecond": 0.0,
                             "RefValue": 0.0,
@@ -243,9 +209,36 @@
                 },
                 {
                     "BlendTime": 0.20000000298023224,
-                    "Conditions": [],
+                    "Conditions": [
+                        {
+                            "CompOp": 0,
+                            "ParamSecond": 0.0,
+                            "RefValue": 1.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "現在の思考",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        },
+                        {
+                            "CompOp": 0,
+                            "ParamSecond": 2.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "対象との座標",
+                            "Type": 2,
+                            "VariableName": "座標",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
                     "EndPinID": 129,
-                    "ID": 216,
+                    "ID": 217,
                     "StartPinID": 106
                 }
             ],
@@ -979,6 +972,6 @@
             ]
         }
     ],
-    "NextID": 217,
+    "NextID": 218,
     "TargetModelPath": "Data\\Model\\Character\\Player\\Greystone_WhiteTiger.gltf"
 }

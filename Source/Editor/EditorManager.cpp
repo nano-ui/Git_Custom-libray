@@ -151,6 +151,18 @@ void EditorManager::RenderGui()
 		scene_preview_window->RenderGui();
 		object_editor->RenderUi(active_camera, collision);
 		content_browser_editor->RenderGui();
+		Blackboard* target_blackboard = nullptr;
+		GameObject* selected_obj = object_editor->GetCurrentSelectObject();
+		if (selected_obj)
+		{
+			EditorMediator::Instance().UpdateViewerSynchronization(selected_obj);
+			Character* selected_character = dynamic_cast<Character*>(selected_obj);
+			if (selected_character)
+			{
+				target_blackboard = selected_character->GetBlackboard();
+			}
+		}
+		state_graph_editor->DrawEditor(target_blackboard);
 		break;
 	}
 	case EditorSceneType::StateMachineEditor:
