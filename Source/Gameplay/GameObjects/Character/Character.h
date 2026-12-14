@@ -88,7 +88,7 @@ public:
 	Blackboard* GetBlackboard()const;
 
 protected:
-	std::unique_ptr<Blackboard> blackboard;
+	std::shared_ptr<Blackboard> blackboard;
 	std::unique_ptr<StateMachineComponent> state_machine_component;				//ステートマシン制御
 	std::shared_ptr<AnimationSequencerComponent> sequencer_component;			//アニメーションシーケンサ
 	std::unique_ptr<RootMotionComponent> root_motion_component;					//ルートモーション計算コンポーネント

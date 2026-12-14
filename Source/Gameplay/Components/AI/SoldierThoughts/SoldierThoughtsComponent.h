@@ -36,9 +36,15 @@ public:
 	//HealthComponentの設定
 	void SetHealthComponent(std::shared_ptr<HealthComponent> health_component);
 
+	//UtilityAIComponentの設定
+	void SetUtilityAiComponent(std::shared_ptr<UtilityAIComponent> utility_ai_component);
+
+	//Blackboardの設定
+	void SetBlackboard(std::shared_ptr<Blackboard> board);
+
 private:
-	std::shared_ptr<Blackboard> blackboard;			//ブラックボード
-	std::shared_ptr<UtilityAIComponent> utility_ai;	//ユーティリティAI
+	std::weak_ptr<Blackboard> blackboard;			//ブラックボード
+	std::weak_ptr<UtilityAIComponent> utility_ai;	//ユーティリティAI
 	std::weak_ptr<HealthComponent> health;			//体力
 };
 

@@ -20,7 +20,7 @@
 //コンストラクタ
 Character::Character()
 {
-	blackboard = std::make_unique<Blackboard>();
+	blackboard = std::make_shared<Blackboard>();
 	state_machine_component = std::make_unique<StateMachineComponent>();
 	root_motion_component = std::make_unique<RootMotionComponent>();
 	inner_radius = 0.0f;

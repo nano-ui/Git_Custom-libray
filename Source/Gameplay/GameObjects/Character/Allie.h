@@ -8,7 +8,9 @@ class HateComponent;
 class VisionSensorComponent;
 class PerceptionComponent;
 class TargetSelectorComponent;
+class UtilityAIComponent;
 class SoldierThoughtsComponent;
+
 class LinearMove;
 
 //味方クラス
@@ -89,6 +91,7 @@ private:
 	std::shared_ptr<VisionSensorComponent> vision_sensor;		//視界
 	std::shared_ptr<PerceptionComponent> perception;			//知覚管理
 	std::shared_ptr<TargetSelectorComponent> target_selector;	//対象選択
+	std::shared_ptr<UtilityAIComponent> utility_ai;				//ユーティリティAI
 	std::shared_ptr<SoldierThoughtsComponent> solder_thoughts;	//兵士の思考
 	std::unique_ptr<LinearMove> linear_move;					//直線移動
 
