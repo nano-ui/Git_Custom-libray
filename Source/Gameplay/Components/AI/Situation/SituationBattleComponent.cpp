@@ -73,7 +73,7 @@ float SituationBattleComponent::CalculatingBackingRatio()
 	static constexpr float MAX_DOT = 1.0f;
 
 	//•ÏŠ·
-	return ConvertUtility::ConvertNormalized(dot, MIN_DOT, MAX_DOT);
+	return ConvertUtility::ConvertInverseNormalized(dot, MIN_DOT, MAX_DOT);
 }
 
 //©g‚Ìs—ñ‚ğİ’è

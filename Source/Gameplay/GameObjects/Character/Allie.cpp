@@ -190,6 +190,7 @@ void Allie::SetupComponent()
 	solder_thoughts->SetHealthComponent(health_component);
 	solder_thoughts->SetBlackboard(blackboard);
 	solder_thoughts->SetUtilityAiComponent(utility_ai);
+	solder_thoughts->SetSituationBattleComponent(battle_situation);
 }
 
 
