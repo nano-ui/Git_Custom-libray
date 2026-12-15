@@ -3,6 +3,8 @@
 #include "Engine\Core\Log\Log.h"
 
 #include <imgui.h>
+#include <algorithm>
+#include <cmath>
 #include <Engine\Core\MacroTracy.h>
 
 namespace

@@ -105,4 +105,5 @@ private:
 	//デバッグ表示用：スコア履歴（リングバッファ）
 	static constexpr size_t DEBUG_HISTORY_CAPACITY = 120;						//履歴の最大数（更新間隔1秒なら2分ぶん）
 	std::unordered_map<size_t, RingBuffer<float>> debug_score_history;			//行動IDごとのスコア履歴
-	RingBuffer<size_t> debug_selected_history{ DEBUG_HISTORY_CAPACITY };		//各記録時点で選ばれていた行動ID};
+	RingBuffer<size_t> debug_selected_history{ DEBUG_HISTORY_CAPACITY };		//各記録時点で選ばれていた行動ID
+};
