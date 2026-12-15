@@ -6,6 +6,8 @@
 #include "Gameplay\Components\Transform\TransformComponent.h"
 #include <Engine\Core\MacroTracy.h>
 
+#include <imgui.h>
+
 //コンストラクタ
 VisionSensorComponent::VisionSensorComponent()
 {
@@ -77,6 +79,16 @@ void VisionSensorComponent::RenderDebug(ShapeRenderer* renderer)
 //Gui描画
 void VisionSensorComponent::RenderGui()
 {
+    if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DefaultOpen))
+    {
+        ImGui::Checkbox(u8"発見フラグ", &is_sight);
+        ImGui::DragFloat(u8"最大距離", &view_distance);
+        ImGui::DragFloat(u8"視野角", &view_angle);
+        std::shared_ptr<TransformComponent> transform = target_transform.lock();
+        if (!transform)return;
+        DirectX::XMFLOAT3 forward = transform->GetForward();
+        ImGui::DragFloat3(u8"正面方向", &forward.x);
+    }
 }
 
 //JSON保存用変数登録
@@ -89,8 +101,7 @@ void VisionSensorComponent::SetupSerialization(JsonSerializer* serializer)
 //GuiInspector専用のインスペクター項目登録
 void VisionSensorComponent::SetupInspector(GuiInspector* inspector)
 {
-    inspector->RegisterVariable(u8"最大距離", &view_distance, GetComponentName());
-    inspector->RegisterVariable(u8"視野角", &view_angle, GetComponentName());
+
 }
 
 //視界内に入ったか判定
@@ -118,8 +129,8 @@ bool VisionSensorComponent::IsTargetInSight(const DirectX::XMFLOAT3& target_posi
     if (distance <= view_distance * view_distance)
     {
         //自身の正面ベクトルの算出
-        DirectX::XMFLOAT3 rotation = transform->GetRotation();
-        DirectX::XMVECTOR v_front = DirectX::XMVectorSet(sinf(rotation.y), 0.0f, cosf(rotation.y), 0.0f);
+        DirectX::XMFLOAT3 forward = transform->GetForward();
+        DirectX::XMVECTOR v_front = DirectX::XMLoadFloat3(&forward);
 
         //ゼロ除算
         static constexpr float EPSILON = 1e-6f;

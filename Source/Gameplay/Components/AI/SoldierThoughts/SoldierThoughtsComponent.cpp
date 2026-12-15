@@ -65,6 +65,11 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return ConvertUtility::ConvertNormalized(health->GetHealth(), 0.0f, health->GetMaxHealth());
 		}
 	);
+	utility_ai->AddBonus(id, u8"³–Ê", [this]()
+		{
+			return 0.0f;
+		}
+	);
 	thougths_map[id] = SoldierThougths::Attack;
 
 	id = utility_ai->RegisterAction(u8"‘Þ‚­");

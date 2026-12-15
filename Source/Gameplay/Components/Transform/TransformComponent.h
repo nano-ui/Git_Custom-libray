@@ -31,6 +31,7 @@ public:
 	//GuiInspector専用のインスペクター項目登録
 	void SetupInspector(GuiInspector* inspector)override;
 
+public:
 	//座標の取得
 	const DirectX::XMFLOAT3& GetPosition()const { return position; }
 
@@ -58,6 +59,9 @@ public:
 	//ワールド座標の取得
 	const DirectX::XMMATRIX& GetWorldMatrix()const { return world_matrix; }
 
+	//正面方向を取得
+	const DirectX::XMFLOAT3 GetForward()const;
+
 private:
 	//行列とクォータニオンの計算処理
 	void UpdateWorldMatrix();
@@ -77,6 +81,7 @@ private:
 	DirectX::XMFLOAT3 prev_rotation;//前回のオイラー角
 	DirectX::XMFLOAT3 prev_scale;	//前回の拡大率
 	DirectX::XMMATRIX world_matrix;	//ワールド座標
+	DirectX::XMFLOAT3 forward_direction;	//正面方向
 	bool is_dirty;					//行列計算フラグ
 };
 

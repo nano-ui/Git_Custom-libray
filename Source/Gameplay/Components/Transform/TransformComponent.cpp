@@ -121,6 +121,12 @@ void TransformComponent::SetScale(const DirectX::XMFLOAT3& scl)
 	is_dirty = true;
 }
 
+//正面ベクトルを取得
+const DirectX::XMFLOAT3 TransformComponent::GetForward() const
+{
+	return forward_direction;
+}
+
 //行列とクォータニオンの計算処理
 void TransformComponent::UpdateWorldMatrix()
 {
@@ -134,6 +140,10 @@ void TransformComponent::UpdateWorldMatrix()
 
 	//ワールド行列の合成
 	world_matrix = matrix_scale * matrix_rotation * matrix_translation;
+
+	//正面方向を算出
+	DirectX::XMVECTOR v_front_rotation = matrix_rotation.r[2];
+	DirectX::XMStoreFloat3(&forward_direction, v_front_rotation);
 
 	//計算完了したためフラグ解除
 	is_dirty = false;
