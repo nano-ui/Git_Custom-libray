@@ -11,6 +11,7 @@
 #include <string_view>
 
 #include "Engine\Core\Log\Log.h"
+#include <variant>
 
 //ブラックボード
 class Blackboard

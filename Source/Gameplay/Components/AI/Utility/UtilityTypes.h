@@ -29,6 +29,12 @@ struct UtilityAction
 	float weight;										//重み
 	float latest_score;									//最新のスコア
 
+	//デバッグ表示用：最新の評価時の内訳
+	float latest_required_score;	//必須条件の積
+	float latest_bonus_score;		//ボーナス条件の合計（維持ボーナスは含まない）
+	float latest_inertia_score;		//維持ボーナス（評価時に現在の行動だった場合のみ値が入る）
+
+
 	//コンストラクタ
 	UtilityAction()
 	{
@@ -38,6 +44,9 @@ struct UtilityAction
 		bonus_conditions = {};
 		weight = 1.0f;
 		latest_score = -1.0f;
+		latest_required_score = 0.0f;
+		latest_bonus_score = 0.0f;
+		latest_inertia_score = 0.0f;
 	}
 };
 
