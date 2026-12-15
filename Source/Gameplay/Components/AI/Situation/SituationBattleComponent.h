@@ -36,6 +36,9 @@ public:
 
 	//体力の算出
 	float CalculateHelthRatio();
+	
+	//対象の体力の算出
+	float CalculateTargetHelthRatio();
 
 public:
 	//自身の行列を設定

@@ -8,6 +8,7 @@ class HateComponent;
 class TransformComponent;
 class JsonSerializer;
 class GuiInspector;
+class HealthComponent;
 
 class TargetSelectorComponent : public Component
 {
@@ -30,11 +31,15 @@ public:
 	//GuiInspector専用のインスペクター項目登録
 	void SetupInspector(GuiInspector* inspector)override;
 
+public:
 	//ヘイトコンポーネントを設定
 	void SetHateComponent(std::shared_ptr<HateComponent> hate);
 
 	//ヘイトコンポーネントの取得
 	std::shared_ptr<HateComponent> GetHateComponent()const;
+
+	//HealthComponentを取得
+	std::shared_ptr<HealthComponent> GetHealthComponent()const;
 
 	//行列コンポーネントを設定
 	void SetTargetTransform(std::shared_ptr<TransformComponent> transform);
@@ -49,6 +54,7 @@ private:
 private:
 	std::weak_ptr<HateComponent> hate_component;			//ヘイトコンポーネント
 	std::weak_ptr<TransformComponent> target_transform;		//対象の座標
+	std::weak_ptr<HealthComponent> health_component;		//対象の体力
 	uint32_t target_id;										//対象のID
 };
 

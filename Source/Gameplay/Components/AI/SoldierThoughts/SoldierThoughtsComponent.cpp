@@ -72,6 +72,14 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return situation->CalculateBehindRatio();
 		}
 	);
+	utility_ai->AddBonus(id, u8"‘ÎÛ‚Ì‘Ì—Í", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return situation->CalculateTargetHelthRatio();
+		}
+	);
+
 	thougths_map[id] = SoldierThougths::Attack;
 
 	id = utility_ai->RegisterAction(u8"‘Ş‚­");
@@ -80,6 +88,13 @@ void SoldierThoughtsComponent::SetupThoughts()
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
 			return (1.0f - situation->CalculateHelthRatio());
+		}
+	);
+	utility_ai->AddBonus(id, u8"‘ÎÛ‚Ì‘Ì—Í", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return 1.0f - situation->CalculateTargetHelthRatio();
 		}
 	);
 	thougths_map[id] = SoldierThougths::Withdraw;

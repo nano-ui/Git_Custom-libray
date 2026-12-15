@@ -37,8 +37,7 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	//ヘイト対象が存在しない場合のリセット処理
 	if (!hate->HasTarget())
 	{
-		target_transform.reset();
-		target_id = UINT32_MAX;
+		Initialize();
 		return;
 	}
 
@@ -46,8 +45,7 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	transform = SearchHateTarget(hate->GetTopHateTargetId());
 	if (!transform)
 	{
-		target_transform.reset();
-		target_id = UINT32_MAX;
+		Initialize();
 		return;
 	}
 	target_transform = transform;
@@ -83,6 +81,13 @@ std::shared_ptr<HateComponent> TargetSelectorComponent::GetHateComponent() const
 	return hate_component.lock();
 }
 
+//HealthComponentを取得
+std::shared_ptr<HealthComponent> TargetSelectorComponent::GetHealthComponent() const
+{
+	if (!health_component.lock())return nullptr;
+	return health_component.lock();
+}
+
 //行列コンポーネントを設定
 void TargetSelectorComponent::SetTargetTransform(std::shared_ptr<TransformComponent> transform)
 {
@@ -108,9 +113,9 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(ui
 		//有効性とIDの一致判定
 		if (!obj || !obj->IsActive())continue;
 		if (obj->GetObjectId() != search_id)continue;
-		std::shared_ptr<HealthComponent> health = obj->GetComponent<HealthComponent>();
-		if (!health)continue;
-		if (health->GetHealth() <= 0.0f)
+		health_component = obj->GetComponent<HealthComponent>();
+		if (!health_component.lock())continue;
+		if (health_component.lock()->GetHealth() <= 0.0f)
 		{
 			hate_component.lock()->RemoveHate(search_id);
 			continue;
