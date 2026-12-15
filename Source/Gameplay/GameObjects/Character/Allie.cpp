@@ -184,10 +184,10 @@ void Allie::SetupComponent()
 	if (!battle_situation) battle_situation = AddComponent<SituationBattleComponent>();
 	battle_situation->SetMyTransform(transform_component);
 	battle_situation->SetTargetSelector(target_selector);
+	battle_situation->SetHealthComponent(health_component);
 
 	solder_thoughts = GetComponent<SoldierThoughtsComponent>();
 	if (!solder_thoughts)solder_thoughts = AddComponent<SoldierThoughtsComponent>();
-	solder_thoughts->SetHealthComponent(health_component);
 	solder_thoughts->SetBlackboard(blackboard);
 	solder_thoughts->SetUtilityAiComponent(utility_ai);
 	solder_thoughts->SetSituationBattleComponent(battle_situation);

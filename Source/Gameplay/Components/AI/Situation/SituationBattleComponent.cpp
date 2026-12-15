@@ -1,6 +1,7 @@
 #include "SituationBattleComponent.h"
 #include "Gameplay\Components\Transform\TransformComponent.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
+#include "Gameplay\Components\Status\HealthComponent.h"
 #include "Utility\ConvertUtility.h"
 
 #include <imgui.h>
@@ -51,7 +52,8 @@ float SituationBattleComponent::CalculateBehindRatio()
 	if (!target_transform)return 0.0f;
 
 	//ê≥ñ ï˚å¸ÇÃéÊìæ
-	DirectX::XMVECTOR forward_vec = DirectX::XMLoadFloat3(&target_transform->GetForward());
+	DirectX::XMFLOAT3 forward = target_transform->GetForward();
+	DirectX::XMVECTOR forward_vec = DirectX::XMLoadFloat3(&forward);
 	forward_vec = DirectX::XMVectorSetY(forward_vec, 0.0f);
 	forward_vec = DirectX::XMVector3Normalize(forward_vec);
 	DirectX::XMFLOAT3 target_forward = { 0.0f,0.0f,0.0f };
@@ -80,6 +82,17 @@ float SituationBattleComponent::CalculateBehindRatio()
 	return ConvertUtility::ConvertInverseNormalized(dot, MIN_DOT, MAX_DOT);
 }
 
+//ëÃóÕÇÃéZèo
+float SituationBattleComponent::CalculateHelthRatio()
+{
+	std::shared_ptr<HealthComponent> helth = health_component.lock();
+	if (!helth)return 0.0f;
+	constexpr float MIN_HELTH = 0.0f;
+	float max_helth = helth->GetMaxHealth();
+	float current_helth = helth->GetHealth();
+	return ConvertUtility::ConvertNormalized(current_helth, MIN_HELTH, max_helth);
+}
+
 //é©êgÇÃçsóÒÇê›íË
 void SituationBattleComponent::SetMyTransform(std::shared_ptr<TransformComponent> transform)
 {
@@ -90,4 +103,10 @@ void SituationBattleComponent::SetMyTransform(std::shared_ptr<TransformComponent
 void SituationBattleComponent::SetTargetSelector(std::shared_ptr<TargetSelectorComponent> selector)
 {
 	target_selector_component = selector;
+}
+
+//HealthComponentÇÃê›íË
+void SituationBattleComponent::SetHealthComponent(std::shared_ptr<HealthComponent> health)
+{
+	health_component = health;
 }

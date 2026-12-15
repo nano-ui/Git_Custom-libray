@@ -7,7 +7,6 @@
 class JsonSerializer;
 class Blackboard;
 class UtilityAIComponent;
-class HealthComponent;
 class SituationBattleComponent;
 
 class SoldierThoughtsComponent : public Component
@@ -36,9 +35,6 @@ private:
 	void SetupThoughts();
 
 public:
-	//HealthComponentの設定
-	void SetHealthComponent(std::shared_ptr<HealthComponent> health);
-
 	//UtilityAIComponentの設定
 	void SetUtilityAiComponent(std::shared_ptr<UtilityAIComponent> utility_ai);
 
@@ -54,7 +50,6 @@ public:
 private:
 	std::weak_ptr<Blackboard> blackboard_component;				//ブラックボード
 	std::weak_ptr<UtilityAIComponent> utility_ai_component;		//ユーティリティAI
-	std::weak_ptr<HealthComponent> health_component;			//体力
 	std::weak_ptr<SituationBattleComponent> battle_situation;	//戦闘場面
 
 private:

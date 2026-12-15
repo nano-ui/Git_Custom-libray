@@ -1,7 +1,6 @@
 #include "SoldierThoughtsComponent.h"
 #include "Gameplay\Components\AI\Utility\UtilityAIComponent.h"
 #include "Gameplay\Components\AI\Situation\SituationBattleComponent.h"
-#include "Gameplay\Components\Status\HealthComponent.h"
 #include "Gameplay\Common\Blackboard.h"
 #include "Serialization\JsonSerializer.h"
 #include "Utility\ConvertUtility.h"
@@ -61,9 +60,9 @@ void SoldierThoughtsComponent::SetupThoughts()
 	size_t id = utility_ai->RegisterAction(u8"U‚ß‚é");
 	utility_ai->AddRequirements(id, u8"‘Ì—Í", [this]()
 		{
-			std::shared_ptr<HealthComponent> health = health_component.lock();
-			if (!health)return 0.0f;
-			return ConvertUtility::ConvertNormalized(health->GetHealth(), 0.0f, health->GetMaxHealth());
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return situation->CalculateHelthRatio();
 		}
 	);
 	utility_ai->AddBonus(id, u8"³–Ê", [this]()
@@ -78,9 +77,9 @@ void SoldierThoughtsComponent::SetupThoughts()
 	id = utility_ai->RegisterAction(u8"‘Ş‚­");
 	utility_ai->AddRequirements(id, u8"‘Ì—Í", [this]()
 		{
-			std::shared_ptr<HealthComponent> health = health_component.lock();
-			if (!health)return 0.0f;
-			return ConvertUtility::ConvertInverseNormalized(health->GetHealth(), 0.0f, health->GetMaxHealth());
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return (1.0f - situation->CalculateHelthRatio());
 		}
 	);
 	thougths_map[id] = SoldierThougths::Withdraw;
@@ -98,12 +97,6 @@ void SoldierThoughtsComponent::SetupThoughts()
 			current_thougths = found->second;
 		}
 	);
-}
-
-//HealthComponent‚Ìİ’è
-void SoldierThoughtsComponent::SetHealthComponent(std::shared_ptr<HealthComponent> health)
-{
-	health_component = health;
 }
 
 //UtilityAIComponent‚Ìİ’è
