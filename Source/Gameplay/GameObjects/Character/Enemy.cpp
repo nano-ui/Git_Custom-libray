@@ -154,7 +154,7 @@ void Enemy::OnDamage(uint32_t attacker_id, float hate)
 	}
 	else
 	{
-		LOG_WARNING({ u8"ヘイト" }, u8"味方の共有ヘイトコンポーネントが取得できませんでした");
+		LOG_WARNING({ u8"ヘイト" }, u8"敵の共有ヘイトコンポーネントが取得できませんでした");
 	}
 }
 

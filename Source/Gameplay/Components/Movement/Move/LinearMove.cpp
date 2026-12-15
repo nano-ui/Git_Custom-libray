@@ -47,7 +47,7 @@ DirectX::XMFLOAT3 LinearMove::UpdateLiner
 	//---------------------
 	float distance = 0.0f;	//‹——£
 	DirectX::XMStoreFloat(&distance, length_vector);	//‹——£‚ðfloatŒ^‚É•ÏŠ·
-	if (distance < 0.001f) return current_pos;			//0œŽZ–hŽ~
+	if (distance < 0.001f) return { 0.0f,0.0f,0.0f };			//0œŽZ–hŽ~
 	DirectX::XMVECTOR dir_vector;	//³‹K‰»‚³‚ê‚½ƒxƒNƒgƒ‹‚Ì’·‚³
 	dir_vector = DirectX::XMVector3Normalize(diff_vector);	//ƒxƒNƒgƒ‹‚Ì’·‚³‚ð³‹K‰»
 	DirectX::XMVECTOR velocity_vector;	//ˆÚ“®—Ê
