@@ -44,8 +44,11 @@ public:
 	//©g‚Ìs—ñ‚ğİ’è
 	void SetMyTransform(std::shared_ptr<TransformComponent> transform);
 
-	//‘ÎÛ‚Ìs—ñ‚ğİ’è
+	//‘ÎÛ‚Ìİ’è
 	void SetTargetSelector(std::shared_ptr<TargetSelectorComponent> selector);
+
+	//‘ÎÛ‚Ìæ“¾
+	std::shared_ptr<TargetSelectorComponent> GetTargetSelector();
 
 	//HealthComponent‚Ìİ’è
 	void SetHealthComponent(std::shared_ptr<HealthComponent> health);

@@ -103,7 +103,7 @@ float SituationBattleComponent::CalculateTargetHelthRatio()
 	constexpr float MIN_HELTH = 0.0f;
 	float max_helth = target_health->GetMaxHealth();
 	float current_helth = target_health->GetHealth();
-	return ConvertUtility::ConvertInverseNormalized(current_helth, MIN_HELTH, max_helth);
+	return ConvertUtility::ConvertNormalized(current_helth, MIN_HELTH, max_helth);
 }
 
 //©g‚Ìs—ñ‚ğİ’è
@@ -112,10 +112,17 @@ void SituationBattleComponent::SetMyTransform(std::shared_ptr<TransformComponent
 	my_transform_component = transform;
 }
 
-//‘ÎÛ‚Ìs—ñ‚ğİ’è
+//‘ÎÛ‚Ìİ’è
 void SituationBattleComponent::SetTargetSelector(std::shared_ptr<TargetSelectorComponent> selector)
 {
 	target_selector_component = selector;
+}
+
+//‘ÎÛ‚Ìæ“¾
+std::shared_ptr<TargetSelectorComponent> SituationBattleComponent::GetTargetSelector()
+{
+	if (!target_selector_component.lock())return nullptr;
+	return target_selector_component.lock();
 }
 
 //HealthComponent‚Ìİ’è

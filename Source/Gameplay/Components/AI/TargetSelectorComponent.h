@@ -31,6 +31,9 @@ public:
 	//GuiInspector専用のインスペクター項目登録
 	void SetupInspector(GuiInspector* inspector)override;
 
+	//リセット
+	void Reset();
+
 public:
 	//ヘイトコンポーネントを設定
 	void SetHateComponent(std::shared_ptr<HateComponent> hate);

@@ -76,7 +76,8 @@ void SoldierThoughtsComponent::SetupThoughts()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
-			return situation->CalculateTargetHelthRatio();
+			if (!situation->GetTargetSelector())return 0.0f;
+			return 1.0f - situation->CalculateTargetHelthRatio();
 		}
 	);
 
@@ -94,7 +95,8 @@ void SoldierThoughtsComponent::SetupThoughts()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
-			return 1.0f - situation->CalculateTargetHelthRatio();
+			if (!situation->GetTargetSelector())return 0.0f;
+			return situation->CalculateTargetHelthRatio();
 		}
 	);
 	thougths_map[id] = SoldierThougths::Withdraw;

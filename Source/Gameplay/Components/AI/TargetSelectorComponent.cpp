@@ -22,7 +22,7 @@ TargetSelectorComponent::~TargetSelectorComponent() = default;
 //初期化処理
 void TargetSelectorComponent::Initialize()
 {
-	target_transform.reset();
+	Reset();
 	target_id = UINT32_MAX;
 }
 
@@ -37,7 +37,7 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	//ヘイト対象が存在しない場合のリセット処理
 	if (!hate->HasTarget())
 	{
-		Initialize();
+		Reset();
 		return;
 	}
 
@@ -45,7 +45,7 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	transform = SearchHateTarget(hate->GetTopHateTargetId());
 	if (!transform)
 	{
-		Initialize();
+		Reset();
 		return;
 	}
 	target_transform = transform;
@@ -63,6 +63,13 @@ void TargetSelectorComponent::SetupInspector(GuiInspector* inspector)
 {
 	Component::SetupInspector(inspector);
 	inspector->RegisterText(u8"ヘイト対象のID", &target_id, GetComponentName());
+}
+
+//リセット
+void TargetSelectorComponent::Reset()
+{
+	target_transform.reset();
+	health_component.reset();
 }
 
 //ヘイトコンポーネントを設定
