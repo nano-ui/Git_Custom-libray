@@ -86,7 +86,7 @@ void Allie::Update(float elapsed_time)
 	case TacticalAction::None:
 	{
 		//Character::Move(elapsed_time, 0.0f, 0.0f);
-		int soldier = static_cast<int>(SoldierThougths::None);
+		int soldier = static_cast<int>(SoldierThougths::Attack);
 		soldier = blackboard->GetValue(soldier_thouger, int_action);
 		SoldierThougths thoughts = static_cast<SoldierThougths>(soldier);
 
@@ -290,7 +290,6 @@ void Allie::UpdateChase(float elapsed_time)
 //‘ÎÛ‚©‚ç“¦‚°‚é
 void Allie::UpdateWithdraw(float elapsed_time)
 {
-	constexpr float EPSILON_DISTANCE_SQ = 0.0001f;
 	target_transform = target_selector->GetTransformComponent();
 	DirectX::XMFLOAT3 move_velocity = { 0.0f,0.0f,0.0f };
 	if (!target_transform.lock())return;
@@ -315,22 +314,11 @@ void Allie::UpdateWithdraw(float elapsed_time)
 			Character::Move(elapsed_time, 0.0f, 0.0f);
 			return;
 		}
-		float stop_distance_sq = stop_distance * stop_distance;
-		if (distance_sq <= stop_distance_sq || distance_sq < EPSILON_DISTANCE_SQ)
-		{
-			Character::Move(elapsed_time, 0.0f, 0.0f);
-			return;
-		}
 
 		//ˆÚ“®‘¬“x‚ðŽZo
 		move_velocity = linear_move->UpdateLiner(current_pos, target_pos, movement_component->GetMaxSpeed());
 	}
 	float length = std::sqrtf((move_velocity.x * move_velocity.x) + (move_velocity.z * move_velocity.z));
-	if (length < EPSILON_DISTANCE_SQ)
-	{
-		Character::Move(elapsed_time, 0.0f, 0.0f);
-		return;
-	}
 
 	float dir_x = move_velocity.x / length;
 	float dir_z = move_velocity.z / length;
