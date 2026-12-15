@@ -87,9 +87,9 @@ void Allie::Update(float elapsed_time)
 	{
 		//Character::Move(elapsed_time, 0.0f, 0.0f);
 		int soldier = static_cast<int>(SoldierThougths::Attack);
-		soldier = blackboard->GetValue(soldier_thouger, int_action);
+		soldier = blackboard->GetValue(soldier_thouger, soldier);
 		SoldierThougths thoughts = static_cast<SoldierThougths>(soldier);
-
+		LOG_NORMAL({ u8"思考" }, ":%d", thoughts);
 		switch (thoughts)
 		{
 		case SoldierThougths::None:
@@ -344,9 +344,9 @@ void Allie::OnLanding()
 //被弾時イベント
 void Allie::OnDamage(uint32_t attacker_id, float hate)
 {
-	if (auto enemys_hate = SquadManager::Instance().GetEnemysHate())
+	if (auto allis_hate = SquadManager::Instance().GetAlliesHate())
 	{
-		enemys_hate->AddHate(attacker_id, hate);
+		allis_hate->AddHate(attacker_id, hate);
 	}
 	else
 	{

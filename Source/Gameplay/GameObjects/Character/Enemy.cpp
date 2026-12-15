@@ -148,9 +148,9 @@ void Enemy::OnDamage(uint32_t attacker_id, float hate)
 {
 	BS_PROFILE_FUNCTION();
 
-	if (auto allies_hate = SquadManager::Instance().GetAlliesHate())
+	if (auto enemys_hate = SquadManager::Instance().GetEnemysHate())
 	{
-		allies_hate->AddHate(attacker_id, hate);
+		enemys_hate->AddHate(attacker_id, hate);
 	}
 	else
 	{

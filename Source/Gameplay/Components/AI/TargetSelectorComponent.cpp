@@ -23,7 +23,6 @@ TargetSelectorComponent::~TargetSelectorComponent() = default;
 void TargetSelectorComponent::Initialize()
 {
 	target_transform.reset();
-	target_character = nullptr;
 	target_id = UINT32_MAX;
 }
 
@@ -39,7 +38,6 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	if (!hate->HasTarget())
 	{
 		target_transform.reset();
-		target_character = nullptr;
 		target_id = UINT32_MAX;
 		return;
 	}
@@ -49,7 +47,6 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	if (!transform)
 	{
 		target_transform.reset();
-		target_character = nullptr;
 		target_id = UINT32_MAX;
 		return;
 	}
@@ -102,13 +99,6 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::GetTransformCompone
 	return target_transform.lock();
 }
 
-//対象のキャラを取得
-Character* TargetSelectorComponent::GetTargetCharacter() const
-{
-	//保持している対象キャラクターのポインタを返却
-	return target_character;
-}
-
 //ヘイト対象を検索して座標コンポーネントを取得
 std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(uint32_t search_id)
 {
@@ -124,18 +114,6 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(ui
 		{
 			hate_component.lock()->RemoveHate(search_id);
 			continue;
-		}
-
-		//Character型への安全なダウンキャストと保持
-		Character* character = dynamic_cast<Character*>(obj.get());
-		if (!character)
-		{
-			LOG_WARNING({ "TargetSelector" }, u8"ヘイト対象をCharacter型へ変換できませんでした");
-			target_character = nullptr;
-		}
-		else
-		{
-			target_character = character;
 		}
 
 		//座標コンポーネントの取得
