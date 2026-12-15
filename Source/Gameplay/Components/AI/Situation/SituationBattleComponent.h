@@ -31,7 +31,7 @@ public:
 
 public:
 	//背面度の算出
-	float CalculatingBackingRatio();
+	float CalculateBehindRatio();
 
 public:
 	//自身の行列を設定

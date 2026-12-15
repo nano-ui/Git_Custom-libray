@@ -70,7 +70,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
-			return situation->CalculatingBackingRatio();
+			return situation->CalculateBehindRatio();
 		}
 	);
 	thougths_map[id] = SoldierThougths::Attack;

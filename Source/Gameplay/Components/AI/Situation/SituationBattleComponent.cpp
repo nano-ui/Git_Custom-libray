@@ -4,6 +4,7 @@
 #include "Utility\ConvertUtility.h"
 
 #include <imgui.h>
+#include <cmath>
 #include <DirectXMath.h>
 
 //コンストラクタ
@@ -18,7 +19,7 @@ SituationBattleComponent::~SituationBattleComponent() = default;
 //初期化
 void SituationBattleComponent::Initialize()
 {
-
+	Component::Initialize();
 }
 
 //更新
@@ -36,11 +37,11 @@ void SituationBattleComponent::RenderGui()
 //JSON保存
 void SituationBattleComponent::SetupSerialization(JsonSerializer* serializer)
 {
-
+	Component::SetupSerialization(serializer);
 }
 
 //背面度の算出
-float SituationBattleComponent::CalculatingBackingRatio()
+float SituationBattleComponent::CalculateBehindRatio()
 {
 	//ガード処理
 	std::shared_ptr<TransformComponent> transform = my_transform_component.lock();
@@ -50,8 +51,11 @@ float SituationBattleComponent::CalculatingBackingRatio()
 	if (!target_transform)return 0.0f;
 
 	//正面方向の取得
-	DirectX::XMFLOAT3 target_foward = target_transform->GetForward();
-	target_foward.y = 0.0f;
+	DirectX::XMVECTOR forward_vec = DirectX::XMLoadFloat3(&target_transform->GetForward());
+	forward_vec = DirectX::XMVectorSetY(forward_vec, 0.0f);
+	forward_vec = DirectX::XMVector3Normalize(forward_vec);
+	DirectX::XMFLOAT3 target_forward = { 0.0f,0.0f,0.0f };
+	DirectX::XMStoreFloat3(&target_forward, forward_vec);
 
 	//対象から自身の向きを算出
 	DirectX::XMFLOAT3 my_pos = transform->GetPosition();
@@ -63,12 +67,12 @@ float SituationBattleComponent::CalculatingBackingRatio()
 	float distance = (distance_x * distance_x) + (distance_z * distance_z);
 	static constexpr float EPSILON = 1e-6f;
 	if (distance <= EPSILON)return 0.0f;
-	float invarstd_distance = 1.0f / sqrtf(distance);
-	float dir_x = invarstd_distance * distance_x;
-	float dir_z = invarstd_distance * distance_z;
+	float inverse_distance = 1.0f / sqrtf(distance);
+	float dir_x = inverse_distance * distance_x;
+	float dir_z = inverse_distance * distance_z;
 
 	//内積を算出
-	float dot = (target_foward.x * dir_x) + (target_foward.z * dir_z);
+	float dot = (target_forward.x * dir_x) + (target_forward.z * dir_z);
 	static constexpr float MIN_DOT = -1.0f;
 	static constexpr float MAX_DOT = 1.0f;
 
