@@ -8,6 +8,7 @@ class JsonSerializer;
 class Blackboard;
 class UtilityAIComponent;
 class HealthComponent;
+class SituationBattleComponent;
 
 class SoldierThoughtsComponent : public Component
 {
@@ -41,6 +42,9 @@ public:
 	//UtilityAIComponentの設定
 	void SetUtilityAiComponent(std::shared_ptr<UtilityAIComponent> utility_ai);
 
+	//SituationBattleComponentの設定
+	void SetSituationBattleComponent(std::shared_ptr<SituationBattleComponent> situation);
+
 	//Blackboardの設定
 	void SetBlackboard(std::shared_ptr<Blackboard> board);
 
@@ -48,9 +52,10 @@ public:
 	int GetCurrentThougths()const;
 
 private:
-	std::weak_ptr<Blackboard> blackboard_component;			//ブラックボード
-	std::weak_ptr<UtilityAIComponent> utility_ai_component;	//ユーティリティAI
-	std::weak_ptr<HealthComponent> health_component;		//体力
+	std::weak_ptr<Blackboard> blackboard_component;				//ブラックボード
+	std::weak_ptr<UtilityAIComponent> utility_ai_component;		//ユーティリティAI
+	std::weak_ptr<HealthComponent> health_component;			//体力
+	std::weak_ptr<SituationBattleComponent> battle_situation;	//戦闘場面
 
 private:
 	std::unordered_map<size_t, SoldierThougths> thougths_map;	//思考の辞書

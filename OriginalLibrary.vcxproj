@@ -334,6 +334,7 @@
     <ClCompile Include="Source\Gameplay\Common\Blackboard.cpp" />
     <ClCompile Include="Source\Gameplay\Components\AI\HateComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\AI\PerceptionComponent.cpp" />
+    <ClCompile Include="Source\Gameplay\Components\AI\Situation\SituationBattleComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\AI\TargetSelectorComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\AI\Utility\UtilityAIComponent.cpp" />
@@ -520,6 +521,7 @@
     <ClInclude Include="Source\Gameplay\Common\Blackboard.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\HateComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\PerceptionComponent.h" />
+    <ClInclude Include="Source\Gameplay\Components\AI\Situation\SituationBattleComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsTypes.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\TargetSelectorComponent.h" />

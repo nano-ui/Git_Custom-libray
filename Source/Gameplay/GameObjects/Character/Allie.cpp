@@ -14,6 +14,7 @@
 #include "Gameplay\Components\Movement\Move\LinearMove.h"
 #include "Gameplay\Components\Movement\MovementComponent.h"
 #include "Gameplay\Components\Combat\CombatComponent.h"
+#include "Gameplay\Components\AI\Situation\SituationBattleComponent.h"
 #include "Gameplay\Common\Blackboard.h"
 #include "Engine\Core\Log\Log.h"
 
@@ -178,6 +179,11 @@ void Allie::SetupComponent()
 
 	utility_ai = GetComponent<UtilityAIComponent>();
 	if (!utility_ai)utility_ai = AddComponent<UtilityAIComponent>();
+
+	battle_situation = GetComponent<SituationBattleComponent>();
+	if (!battle_situation) battle_situation = AddComponent<SituationBattleComponent>();
+	battle_situation->SetMyTransform(transform_component);
+	battle_situation->SetTargetSelector(target_selector);
 
 	solder_thoughts = GetComponent<SoldierThoughtsComponent>();
 	if (!solder_thoughts)solder_thoughts = AddComponent<SoldierThoughtsComponent>();

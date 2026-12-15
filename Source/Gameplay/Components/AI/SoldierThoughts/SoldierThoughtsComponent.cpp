@@ -1,5 +1,6 @@
 #include "SoldierThoughtsComponent.h"
 #include "Gameplay\Components\AI\Utility\UtilityAIComponent.h"
+#include "Gameplay\Components\AI\Situation\SituationBattleComponent.h"
 #include "Gameplay\Components\Status\HealthComponent.h"
 #include "Gameplay\Common\Blackboard.h"
 #include "Serialization\JsonSerializer.h"
@@ -67,7 +68,9 @@ void SoldierThoughtsComponent::SetupThoughts()
 	);
 	utility_ai->AddBonus(id, u8"³–Ê", [this]()
 		{
-			return 0.0f;
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return situation->CalculatingBackingRatio();
 		}
 	);
 	thougths_map[id] = SoldierThougths::Attack;
@@ -107,6 +110,12 @@ void SoldierThoughtsComponent::SetHealthComponent(std::shared_ptr<HealthComponen
 void SoldierThoughtsComponent::SetUtilityAiComponent(std::shared_ptr<UtilityAIComponent> utility_ai)
 {
 	utility_ai_component = utility_ai;
+}
+
+//SituationBattleComponent‚Ìİ’è
+void SoldierThoughtsComponent::SetSituationBattleComponent(std::shared_ptr<SituationBattleComponent> situation)
+{
+	battle_situation = situation;
 }
 
 //Blackboard‚Ìİ’è

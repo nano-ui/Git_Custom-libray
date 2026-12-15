@@ -588,6 +588,9 @@
     <ClCompile Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.cpp">
       <Filter>Source\Gameplay\Components\AI\SoldierThoughts</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Gameplay\Components\AI\Situation\SituationBattleComponent.cpp">
+      <Filter>Source\Gameplay\Components\AI\Situation\SituationBattleComponent</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1165,6 +1168,9 @@
     </ClInclude>
     <ClInclude Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsTypes.h">
       <Filter>Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsTypes</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Gameplay\Components\AI\Situation\SituationBattleComponent.h">
+      <Filter>Source\Gameplay\Components\AI\Situation\SituationBattleComponent</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1901,6 +1907,12 @@
     </Filter>
     <Filter Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsTypes">
       <UniqueIdentifier>{00b44c5c-db12-446e-ad1e-4504559f4d1c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\AI\Situation">
+      <UniqueIdentifier>{5df4d82d-c8a4-4e26-bb1a-6fa89257468d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\AI\Situation\SituationBattleComponent">
+      <UniqueIdentifier>{46248bf1-001e-4569-a6c7-63fc9b1a0257}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
