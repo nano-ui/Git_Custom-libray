@@ -143,19 +143,6 @@ void UtilityAIComponent::RenderGui()
 				}
 			}
 			ImGui::TreePop();
-			//----- デバッグ表示 -----
-			if (ImGui::TreeNode(u8"判断の内訳（なぜ選んだか）"))
-			{
-				ImGui::TreePop();
-			}
-			if (ImGui::TreeNode(u8"切り替わりの境目（いつ変わるか）"))
-			{
-				ImGui::TreePop();
-			}
-			if (ImGui::TreeNode(u8"スコアの履歴（どう変わってきたか）"))
-			{
-				ImGui::TreePop();
-			}
 		}
 		ImGui::Unindent();
 	}

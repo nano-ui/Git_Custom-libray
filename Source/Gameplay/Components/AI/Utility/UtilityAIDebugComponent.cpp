@@ -23,6 +23,7 @@ namespace
 	constexpr const char* BREAKDOWN_HELP = u8"帯の長さ ＝ スコア\n灰青：基礎（必須条件×重み）\n色付き：ボーナス条件\n黄：維持ボーナス\n金の枠：選ばれている行動\n\n帯にマウスを乗せると詳しい値を表示";
 	constexpr const char* THRESHOLD_HELP = u8"赤：値がここに入ると行動が切り替わる\n緑：今の行動が続く\n灰：選ばれないまま\n\n白の三角：今の値\n赤の線：切り替わる値\n黄の矢印：境目までの距離\n黄の枠：一番切り替わりに近い条件\n\n注意：条件を1つだけ動かした場合の目安です";
 	constexpr const char* HISTORY_HELP = u8"線：行動ごとのスコア\n縦の帯：行動が切り替わった時点（色 ＝ 切り替わった先の行動）\n右端の点：最新の値\n\nグラフにマウスを乗せると、その時点の値を表示";
+	constexpr const char* NEAREST_MARK = u8"  [!]";	//一番近い境目を含む行動の見出しに付ける印
 }
 
 //コンストラクタ
@@ -278,33 +279,57 @@ void UtilityAIDebugComponent::RenderThreshold(const UtilityAIComponent& utility_
 	}
 	if (nearest_row)nearest_row->gauge.is_highlighted = true;
 
-	//----- 3. 描く -----
-	size_t previous_action_index = action_order.size();	//どの行動とも一致しない値から始める
-	for (size_t i = 0; i < rows.size(); ++i)
+	//----- 3. 描く（行動ごとに TreeNode で小分けにする） -----
+		//rows は行動の登録順に並んでいるので、同じ行動の行は必ず連続している
+	size_t row_index = 0;
+	while (row_index < rows.size())
 	{
-		const ThresholdRow& row = rows[i];
+		const size_t action_index = rows[row_index].action_index;
+		const bool is_current = rows[row_index].is_current;
 
-		//行動が変わったら見出しを1行だけ出す（選ばれている行動は金色）
-		if (row.action_index != previous_action_index)
+		//この行動の行の範囲 [row_index, group_end) を求め、一番近い境目を含むかも調べる
+		size_t group_end = row_index;
+		bool has_nearest = false;
+		while (group_end < rows.size() && rows[group_end].action_index == action_index)
 		{
-			previous_action_index = row.action_index;
-			const UtilityAction* action = utility_ai.FindAction(action_order[row.action_index]);
-			if (action)ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(row.is_current ? WINNER_COLOR : DIM_COLOR), "%s", action->action_name.c_str());
+			if (rows[group_end].gauge.is_highlighted)has_nearest = true;
+			++group_end;
 		}
 
-		ImGui::PushID(static_cast<int>(i));
-		if (DebugDrawUtility::ThresholdGauge("##gauge", row.gauge))
+		const UtilityAction* action = utility_ai.FindAction(action_order[action_index]);
+		const char* action_name = action ? action->action_name.c_str() : "";
+
+		//見出し：選ばれている行動は金色で、最初から開いておく
+		ImGui::PushID(static_cast<int>(action_index));
+		ImGui::PushStyleColor(ImGuiCol_Text, ImGui::ColorConvertU32ToFloat4(is_current ? WINNER_COLOR : DIM_COLOR));
+		const ImGuiTreeNodeFlags flags = is_current ? ImGuiTreeNodeFlags_DefaultOpen : ImGuiTreeNodeFlags_None;
+		const bool is_open = ImGui::TreeNodeEx("##action", flags, "%s%s", action_name, has_nearest ? NEAREST_MARK : "");
+		ImGui::PopStyleColor();
+
+		if (is_open)
 		{
-			//マウスを乗せたときだけ文章で説明する
-			ImGui::BeginTooltip();
-			ImGui::Text(u8"今の値 %.2f", row.gauge.value);
-			if (!row.has_threshold)ImGui::Text(u8"この条件だけでは切り替わらない（他の必須条件が0）");
-			else if (!row.gauge.is_reachable)ImGui::Text(u8"0〜1 の範囲では切り替わらない（境目 %.2f）", row.gauge.threshold);
-			else if (row.is_current)ImGui::Text(u8"%.2f を下回ると切り替わる", row.gauge.threshold);
-			else ImGui::Text(u8"%.2f を上回ると切り替わる", row.gauge.threshold);
-			ImGui::EndTooltip();
+			for (size_t i = row_index; i < group_end; ++i)
+			{
+				const ThresholdRow& row = rows[i];
+				ImGui::PushID(static_cast<int>(i));
+				if (DebugDrawUtility::ThresholdGauge("##gauge", row.gauge))
+				{
+					//マウスを乗せたときだけ文章で説明する
+					ImGui::BeginTooltip();
+					ImGui::Text(u8"今の値 %.2f", row.gauge.value);
+					if (!row.has_threshold)ImGui::Text(u8"この条件だけでは切り替わらない（他の必須条件が0）");
+					else if (!row.gauge.is_reachable)ImGui::Text(u8"0〜1 の範囲では切り替わらない（境目 %.2f）", row.gauge.threshold);
+					else if (row.is_current)ImGui::Text(u8"%.2f を下回ると切り替わる", row.gauge.threshold);
+					else ImGui::Text(u8"%.2f を上回ると切り替わる", row.gauge.threshold);
+					ImGui::EndTooltip();
+				}
+				ImGui::PopID();
+			}
+			ImGui::TreePop();
 		}
 		ImGui::PopID();
+
+		row_index = group_end;	//次の行動へ
 	}
 }
 
