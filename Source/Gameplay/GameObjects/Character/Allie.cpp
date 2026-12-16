@@ -91,7 +91,6 @@ void Allie::Update(float elapsed_time)
 		int soldier = static_cast<int>(SoldierThougths::Attack);
 		soldier = blackboard->GetValue(soldier_thouger, soldier);
 		SoldierThougths thoughts = static_cast<SoldierThougths>(soldier);
-		LOG_NORMAL({ u8"évçl" }, ":%d", thoughts);
 		switch (thoughts)
 		{
 		case SoldierThougths::None:

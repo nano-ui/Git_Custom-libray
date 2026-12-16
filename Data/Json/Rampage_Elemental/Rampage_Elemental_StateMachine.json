@@ -112,13 +112,6 @@
                 },
                 {
                     "BlendTime": 0.20000000298023224,
-                    "Conditions": [],
-                    "EndPinID": 129,
-                    "ID": 162,
-                    "StartPinID": 102
-                },
-                {
-                    "BlendTime": 0.20000000298023224,
                     "Conditions": [
                         {
                             "CompOp": 0,
@@ -177,7 +170,7 @@
                     "Conditions": [
                         {
                             "CompOp": 0,
-                            "ParamSecond": 7.0,
+                            "ParamSecond": 3.0,
                             "RefValue": 0.0,
                             "SecondaryVariableName": "対象との座標",
                             "Type": 2,
@@ -192,6 +185,48 @@
                     "EndPinID": 129,
                     "ID": 165,
                     "StartPinID": 106
+                },
+                {
+                    "BlendTime": 0.20000000298023224,
+                    "Conditions": [
+                        {
+                            "CompOp": 0,
+                            "ParamSecond": 3.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "対象との座標",
+                            "Type": 2,
+                            "VariableName": "座標",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
+                    "EndPinID": 129,
+                    "ID": 204,
+                    "StartPinID": 102
+                },
+                {
+                    "BlendTime": 0.20000000298023224,
+                    "Conditions": [
+                        {
+                            "CompOp": 2,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "体力",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
+                    "EndPinID": 101,
+                    "ID": 205,
+                    "StartPinID": 111
                 }
             ],
             "Nodes": [
@@ -544,82 +579,26 @@
         {
             "GraphID": 127,
             "GraphName": "攻撃",
-            "LayerType": 0,
+            "LayerType": 1,
             "Links": [
                 {
                     "BlendTime": 0.20000000298023224,
                     "Conditions": [],
-                    "EndPinID": 144,
-                    "ID": 146,
-                    "StartPinID": 134
-                },
-                {
-                    "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
-                            "CompOp": 0,
-                            "ParamSecond": 7.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "対象との座標",
-                            "Type": 2,
-                            "VariableName": "座標",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        }
-                    ],
-                    "EndPinID": 133,
-                    "ID": 147,
-                    "StartPinID": 145
+                    "EndPinID": 209,
+                    "ID": 211,
+                    "StartPinID": 207
                 },
                 {
                     "BlendTime": 0.20000000298023224,
                     "Conditions": [],
-                    "EndPinID": 136,
-                    "ID": 148,
-                    "StartPinID": 134
-                },
-                {
-                    "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
-                            "CompOp": 0,
-                            "ParamSecond": 7.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "対象との座標",
-                            "Type": 2,
-                            "VariableName": "座標",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        }
-                    ],
-                    "EndPinID": 133,
-                    "ID": 149,
-                    "StartPinID": 137
-                },
-                {
-                    "BlendTime": 0.20000000298023224,
-                    "Conditions": [],
-                    "EndPinID": 144,
-                    "ID": 150,
-                    "StartPinID": 137
-                },
-                {
-                    "BlendTime": 0.20000000298023224,
-                    "Conditions": [],
-                    "EndPinID": 136,
-                    "ID": 151,
-                    "StartPinID": 145
+                    "EndPinID": 213,
+                    "ID": 214,
+                    "StartPinID": 210
                 }
             ],
             "Nodes": [
                 {
-                    "ActionCategory": 3,
+                    "ActionCategory": 0,
                     "AnimationName": "",
                     "BehaviorData": {
                         "ActionDuration": -1.0,
@@ -630,107 +609,95 @@
                         "FinishResult": 0,
                         "Weight": 1
                     },
-                    "ID": 132,
+                    "ID": 206,
+                    "Input": [],
+                    "IsLoop": true,
+                    "IsRootMotion": false,
+                    "IsSubGraph": false,
+                    "LinkColorB": 1.0,
+                    "LinkColorG": 1.0,
+                    "LinkColorR": 1.0,
+                    "Name": "Root",
+                    "Output": [
+                        {
+                            "ID": 207,
+                            "Kind": 1,
+                            "Name": ""
+                        }
+                    ],
+                    "PosX": -300.7879333496094,
+                    "PosY": 124.33341979980469,
+                    "SubGraphID": 0
+                },
+                {
+                    "ActionCategory": 0,
+                    "AnimationName": "",
+                    "BehaviorData": {
+                        "ActionDuration": -1.0,
+                        "Category": 1,
+                        "CompositeType": 0,
+                        "CooldownRandomRange": 0.0,
+                        "CooldownTime": 0.0,
+                        "FinishResult": 0,
+                        "Weight": 1
+                    },
+                    "ID": 208,
                     "Input": [
                         {
-                            "ID": 133,
+                            "ID": 209,
                             "Kind": 0,
-                            "Name": "入力"
+                            "Name": ""
                         }
                     ],
                     "IsLoop": true,
                     "IsRootMotion": false,
-                    "IsSubGraph": true,
+                    "IsSubGraph": false,
                     "LinkColorB": 1.0,
                     "LinkColorG": 1.0,
                     "LinkColorR": 1.0,
-                    "Name": "近距離攻撃",
+                    "Name": "Selector",
                     "Output": [
                         {
-                            "ID": 134,
+                            "ID": 210,
                             "Kind": 1,
-                            "Name": "出力"
+                            "Name": ""
                         }
                     ],
-                    "PosX": -91.3333740234375,
-                    "PosY": -19.14361572265625,
-                    "SubGraphID": 131
+                    "PosX": -87.45458984375,
+                    "PosY": 88.33341979980469,
+                    "SubGraphID": 0
                 },
                 {
                     "ActionCategory": 3,
-                    "AnimationName": "",
+                    "AnimationName": "Attack_Melee_A",
                     "BehaviorData": {
                         "ActionDuration": -1.0,
-                        "Category": 0,
+                        "Category": 2,
                         "CompositeType": 0,
-                        "CooldownRandomRange": 0.0,
-                        "CooldownTime": 0.0,
+                        "CooldownRandomRange": 0.20000000298023224,
+                        "CooldownTime": 0.5,
                         "FinishResult": 0,
                         "Weight": 1
                     },
-                    "ID": 135,
+                    "ID": 212,
                     "Input": [
                         {
-                            "ID": 136,
+                            "ID": 213,
                             "Kind": 0,
-                            "Name": "入力"
+                            "Name": ""
                         }
                     ],
-                    "IsLoop": true,
+                    "IsLoop": false,
                     "IsRootMotion": false,
-                    "IsSubGraph": true,
+                    "IsSubGraph": false,
                     "LinkColorB": 1.0,
                     "LinkColorG": 1.0,
                     "LinkColorR": 1.0,
-                    "Name": "中距離攻撃",
-                    "Output": [
-                        {
-                            "ID": 137,
-                            "Kind": 1,
-                            "Name": "出力"
-                        }
-                    ],
-                    "PosX": 183.6666259765625,
-                    "PosY": 64.85638427734375,
-                    "SubGraphID": 141
-                },
-                {
-                    "ActionCategory": 3,
-                    "AnimationName": "",
-                    "BehaviorData": {
-                        "ActionDuration": -1.0,
-                        "Category": 0,
-                        "CompositeType": 0,
-                        "CooldownRandomRange": 0.0,
-                        "CooldownTime": 0.0,
-                        "FinishResult": 0,
-                        "Weight": 1
-                    },
-                    "ID": 143,
-                    "Input": [
-                        {
-                            "ID": 144,
-                            "Kind": 0,
-                            "Name": "入力"
-                        }
-                    ],
-                    "IsLoop": true,
-                    "IsRootMotion": false,
-                    "IsSubGraph": true,
-                    "LinkColorB": 1.0,
-                    "LinkColorG": 1.0,
-                    "LinkColorR": 1.0,
-                    "Name": "遠距離攻撃",
-                    "Output": [
-                        {
-                            "ID": 145,
-                            "Kind": 1,
-                            "Name": "出力"
-                        }
-                    ],
-                    "PosX": -198.3333740234375,
-                    "PosY": 97.85638427734375,
-                    "SubGraphID": 142
+                    "Name": "Action",
+                    "Output": [],
+                    "PosX": 176.54541015625,
+                    "PosY": 41.666748046875,
+                    "SubGraphID": 0
                 }
             ]
         },
@@ -755,21 +722,7 @@
                 },
                 {
                     "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
-                            "CompOp": 4,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "対象との座標",
-                            "VectorRefValue": [
-                                3.0,
-                                3.0,
-                                3.0
-                            ]
-                        }
-                    ],
+                    "Conditions": [],
                     "EndPinID": 202,
                     "ID": 203,
                     "StartPinID": 156
@@ -1216,6 +1169,6 @@
             ]
         }
     ],
-    "NextID": 204,
+    "NextID": 215,
     "TargetModelPath": ""
 }

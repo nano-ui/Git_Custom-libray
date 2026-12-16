@@ -634,8 +634,8 @@
                         "ActionDuration": -1.0,
                         "Category": 2,
                         "CompositeType": 0,
-                        "CooldownRandomRange": 0.0,
-                        "CooldownTime": 0.0,
+                        "CooldownRandomRange": 0.20000000298023224,
+                        "CooldownTime": 0.4000000059604645,
                         "FinishResult": 0,
                         "Weight": 1
                     },

@@ -17,7 +17,7 @@ static constexpr float PENETRATION_LIMIT = 5.0f;			//1ƒtƒŒ[ƒ€‚ ‚½‚è‚ÌÅ‘å‰Ÿ‚µo
 MovementComponent::MovementComponent()
 	:velocity({ 0.0f,0.0f,0.0f })
 	, move_input({ 0.0f,0.0f })
-	, turn_speed(0.0f)
+	, turn_speed(3.0f)
 	, move_speed(0.0f)
 	, max_speed(5.0f)
 	, acceleration(50.0f)

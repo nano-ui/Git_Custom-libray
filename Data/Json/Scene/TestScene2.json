@@ -1,0 +1,167 @@
+{
+    "objects": [
+        {
+            "クラス名": "Stage",
+            "モデルパス": "Data\\Model\\Stage\\MossyForgotten_SquareStone_Small.glb",
+            "個別ファイルの参照先パス": "Data/Json/MossyForgotten_SquareStone_Small/MossyForgotten_SquareStone_Small.json",
+            "回転": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "座標": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "拡大": {
+                "x": 20.0,
+                "y": 1.0,
+                "z": 20.0
+            }
+        },
+        {
+            "クラス名": "Stage",
+            "モデルパス": "Data\\Model\\Stage\\MossyForgotten_SquareStone_Large.glb",
+            "個別ファイルの参照先パス": "Data/Json/MossyForgotten_SquareStone_Large/MossyForgotten_SquareStone_Large.json",
+            "回転": {
+                "x": -0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "座標": {
+                "x": 0.0,
+                "y": 0.0,
+                "z": 0.0
+            },
+            "拡大": {
+                "x": 15.0,
+                "y": 25.0,
+                "z": 15.0
+            }
+        },
+        {
+            "StateMachinePath": "Data/Json/Rampage_Elemental/Rampage_Elemental_StateMachine.json",
+            "クラス名": "Enemy",
+            "モデルパス": "Data\\Model\\Character\\Enemy\\Rampage_Elemental.gltf",
+            "個別ファイルの参照先パス": "Data/Json/Rampage_Elemental/Rampage_Elemental.json",
+            "回転": {
+                "x": -0.0,
+                "y": 0.007060145027935505,
+                "z": -0.0
+            },
+            "座標": {
+                "x": 3.047351121902466,
+                "y": 0.6158125400543213,
+                "z": 27.278467178344727
+            },
+            "拡大": {
+                "x": 1.0000001192092896,
+                "y": 1.0,
+                "z": 1.0000001192092896
+            }
+        },
+        {
+            "StateMachinePath": "Data/Json/Rampage_Elemental/Rampage_Elemental_StateMachine.json",
+            "クラス名": "Enemy",
+            "モデルパス": "Data\\Model\\Character\\Enemy\\Rampage_Elemental.gltf",
+            "個別ファイルの参照先パス": "Data/Json/Rampage_Elemental/Rampage_Elemental.json",
+            "回転": {
+                "x": -0.0,
+                "y": 1.0188854932785034,
+                "z": -0.0
+            },
+            "座標": {
+                "x": 0.27267593145370483,
+                "y": 0.6073811054229736,
+                "z": 26.536619186401367
+            },
+            "拡大": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "StateMachinePath": "Data/Json/Rampage_Elemental/Rampage_Elemental_StateMachine.json",
+            "クラス名": "Enemy",
+            "モデルパス": "Data\\Model\\Character\\Enemy\\Rampage_Elemental.gltf",
+            "個別ファイルの参照先パス": "Data/Json/Rampage_Elemental/Rampage_Elemental.json",
+            "回転": {
+                "x": -0.0,
+                "y": 2.832338809967041,
+                "z": 0.0
+            },
+            "座標": {
+                "x": -2.2806317806243896,
+                "y": 0.6070157289505005,
+                "z": 26.363628387451172
+            },
+            "拡大": {
+                "x": 0.999999463558197,
+                "y": 1.0,
+                "z": 0.999999463558197
+            }
+        },
+        {
+            "クラス名": "Allie",
+            "モデルパス": "Data\\Model\\Character\\Player\\Greystone_WhiteTiger.gltf",
+            "個別ファイルの参照先パス": "Data/Json/Greystone_WhiteTiger/Greystone_WhiteTiger.json",
+            "回転": {
+                "x": -0.0,
+                "y": 3.1126279830932617,
+                "z": 0.0
+            },
+            "座標": {
+                "x": 11.527287483215332,
+                "y": 0.36196115612983704,
+                "z": -16.850772857666016
+            },
+            "拡大": {
+                "x": 1.0,
+                "y": 1.0,
+                "z": 1.0
+            }
+        },
+        {
+            "クラス名": "Allie",
+            "モデルパス": "Data\\Model\\Character\\Player\\Greystone_WhiteTiger.gltf",
+            "個別ファイルの参照先パス": "Data/Json/Greystone_WhiteTiger/Greystone_WhiteTiger.json",
+            "回転": {
+                "x": -0.0,
+                "y": 1.6933684349060059,
+                "z": 0.0
+            },
+            "座標": {
+                "x": 7.398917198181152,
+                "y": 0.3615785241127014,
+                "z": -16.077669143676758
+            },
+            "拡大": {
+                "x": 0.9999997615814209,
+                "y": 1.0,
+                "z": 0.9999997615814209
+            }
+        },
+        {
+            "クラス名": "Allie",
+            "モデルパス": "Data\\Model\\Character\\Player\\Greystone_WhiteTiger.gltf",
+            "個別ファイルの参照先パス": "Data/Json/Greystone_WhiteTiger/Greystone_WhiteTiger.json",
+            "回転": {
+                "x": -0.0,
+                "y": 1.231345772743225,
+                "z": -0.0
+            },
+            "座標": {
+                "x": 15.144818305969238,
+                "y": 0.3603722155094147,
+                "z": -18.41757583618164
+            },
+            "拡大": {
+                "x": 0.9999998807907104,
+                "y": 1.0,
+                "z": 0.9999998807907104
+            }
+        }
+    ]
+}
