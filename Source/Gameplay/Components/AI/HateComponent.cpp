@@ -53,25 +53,6 @@ void HateComponent::Update(float elapsed_time)
 		return;
 	}
 
-	//減衰量の算出
-	float decay_amount = decay_rate * elapsed_time;
-	constexpr size_t only = 1;
-
-	//全てのヘイト値の減衰
-	if (hate_table.size() > only)
-	{
-		for (auto it = hate_table.begin(); it != hate_table.end();)
-		{
-			it->second -= decay_amount;
-			if (it->second <= 0.0f)
-			{
-				//対象IDをヘイトテーブルから削除
-				it = hate_table.erase(it);
-			}
-			else ++it;
-		}
-	}
-
 	float max_hate = 0.0f;
 	uint32_t top_id = NOT_TARGET_ID;
 
@@ -97,21 +78,23 @@ void HateComponent::RenderGui()
 
 	Component::RenderGui();
 
-
-	if(ImGui::TreeNode(u8"ヘイトリスト一覧"))
+	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DrawLinesFull))
 	{
-		if (hate_table.empty())
+		if (ImGui::TreeNode(u8"ヘイトリスト一覧"))
 		{
-			ImGui::Text(u8"対象無し");
-		}
-		else
-		{
-			for (const auto& [id, hate] : hate_table)
+			if (hate_table.empty())
 			{
-				ImGui::Text(u8"ID: %u | ヘイト値: %.2f", id, hate);
+				ImGui::Text(u8"対象無し");
 			}
+			else
+			{
+				for (const auto& [id, hate] : hate_table)
+				{
+					ImGui::Text(u8"ID: %u | ヘイト値: %.2f", id, hate);
+				}
+			}
+			ImGui::TreePop();
 		}
-		ImGui::TreePop();
 	}
 }
 

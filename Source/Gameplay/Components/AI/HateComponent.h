@@ -4,7 +4,7 @@
 #include <unordered_map>
 
 static constexpr uint32_t NOT_TARGET_ID = 0;		//非注目対象ID
-static constexpr float DEFAULT_DECAY_RATE = 1.0f;	//初期ヘイト値
+static constexpr float DEFAULT_DECAY_RATE = 0.1f;	//初期ヘイト値
 
 //ヘイト管理
 class HateComponent : public Component

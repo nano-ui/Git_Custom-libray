@@ -46,7 +46,10 @@ void CombatComponent::SetupSerialization(JsonSerializer* serializer)
 bool CombatComponent::TryRegisterHit(uint32_t attack_id)
 {
 	const auto current_found = std::find(current_hit_ids.begin(), current_hit_ids.end(), attack_id);
-	if (current_found != current_hit_ids.end())return false;
+	if (current_found != current_hit_ids.end())
+	{
+		return false;
+	}
 	current_hit_ids.push_back(attack_id);
 	const auto previous_found = std::find(previous_hit_ids.begin(), previous_hit_ids.end(), attack_id);
 	if (previous_found == previous_hit_ids.end())return true;
