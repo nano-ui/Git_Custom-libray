@@ -5,6 +5,8 @@
 #include <imgui.h>
 #include <algorithm>
 #include <cmath>
+#include <cstdio>
+#include <vector>
 #include <Engine\Core\MacroTracy.h>
 
 namespace
@@ -34,6 +36,37 @@ namespace
 	constexpr ImU32 DEBUG_BACKGROUND_COLOR = IM_COL32(40, 40, 40, 255);		//帯・グラフの背景色
 	constexpr ImU32 DEBUG_THRESHOLD_COLOR = IM_COL32(240, 70, 70, 255);		//境目の印の色
 	constexpr ImU32 DEBUG_CURRENT_COLOR = IM_COL32(255, 255, 255, 255);		//現在値の印の色
+	constexpr ImU32 DEBUG_KEEP_ZONE_COLOR = IM_COL32(45, 120, 70, 255);		//境目：今の行動が続く範囲（緑）
+	constexpr ImU32 DEBUG_STAY_ZONE_COLOR = IM_COL32(55, 60, 70, 255);		//境目：選ばれないまま変わらない範囲（灰）
+	constexpr ImU32 DEBUG_SWITCH_ZONE_COLOR = IM_COL32(150, 45, 45, 255);	//境目：入ると行動が切り替わる範囲（赤）
+	constexpr ImU32 DEBUG_ARROW_COLOR = IM_COL32(255, 220, 60, 255);		//境目：今の値から境目までの矢印（黄）
+	constexpr ImU32 DEBUG_NEAREST_COLOR = IM_COL32(255, 220, 60, 255);		//境目：一番切り替わりに近い条件の枠（黄）
+	constexpr ImU32 DEBUG_WINNER_COLOR = IM_COL32(255, 210, 80, 255);		//選ばれている行動の強調色（金）
+	constexpr ImU32 DEBUG_DIM_TEXT_COLOR = IM_COL32(150, 150, 150, 255);	//選ばれていない行動の文字の色
+
+	//色の透明度だけを変える（選ばれていない行動を薄く描くために使う）
+	ImU32 FadeColor(ImU32 color, float alpha)
+	{
+		ImVec4 color_vec = ImGui::ColorConvertU32ToFloat4(color);
+		color_vec.w *= alpha;
+		return ImGui::ColorConvertFloat4ToU32(color_vec);
+	}
+
+	//直前の項目の右に「(?)」を出し、マウスを乗せると説明を表示する
+	//（画面に常に出す文字を減らすため、説明はここに隠す）
+	void DrawHelpMarker(const char* text)
+	{
+		ImGui::SameLine();
+		ImGui::TextDisabled("(?)");
+		if (ImGui::IsItemHovered())
+		{
+			ImGui::BeginTooltip();
+			ImGui::PushTextWrapPos(ImGui::GetFontSize() * 25.0f);
+			ImGui::TextUnformatted(text);
+			ImGui::PopTextWrapPos();
+			ImGui::EndTooltip();
+		}
+	}
 }
 
 //コンストラクタ
@@ -355,15 +388,19 @@ void UtilityAIComponent::RecordDebugHistory()
 //判断の内訳の描画（A：なぜ選んだか）
 void UtilityAIComponent::RenderDebugBreakdown()
 {
-	//全行動の最高スコアを、帯の長さの基準（帯の右端）にする
+	DrawHelpMarker(u8"帯の長さ ＝ スコア\n灰青：基礎（必須条件×重み）\n色付き：ボーナス条件\n黄：維持ボーナス\n金の枠：選ばれている行動\n\n帯にマウスを乗せると詳しい値を表示");
+
+	//全行動の最高スコアを、帯の右端の基準にする
 	float max_score = 0.01f;
 	for (const auto& [id, action] : utility_action_map)max_score = (std::max)(max_score, action.latest_score);
 
-	const float bar_width = (std::max)(ImGui::GetContentRegionAvail().x - 10.0f, 50.0f);
-	const float bar_height = 14.0f;
 	ImDrawList* draw_list = ImGui::GetWindowDrawList();
-
-	ImGui::TextWrapped(u8"帯の長さ ＝ スコア。灰青が基礎（必須条件×重み）、色付きがボーナス、黄色が維持ボーナス。");
+	const float font_size = ImGui::GetFontSize();
+	const float label_width = font_size * 5.0f;		//行動名の欄（全角5文字ぶん）
+	const float score_width = font_size * 3.0f;		//右端のスコアの欄
+	const float bar_height = font_size * 1.6f;		//帯の高さ（文字より太くして目立たせる）
+	const float full_width = (std::max)(ImGui::GetContentRegionAvail().x, label_width + score_width + 50.0f);
+	const float bar_width = full_width - label_width - score_width;
 
 	for (int i = 0; i < hash_id_list.size(); ++i)
 	{
@@ -371,31 +408,28 @@ void UtilityAIComponent::RenderDebugBreakdown()
 		if (found == utility_action_map.end())continue;
 		const UtilityAction& action = found->second;
 		const bool is_current = (action.action_id == current_action_id);
+		const float alpha = is_current ? 1.0f : 0.45f;	//選ばれていない行動は薄くして、選ばれた行動を目立たせる
+		const ImU32 text_color = is_current ? DEBUG_WINNER_COLOR : DEBUG_DIM_TEXT_COLOR;
 
 		ImGui::PushID(i);
-
-		//見出し：選ばれている行動は色を変えて目立たせる
-		const ImVec4 title_color = is_current ? ImVec4(1.0f, 0.85f, 0.3f, 1.0f) : ImVec4(0.8f, 0.8f, 0.8f, 1.0f);
-		ImGui::TextColored(title_color, u8"%s%s  スコア %.2f", is_current ? u8"[選択中] " : u8"", action.action_name.c_str(), action.latest_score);
-
-		//計算式：スコア ＝ 必須の積 × (1 ＋ 加点 ＋ 維持) × 重み
-		ImGui::Text(u8"  必須 %.2f × (1 + 加点 %.2f + 維持 %.2f) × 重み %.2f",
-			action.latest_required_score, action.latest_bonus_score, action.latest_inertia_score, action.weight);
-
-		//ボーナス1点あたりの価値（＝必須の積×重み）。基礎部分の長さにもなる
-		const float base_unit = action.latest_required_score * action.weight;
-
-		//帯の背景
 		const ImVec2 origin = ImGui::GetCursorScreenPos();
-		draw_list->AddRectFilled(origin, ImVec2(origin.x + bar_width, origin.y + bar_height), DEBUG_BACKGROUND_COLOR);
+		const float text_y = origin.y + (bar_height - font_size) * 0.5f;	//文字を帯の縦の中央にそろえる
 
-		//区間を左から順に積み上げる
-		float cursor_x = origin.x;
+		//左：行動名
+		draw_list->AddText(ImVec2(origin.x, text_y), text_color, action.action_name.c_str());
+
+		//中央：帯（基礎 → 各ボーナス → 維持ボーナス の順に左から積み上げる）
+		const ImVec2 bar_min(origin.x + label_width, origin.y);
+		const ImVec2 bar_max(bar_min.x + bar_width, origin.y + bar_height);
+		draw_list->AddRectFilled(bar_min, bar_max, DEBUG_BACKGROUND_COLOR);
+
+		const float base_unit = action.latest_required_score * action.weight;	//ボーナス1点あたりのスコア
+		float cursor_x = bar_min.x;
 		auto draw_segment = [&](float value, ImU32 color)
 			{
 				const float width = (value / max_score) * bar_width;
 				if (width <= 0.0f)return;
-				draw_list->AddRectFilled(ImVec2(cursor_x, origin.y), ImVec2(cursor_x + width, origin.y + bar_height), color);
+				draw_list->AddRectFilled(ImVec2(cursor_x, bar_min.y), ImVec2(cursor_x + width, bar_max.y), FadeColor(color, alpha));
 				cursor_x += width;
 			};
 		draw_segment(base_unit, DEBUG_BASE_COLOR);
@@ -405,101 +439,73 @@ void UtilityAIComponent::RenderDebugBreakdown()
 		}
 		draw_segment(base_unit * action.latest_inertia_score, DEBUG_INERTIA_COLOR);
 
-		//描いた帯の分だけ領域を確保（これが無いと次の文字が帯に重なる）
-		ImGui::Dummy(ImVec2(bar_width, bar_height));
+		//選ばれている行動は金の枠で囲む
+		if (is_current)
+		{
+			draw_list->AddRect(ImVec2(bar_min.x - 1.0f, bar_min.y - 1.0f), ImVec2(bar_max.x + 1.0f, bar_max.y + 1.0f), DEBUG_WINNER_COLOR, 0.0f, 0, 2.0f);
+		}
 
-		//帯にマウスを乗せると、条件ごとの値を表示
+		//右：スコアの数字
+		char score_text[16] = {};
+		snprintf(score_text, sizeof(score_text), "%.2f", action.latest_score);
+		draw_list->AddText(ImVec2(bar_max.x + font_size * 0.4f, text_y), text_color, score_text);
+
+		//行全体をマウス判定の領域として確保（ここにマウスを乗せると詳細を表示）
+		ImGui::InvisibleButton("##row", ImVec2(full_width, bar_height));
 		if (ImGui::IsItemHovered())
 		{
 			ImGui::BeginTooltip();
+			ImGui::Text(u8"必須 %.2f × (1 + 加点 %.2f + 維持 %.2f) × 重み %.2f",
+				action.latest_required_score, action.latest_bonus_score, action.latest_inertia_score, action.weight);
+			ImGui::Separator();
 			for (const UtilityCondition& condition : action.required_conditions)
 			{
 				ImGui::Text(u8"必須 %s : %.2f", condition.condition_name.c_str(), condition.latest_score);
 			}
-			for (const UtilityCondition& condition : action.bonus_conditions)
+			for (int b = 0; b < action.bonus_conditions.size(); ++b)
 			{
-				ImGui::Text(u8"加点 %s : %.2f  (スコア +%.2f)", condition.condition_name.c_str(), condition.latest_score, base_unit * condition.latest_score);
+				const UtilityCondition& condition = action.bonus_conditions[b];
+				ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(DEBUG_BONUS_COLORS[b % DEBUG_BONUS_COLOR_COUNT]),
+					u8"加点 %s : %.2f (+%.2f)", condition.condition_name.c_str(), condition.latest_score, base_unit * condition.latest_score);
 			}
-			ImGui::Text(u8"維持 : %.2f  (スコア +%.2f)", action.latest_inertia_score, base_unit * action.latest_inertia_score);
+			ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(DEBUG_INERTIA_COLOR), u8"維持 : %.2f (+%.2f)", action.latest_inertia_score, base_unit * action.latest_inertia_score);
 			ImGui::EndTooltip();
 		}
 
-		//凡例：ボーナス条件ごとの色と、スコアへの加点量
-		for (int b = 0; b < action.bonus_conditions.size(); ++b)
-		{
-			const ImVec4 legend_color = ImGui::ColorConvertU32ToFloat4(DEBUG_BONUS_COLORS[b % DEBUG_BONUS_COLOR_COUNT]);
-			ImGui::PushID(b);
-			ImGui::ColorButton(u8"##凡例", legend_color, ImGuiColorEditFlags_NoTooltip, ImVec2(10.0f, 10.0f));
-			ImGui::PopID();
-			ImGui::SameLine();
-			ImGui::Text(u8"%s +%.2f", action.bonus_conditions[b].condition_name.c_str(), base_unit * action.bonus_conditions[b].latest_score);
-			if (b + 1 < action.bonus_conditions.size())ImGui::SameLine();
-		}
-
 		ImGui::PopID();
-		ImGui::Spacing();
+		ImGui::Dummy(ImVec2(0.0f, font_size * 0.2f));	//行と行の間を少し空ける
 	}
 
-	//まとめ：決め手と、2位との差
-	ImGui::Separator();
+	//一番伝えたい「決め手」だけを、金色で1行に出す
 	auto current = utility_action_map.find(current_action_id);
-	if (current == utility_action_map.end())
-	{
-		ImGui::Text(u8"行動はまだ選ばれていません");
-		return;
-	}
+	if (current == utility_action_map.end())return;
 	const float margin = current->second.latest_score - GetBestScoreExcept(current_action_id);
-	ImGui::Text(u8"決め手: %s", GetDecisionReason().c_str());
-	ImGui::Text(u8"2位との差: %.2f（差が小さいほど、少しの変化で切り替わる）", margin);
+	ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(DEBUG_WINNER_COLOR), u8"決め手：%s", GetDecisionReason().c_str());
+	ImGui::SameLine();
+	ImGui::TextDisabled(u8"差 %.2f", margin);
 }
 
 //切り替わりの境目の描画（B：いつ変わるか）
 void UtilityAIComponent::RenderDebugThreshold()
 {
-	ImGui::TextWrapped(u8"各条件を「他の条件は今のまま」で1つだけ動かしたとき、どの値で行動が切り替わるかを表示します。");
-	ImGui::TextWrapped(u8"注意: 同じ情報から作った条件（例：攻める・退くの体力）は実際には一緒に動くので、目安として見てください。");
-	ImGui::TextWrapped(u8"白い線 ＝ 今の値、赤い線 ＝ 切り替わる値");
+	DrawHelpMarker(u8"赤：値がここに入ると行動が切り替わる\n緑：今の行動が続く\n灰：選ばれないまま\n\n白の三角：今の値\n赤の線：切り替わる値\n黄の矢印：境目までの距離\n黄の枠：一番切り替わりに近い条件\n\n注意：条件を1つだけ動かした場合の目安です");
 
+	//1行ぶんの情報
+	struct ThresholdRow
+	{
+		int action_index;			//どの行動の条件か（見出しを出すために使う）
+		const char* condition_name;	//条件名
+		float value;				//今の値（0〜1）
+		float threshold;			//切り替わる値
+		bool has_threshold;			//計算できたか（他の必須条件が0だと計算できない）
+		bool is_current;			//その行動が今選ばれているか
+		bool is_reachable;			//0〜1の範囲で実際に切り替わりうるか
+	};
+
+	//----- 1. 全部の行を計算する -----
+	//（デバッグ表示が開いているときだけ動くので、毎フレームの確保は許容している）
+	std::vector<ThresholdRow> rows;
 	const float top_score = GetBestScoreExcept(0);	//ID 0 の行動は無いので、全行動の最高スコアになる
-	const float gauge_width = 120.0f;
-	const float gauge_height = 10.0f;
-	ImDrawList* draw_list = ImGui::GetWindowDrawList();
-
-	//0〜1 の目盛りに、今の値と境目を描く
-	auto draw_gauge = [&](float value, float threshold, bool has_threshold)
-		{
-			const ImVec2 origin = ImGui::GetCursorScreenPos();
-			draw_list->AddRectFilled(origin, ImVec2(origin.x + gauge_width, origin.y + gauge_height), DEBUG_BACKGROUND_COLOR);
-			if (has_threshold)
-			{
-				const float threshold_x = origin.x + std::clamp(threshold, 0.0f, 1.0f) * gauge_width;
-				draw_list->AddLine(ImVec2(threshold_x, origin.y - 2.0f), ImVec2(threshold_x, origin.y + gauge_height + 2.0f), DEBUG_THRESHOLD_COLOR, 2.0f);
-			}
-			const float value_x = origin.x + std::clamp(value, 0.0f, 1.0f) * gauge_width;
-			draw_list->AddLine(ImVec2(value_x, origin.y - 2.0f), ImVec2(value_x, origin.y + gauge_height + 2.0f), DEBUG_CURRENT_COLOR, 2.0f);
-			ImGui::Dummy(ImVec2(gauge_width, gauge_height));
-		};
-
-	//境目の値を、意味のある文章にする
-	//is_current：その行動が今選ばれているか（選ばれている → 下がると負ける／選ばれていない → 上がると勝つ）
-	auto describe = [](bool is_current, float threshold, bool has_threshold, char* buffer, size_t size)
-		{
-			if (!has_threshold)
-			{
-				snprintf(buffer, size, u8"この条件だけでは切り替わらない（他の必須条件が0）");
-			}
-			else if (is_current)
-			{
-				if (threshold <= 0.0f)snprintf(buffer, size, u8"0まで下がっても切り替わらない");
-				else snprintf(buffer, size, u8"%.2f を下回ると切り替わる", threshold);
-			}
-			else
-			{
-				if (threshold > 1.0f)snprintf(buffer, size, u8"1まで上がっても届かない");
-				else if (threshold <= 0.0f)snprintf(buffer, size, u8"他の条件だけで勝てる状態");
-				else snprintf(buffer, size, u8"%.2f を上回ると切り替わる", threshold);
-			}
-		};
 
 	for (int i = 0; i < hash_id_list.size(); ++i)
 	{
@@ -511,14 +517,14 @@ void UtilityAIComponent::RenderDebugThreshold()
 		//比べる相手：選ばれている行動なら「2位」、選ばれていない行動なら「1位」
 		const float rival_score = is_current ? GetBestScoreExcept(action.action_id) : top_score;
 
-		ImGui::PushID(i);
-		ImGui::Text(u8"%s%s", is_current ? u8"[選択中] " : u8"", action.action_name.c_str());
-		ImGui::Indent();
+		//境目が 0〜1 の中にあるか（選ばれている行動は「下がると負ける」、選ばれていない行動は「上がると勝つ」）
+		auto is_reachable = [&](float threshold, bool has_threshold)
+			{
+				if (!has_threshold)return false;
+				return is_current ? (threshold > 0.0f) : (threshold > 0.0f && threshold <= 1.0f);
+			};
 
-		char text[128] = {};
-
-		//必須条件：スコア ＝ 重み × (他の必須の積) × (1＋加点＋維持) × この条件
-		//          → この条件について直線なので、相手と同点になる値を割り算で求められる
+		//必須条件：スコアはこの条件について直線なので、相手と同点になる値を割り算で求められる
 		for (int r = 0; r < action.required_conditions.size(); ++r)
 		{
 			float other_product = 1.0f;
@@ -529,17 +535,11 @@ void UtilityAIComponent::RenderDebugThreshold()
 			const float slope = action.weight * other_product * (1.0f + action.latest_bonus_score + action.latest_inertia_score);
 			const bool has_threshold = (slope > 0.0f);
 			const float threshold = has_threshold ? rival_score / slope : 0.0f;
-
-			ImGui::PushID(r);
-			draw_gauge(action.required_conditions[r].latest_score, threshold, has_threshold);
-			ImGui::SameLine();
-			describe(is_current, threshold, has_threshold, text, sizeof(text));
-			ImGui::Text(u8"必須 %s %.2f : %s", action.required_conditions[r].condition_name.c_str(), action.required_conditions[r].latest_score, text);
-			ImGui::PopID();
+			rows.push_back({ i, action.required_conditions[r].condition_name.c_str(), action.required_conditions[r].latest_score,
+				threshold, has_threshold, is_current, is_reachable(threshold, has_threshold) });
 		}
 
-		//ボーナス条件：スコア ＝ 重み × 必須の積 × (1＋他の加点＋維持＋この条件)
-		//              → 相手と同点になる値は「相手÷(重み×必須の積) − 1 − 他の加点 − 維持」
+		//ボーナス条件：相手と同点になる値は「相手÷(重み×必須の積) − 1 − 他の加点 − 維持」
 		const float base_unit = action.weight * action.latest_required_score;
 		for (int b = 0; b < action.bonus_conditions.size(); ++b)
 		{
@@ -547,50 +547,175 @@ void UtilityAIComponent::RenderDebugThreshold()
 			const float other_bonus = action.latest_bonus_score - value;
 			const bool has_threshold = (base_unit > 0.0f);
 			const float threshold = has_threshold ? (rival_score / base_unit) - 1.0f - other_bonus - action.latest_inertia_score : 0.0f;
+			rows.push_back({ i, action.bonus_conditions[b].condition_name.c_str(), value,
+				threshold, has_threshold, is_current, is_reachable(threshold, has_threshold) });
+		}
+	}
 
-			ImGui::PushID(100 + b);
-			draw_gauge(value, threshold, has_threshold);
-			ImGui::SameLine();
-			describe(is_current, threshold, has_threshold, text, sizeof(text));
-			ImGui::Text(u8"加点 %s %.2f : %s", action.bonus_conditions[b].condition_name.c_str(), value, text);
-			ImGui::PopID();
+	//----- 2. 一番切り替わりに近い行を探す -----
+	int nearest_index = -1;
+	float nearest_distance = FLT_MAX;
+	for (int i = 0; i < rows.size(); ++i)
+	{
+		if (!rows[i].is_reachable)continue;
+		const float distance = std::fabs(std::clamp(rows[i].threshold, 0.0f, 1.0f) - rows[i].value);
+		if (distance < nearest_distance)
+		{
+			nearest_distance = distance;
+			nearest_index = i;
+		}
+	}
+
+	//----- 3. 描く -----
+	ImDrawList* draw_list = ImGui::GetWindowDrawList();
+	const float font_size = ImGui::GetFontSize();
+	const float label_width = font_size * 6.0f;		//条件名の欄
+	const float number_width = font_size * 3.0f;	//右端の距離の数字の欄
+	const float gauge_height = font_size * 1.4f;	//目盛りの高さ（太くして目立たせる）
+	const float marker_size = font_size * 0.45f;	//今の値を示す三角の大きさ
+	const float full_width = (std::max)(ImGui::GetContentRegionAvail().x, label_width + number_width + 50.0f);
+	const float gauge_width = full_width - label_width - number_width;
+
+	int previous_action_index = -1;
+	for (int i = 0; i < rows.size(); ++i)
+	{
+		const ThresholdRow& row = rows[i];
+
+		//行動が変わったら見出しを1行だけ出す（選ばれている行動は金色）
+		if (row.action_index != previous_action_index)
+		{
+			previous_action_index = row.action_index;
+			auto found = utility_action_map.find(hash_id_list[row.action_index]);
+			if (found != utility_action_map.end())
+			{
+				ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(row.is_current ? DEBUG_WINNER_COLOR : DEBUG_DIM_TEXT_COLOR), "%s", found->second.action_name.c_str());
+			}
 		}
 
-		ImGui::Unindent();
+		ImGui::PushID(i);
+		//三角の分だけ上を空けて描く
+		const ImVec2 origin = ImGui::GetCursorScreenPos();
+		const float row_height = gauge_height + marker_size;
+		const ImVec2 gauge_min(origin.x + label_width, origin.y + marker_size);
+		const ImVec2 gauge_max(gauge_min.x + gauge_width, gauge_min.y + gauge_height);
+		const float text_y = gauge_min.y + (gauge_height - font_size) * 0.5f;
+
+		//左：条件名
+		draw_list->AddText(ImVec2(origin.x + font_size, text_y), IM_COL32(220, 220, 220, 255), row.condition_name);
+
+		//目盛りの塗り分け：境目より左と右で「続く範囲」と「切り替わる範囲」を色分けする
+		const float threshold_x = gauge_min.x + std::clamp(row.threshold, 0.0f, 1.0f) * gauge_width;
+		if (!row.has_threshold)
+		{
+			draw_list->AddRectFilled(gauge_min, gauge_max, DEBUG_STAY_ZONE_COLOR);	//この条件だけでは切り替わらない
+		}
+		else if (row.is_current)
+		{
+			//選ばれている行動：境目より下がると負ける（左が赤、右が緑）
+			draw_list->AddRectFilled(gauge_min, ImVec2(threshold_x, gauge_max.y), DEBUG_SWITCH_ZONE_COLOR);
+			draw_list->AddRectFilled(ImVec2(threshold_x, gauge_min.y), gauge_max, DEBUG_KEEP_ZONE_COLOR);
+		}
+		else
+		{
+			//選ばれていない行動：境目より上がると勝つ（左が灰、右が赤）
+			draw_list->AddRectFilled(gauge_min, ImVec2(threshold_x, gauge_max.y), DEBUG_STAY_ZONE_COLOR);
+			draw_list->AddRectFilled(ImVec2(threshold_x, gauge_min.y), gauge_max, DEBUG_SWITCH_ZONE_COLOR);
+		}
+
+		const float value_x = gauge_min.x + std::clamp(row.value, 0.0f, 1.0f) * gauge_width;
+		const float middle_y = (gauge_min.y + gauge_max.y) * 0.5f;
+
+		if (row.is_reachable)
+		{
+			//境目の線（目盛りから少しはみ出させて目立たせる）
+			draw_list->AddLine(ImVec2(threshold_x, gauge_min.y - 3.0f), ImVec2(threshold_x, gauge_max.y + 3.0f), DEBUG_THRESHOLD_COLOR, 3.0f);
+
+			//今の値 → 境目 の矢印（あとどれだけ動くと切り替わるか）
+			const float direction = (threshold_x >= value_x) ? 1.0f : -1.0f;
+			draw_list->AddLine(ImVec2(value_x, middle_y), ImVec2(threshold_x - direction * marker_size, middle_y), DEBUG_ARROW_COLOR, 2.0f);
+			draw_list->AddTriangleFilled(
+				ImVec2(threshold_x, middle_y),
+				ImVec2(threshold_x - direction * marker_size, middle_y - marker_size * 0.6f),
+				ImVec2(threshold_x - direction * marker_size, middle_y + marker_size * 0.6f),
+				DEBUG_ARROW_COLOR);
+		}
+
+		//今の値：目盛りの上の白い三角と、白い縦線
+		draw_list->AddTriangleFilled(
+			ImVec2(value_x - marker_size * 0.6f, gauge_min.y - marker_size),
+			ImVec2(value_x + marker_size * 0.6f, gauge_min.y - marker_size),
+			ImVec2(value_x, gauge_min.y),
+			DEBUG_CURRENT_COLOR);
+		draw_list->AddLine(ImVec2(value_x, gauge_min.y), ImVec2(value_x, gauge_max.y), DEBUG_CURRENT_COLOR, 2.0f);
+
+		//一番切り替わりに近い条件は、黄色の太い枠で囲む
+		if (i == nearest_index)
+		{
+			draw_list->AddRect(ImVec2(gauge_min.x - 3.0f, gauge_min.y - 3.0f), ImVec2(gauge_max.x + 3.0f, gauge_max.y + 3.0f), DEBUG_NEAREST_COLOR, 0.0f, 0, 3.0f);
+		}
+
+		//右：境目までの距離（符号付き。届かない場合は「--」）
+		char distance_text[16] = {};
+		if (row.is_reachable)snprintf(distance_text, sizeof(distance_text), "%+.2f", std::clamp(row.threshold, 0.0f, 1.0f) - row.value);
+		else snprintf(distance_text, sizeof(distance_text), "--");
+		draw_list->AddText(ImVec2(gauge_max.x + font_size * 0.4f, text_y), (i == nearest_index) ? DEBUG_NEAREST_COLOR : IM_COL32(200, 200, 200, 255), distance_text);
+
+		//行全体をマウス判定の領域として確保（ここにマウスを乗せると数値を表示）
+		ImGui::InvisibleButton("##row", ImVec2(full_width, row_height));
+		if (ImGui::IsItemHovered())
+		{
+			ImGui::BeginTooltip();
+			ImGui::Text(u8"今の値 %.2f", row.value);
+			if (!row.has_threshold)ImGui::Text(u8"この条件だけでは切り替わらない（他の必須条件が0）");
+			else if (!row.is_reachable)ImGui::Text(u8"0〜1 の範囲では切り替わらない（境目 %.2f）", row.threshold);
+			else if (row.is_current)ImGui::Text(u8"%.2f を下回ると切り替わる", row.threshold);
+			else ImGui::Text(u8"%.2f を上回ると切り替わる", row.threshold);
+			ImGui::EndTooltip();
+		}
+
 		ImGui::PopID();
-		ImGui::Spacing();
+		ImGui::Dummy(ImVec2(0.0f, font_size * 0.15f));	//行と行の間を少し空ける
 	}
 }
 
 //スコア履歴の描画（C：どう変わってきたか）
 void UtilityAIComponent::RenderDebugHistory()
 {
+	DrawHelpMarker(u8"線：行動ごとのスコア\n縦の帯：行動が切り替わった時点（帯の色 ＝ 切り替わった先の行動）\n右端の点：最新の値\n\nグラフにマウスを乗せると、その時点の値を表示\n横1目盛り ＝ 更新間隔");
+
 	const size_t selected_count = debug_selected_history.Size();
 	if (selected_count < 2)
 	{
-		ImGui::Text(u8"記録が2件以上たまると表示されます（評価のたびに1件）");
+		ImGui::TextDisabled(u8"記録中…");
 		return;
 	}
+
+	//行動IDから、色を決めるための登録順の番号を求める
+	auto get_color_index = [&](size_t action_id)
+		{
+			for (int i = 0; i < hash_id_list.size(); ++i)
+			{
+				if (hash_id_list[i] == action_id)return i;
+			}
+			return -1;
+		};
 
 	//縦軸の最大値：全行動の記録の中で最も高いスコア
 	float max_score = 0.01f;
 	for (auto& [id, history] : debug_score_history)
 	{
-		for (size_t s = 0; s < history.Size(); ++s)
-		{
-			max_score = (std::max)(max_score, history.At(s));
-		}
+		for (size_t s = 0; s < history.Size(); ++s)max_score = (std::max)(max_score, history.At(s));
 	}
 
-	//グラフの領域
-	const ImVec2 size((std::max)(ImGui::GetContentRegionAvail().x - 10.0f, 100.0f), 120.0f);
+	//グラフの領域（高さを大きめにとって見やすくする）
+	const float font_size = ImGui::GetFontSize();
+	const ImVec2 size((std::max)(ImGui::GetContentRegionAvail().x, 100.0f), font_size * 9.0f);
 	const ImVec2 origin = ImGui::GetCursorScreenPos();
 	ImDrawList* draw_list = ImGui::GetWindowDrawList();
 	draw_list->AddRectFilled(origin, ImVec2(origin.x + size.x, origin.y + size.y), DEBUG_BACKGROUND_COLOR);
 
-	//「記録の位置（slot）」を画面上の位置に変換する
+	//記録の位置（slot）と画面の位置の変換
 	//slot は右端が DEBUG_HISTORY_CAPACITY − 1。件数 n の履歴の s 番目（0が最古）は slot ＝ 容量 − n ＋ s
-	//こうすると、件数が違う履歴どうしでも「一番新しい記録」が右端でそろう
 	const float step_x = size.x / static_cast<float>(DEBUG_HISTORY_CAPACITY - 1);
 	auto to_slot = [](size_t count, size_t s)
 		{
@@ -603,44 +728,78 @@ void UtilityAIComponent::RenderDebugHistory()
 			return ImVec2(x, y);
 		};
 
-	//行動が切り替わった時点に縦線を引く
+	//切り替わった時点：切り替わった先の行動の色で、薄い縦帯を描く
+	const float band_width = (std::max)(step_x, 3.0f);
 	for (size_t s = 1; s < selected_count; ++s)
 	{
-		if (debug_selected_history.At(s - 1) == debug_selected_history.At(s))continue;
+		const size_t now_id = debug_selected_history.At(s);
+		if (debug_selected_history.At(s - 1) == now_id)continue;
+		const int color_index = get_color_index(now_id);
+		const ImU32 color = (color_index >= 0) ? FadeColor(DEBUG_LINE_COLORS[color_index % DEBUG_LINE_COLOR_COUNT], 0.35f) : IM_COL32(160, 160, 160, 90);
 		const float x = to_screen(to_slot(selected_count, s), 0.0f).x;
-		draw_list->AddLine(ImVec2(x, origin.y), ImVec2(x, origin.y + size.y), IM_COL32(160, 160, 160, 160), 1.0f);
+		draw_list->AddRectFilled(ImVec2(x - band_width * 0.5f, origin.y), ImVec2(x + band_width * 0.5f, origin.y + size.y), color);
 	}
 
-	//行動ごとのスコアの折れ線（登録順に色を割り当てる）
+	//行動ごとのスコアの折れ線（太めの線）と、最新の値の点
 	for (int i = 0; i < hash_id_list.size(); ++i)
 	{
 		auto history = debug_score_history.find(hash_id_list[i]);
 		if (history == debug_score_history.end())continue;
 		RingBuffer<float>& scores = history->second;
 		const size_t count = scores.Size();
+		if (count == 0)continue;
 		const ImU32 color = DEBUG_LINE_COLORS[i % DEBUG_LINE_COLOR_COUNT];
 		for (size_t s = 1; s < count; ++s)
 		{
-			const ImVec2 from = to_screen(to_slot(count, s - 1), scores.At(s - 1));
-			const ImVec2 to = to_screen(to_slot(count, s), scores.At(s));
-			draw_list->AddLine(from, to, color, 2.0f);
+			draw_list->AddLine(to_screen(to_slot(count, s - 1), scores.At(s - 1)), to_screen(to_slot(count, s), scores.At(s)), color, 2.5f);
 		}
+		draw_list->AddCircleFilled(to_screen(to_slot(count, count - 1), scores.At(count - 1)), 4.0f, color);
 	}
-	ImGui::Dummy(size);
 
-	//凡例と読み方
+	//グラフ全体をマウス判定の領域として確保
+	ImGui::InvisibleButton("##graph", size);
+	if (ImGui::IsItemHovered())
+	{
+		//マウスの横位置から、一番近い記録の位置（slot）を求める
+		const float mouse_x = ImGui::GetIO().MousePos.x;
+		const size_t slot = static_cast<size_t>(std::clamp((mouse_x - origin.x) / step_x + 0.5f, 0.0f, static_cast<float>(DEBUG_HISTORY_CAPACITY - 1)));
+
+		//その位置に白い縦線
+		const float x = origin.x + static_cast<float>(slot) * step_x;
+		draw_list->AddLine(ImVec2(x, origin.y), ImVec2(x, origin.y + size.y), IM_COL32(255, 255, 255, 120), 1.0f);
+
+		//その時点の各行動のスコアを表示（記録が無い位置なら何も出さない）
+		bool has_value = false;
+		for (int i = 0; i < hash_id_list.size(); ++i)
+		{
+			auto history = debug_score_history.find(hash_id_list[i]);
+			auto action = utility_action_map.find(hash_id_list[i]);
+			if (history == debug_score_history.end() || action == utility_action_map.end())continue;
+			const size_t count = history->second.Size();
+			if (slot + count < DEBUG_HISTORY_CAPACITY)continue;	//この位置にはまだ記録が無い
+			const size_t s = slot + count - DEBUG_HISTORY_CAPACITY;
+			if (!has_value)
+			{
+				ImGui::BeginTooltip();
+				has_value = true;
+			}
+			ImGui::TextColored(ImGui::ColorConvertU32ToFloat4(DEBUG_LINE_COLORS[i % DEBUG_LINE_COLOR_COUNT]), "%s %.2f", action->second.action_name.c_str(), history->second.At(s));
+		}
+		if (has_value)ImGui::EndTooltip();
+	}
+
+	//凡例：色と行動名だけを1行に並べる
 	for (int i = 0; i < hash_id_list.size(); ++i)
 	{
 		auto found = utility_action_map.find(hash_id_list[i]);
 		if (found == utility_action_map.end())continue;
+		if (i > 0)ImGui::SameLine();
 		ImGui::PushID(i);
-		ImGui::ColorButton(u8"##凡例", ImGui::ColorConvertU32ToFloat4(DEBUG_LINE_COLORS[i % DEBUG_LINE_COLOR_COUNT]), ImGuiColorEditFlags_NoTooltip, ImVec2(10.0f, 10.0f));
+		ImGui::ColorButton("##legend", ImGui::ColorConvertU32ToFloat4(DEBUG_LINE_COLORS[i % DEBUG_LINE_COLOR_COUNT]), ImGuiColorEditFlags_NoTooltip, ImVec2(10.0f, 10.0f));
 		ImGui::PopID();
 		ImGui::SameLine();
-		ImGui::Text(u8"%s", found->second.action_name.c_str());
-		if (i + 1 < hash_id_list.size())ImGui::SameLine();
+		ImGui::Text("%s", found->second.action_name.c_str());
 	}
-	ImGui::Text(u8"縦線 ＝ 行動が切り替わった時点 ／ 横1目盛り ＝ 更新間隔（%.1f秒）／ 縦の最大 ＝ %.2f", utility_settings.evaluate_interval, max_score);
 }
 
 //指定した行動以外の中で最も高いスコアを取得
