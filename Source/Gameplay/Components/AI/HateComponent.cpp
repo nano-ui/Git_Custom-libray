@@ -1,4 +1,4 @@
-#include "HateComponent.h"
+ï»¿#include "HateComponent.h"
 #include "Serialization\JsonSerializer.h"
 #include "Editor\Inspector\GuiInspector.h"
 
@@ -6,7 +6,7 @@
 #include <imgui.h>
 #include <Engine\Core\MacroTracy.h>
 
-//ƒRƒ“ƒXƒgƒ‰ƒNƒ^
+//ã‚³ãƒ³ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 HateComponent::HateComponent()
 	:decay_rate(DEFAULT_DECAY_RATE)
 	, debug_top_hate_id(NOT_TARGET_ID)
@@ -14,13 +14,13 @@ HateComponent::HateComponent()
 {
 	BS_PROFILE_FUNCTION();
 
-	SetComponentName(u8"ƒwƒCƒgŠÇ—");
+	SetComponentName(u8"ãƒ˜ã‚¤ãƒˆç®¡ç†");
 }
 
-//ƒfƒXƒgƒ‰ƒNƒ^
+//ãƒ‡ã‚¹ãƒˆãƒ©ã‚¯ã‚¿
 HateComponent::~HateComponent() = default;
 
-//‰Šú‰»ˆ—
+//åˆæœŸåŒ–å‡¦ç†
 void HateComponent::Initialize()
 {
 	BS_PROFILE_FUNCTION();
@@ -31,17 +31,17 @@ void HateComponent::Initialize()
 	debug_top_hate_value = 0.0f;
 }
 
-//XVˆ—
+//æ›´æ–°å‡¦ç†
 void HateComponent::Update(float elapsed_time)
 {
 	BS_PROFILE_FUNCTION();
 
-	//—LŒøƒtƒ‰ƒO‚Æˆø”‚ÌŒŸØ
+	//æœ‰åŠ¹ãƒ•ãƒ©ã‚°ã¨å¼•æ•°ã®æ¤œè¨¼
 	if (!is_active)return;
 
 	if (elapsed_time <= 0.0f)
 	{
-		OutputDebugStringA("[HateComponent::Update] Œo‰ßŠÔ‚ª0ˆÈ‰º‚Å‚·B\n");
+		OutputDebugStringA("[HateComponent::Update] çµŒéæ™‚é–“ãŒ0ä»¥ä¸‹ã§ã™ã€‚\n");
 		return;
 	}
 
@@ -51,6 +51,23 @@ void HateComponent::Update(float elapsed_time)
 		debug_top_hate_value = 0.0f;
 		debug_top_hate_id = NOT_TARGET_ID;
 		return;
+	}
+
+	//ãƒ˜ã‚¤ãƒˆå€¤ã®æ¸›å°‘
+	float decay_amount = decay_rate * elapsed_time;
+	constexpr size_t only = 1;
+
+	if (hate_table.size() > only)
+	{
+		for (auto it = hate_table.begin(); it != hate_table.end();)
+		{
+			it->second -= decay_amount;
+			if (it->second <= 0.0f)
+			{
+				it = hate_table.erase(it);
+			}
+			else ++it;
+		}
 	}
 
 	float max_hate = 0.0f;
@@ -65,13 +82,13 @@ void HateComponent::Update(float elapsed_time)
 		}
 	}
 
-	//ŠÄ‹”’l‚Ì“¯Šú
+	//ç›£è¦–æ•°å€¤ã®åŒæœŸ
 	debug_top_hate_id = GetTopHateTargetId();
 	debug_top_hate_value = max_hate;
 	cached_top_hate_id = top_id;
 }
 
-//ƒfƒoƒbƒO•`‰æˆ—
+//ãƒ‡ãƒãƒƒã‚°æç”»å‡¦ç†
 void HateComponent::RenderGui()
 {
 	BS_PROFILE_FUNCTION();
@@ -80,17 +97,21 @@ void HateComponent::RenderGui()
 
 	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DrawLinesFull))
 	{
-		if (ImGui::TreeNode(u8"ƒwƒCƒgƒŠƒXƒgˆê——"))
+		ImGui::DragFloat(u8"æ¸›è¡°é‡", &decay_rate);
+		ImGui::Text(u8"æœ€å¤§ãƒ˜ã‚¤ãƒˆID:%u", debug_top_hate_id);
+		ImGui::Text(u8"æœ€å¤§ãƒ˜ã‚¤ãƒˆå€¤:%.2f", &debug_top_hate_value);
+
+		if (ImGui::TreeNode(u8"ãƒ˜ã‚¤ãƒˆãƒªã‚¹ãƒˆä¸€è¦§"))
 		{
 			if (hate_table.empty())
 			{
-				ImGui::Text(u8"‘ÎÛ–³‚µ");
+				ImGui::Text(u8"å¯¾è±¡ç„¡ã—");
 			}
 			else
 			{
 				for (const auto& [id, hate] : hate_table)
 				{
-					ImGui::Text(u8"ID: %u | ƒwƒCƒg’l: %.2f", id, hate);
+					ImGui::Text(u8"ID: %u | ãƒ˜ã‚¤ãƒˆå€¤: %.2f", id, hate);
 				}
 			}
 			ImGui::TreePop();
@@ -98,27 +119,24 @@ void HateComponent::RenderGui()
 	}
 }
 
-//JSON•Û‘¶—p•Ï”“o˜^
+//JSONä¿å­˜ç”¨å¤‰æ•°ç™»éŒ²
 void HateComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	BS_PROFILE_FUNCTION();
 
 	Component::SetupSerialization(serializer);
-	serializer->RegisterVariable(u8"Œ¸Š—Ê", &decay_rate, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"æ¸›è¡°é‡", &decay_rate, SerializeTarget::Detail);
 }
 
-//GuiInspectorê—p‚ÌƒCƒ“ƒXƒyƒNƒ^[€–Ú“o˜^
+//GuiInspectorå°‚ç”¨ã®ã‚¤ãƒ³ã‚¹ãƒšã‚¯ã‚¿ãƒ¼é …ç›®ç™»éŒ²
 void HateComponent::SetupInspector(GuiInspector* inspector)
 {
 	BS_PROFILE_FUNCTION();
 
 	Component::SetupInspector(inspector);
-	inspector->RegisterVariable(u8"Œ¸Š—Ê", &decay_rate, GetComponentName());
-	inspector->RegisterText(u8"Å‘åƒwƒCƒgID", &debug_top_hate_id, GetComponentName());
-	inspector->RegisterText(u8"Å‘åƒwƒCƒg’l", &debug_top_hate_value, GetComponentName());
 }
 
-//ƒwƒCƒg‰ÁZ
+//ãƒ˜ã‚¤ãƒˆåŠ ç®—
 void HateComponent::AddHate(uint32_t target_id, float hate)
 {
 	BS_PROFILE_FUNCTION();
@@ -134,7 +152,7 @@ void HateComponent::AddHate(uint32_t target_id, float hate)
 	hate_table[target_id] += hate;
 }
 
-//Å‘åƒwƒCƒg’lIDæ“¾
+//æœ€å¤§ãƒ˜ã‚¤ãƒˆå€¤IDå–å¾—
 uint32_t HateComponent::GetTopHateTargetId()
 {
 	BS_PROFILE_FUNCTION();
@@ -142,7 +160,7 @@ uint32_t HateComponent::GetTopHateTargetId()
 	return cached_top_hate_id;
 }
 
-//ƒwƒCƒg‘ÎÛ‚ª‘¶İ‚·‚é‚©”»’è
+//ãƒ˜ã‚¤ãƒˆå¯¾è±¡ãŒå­˜åœ¨ã™ã‚‹ã‹åˆ¤å®š
 bool HateComponent::HasTarget() const
 {
 	BS_PROFILE_FUNCTION();
@@ -150,7 +168,7 @@ bool HateComponent::HasTarget() const
 	return (!hate_table.empty());
 }
 
-//w’èID‚ÌƒwƒCƒgæ“¾
+//æŒ‡å®šIDã®ãƒ˜ã‚¤ãƒˆå–å¾—
 float HateComponent::GetFindHate(uint32_t id)
 {
 	auto found = hate_table.find(id);
@@ -158,7 +176,7 @@ float HateComponent::GetFindHate(uint32_t id)
 	return found->second;
 }
 
-//w’èID‚ÌƒwƒCƒg‚ğíœ
+//æŒ‡å®šIDã®ãƒ˜ã‚¤ãƒˆã‚’å‰Šé™¤
 void HateComponent::RemoveHate(uint32_t target_id)
 {
 	auto found = hate_table.find(target_id);

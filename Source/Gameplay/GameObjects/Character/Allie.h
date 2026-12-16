@@ -98,6 +98,7 @@ private:
 	std::shared_ptr<UtilityAIComponent> utility_ai;				//ユーティリティAI
 	std::shared_ptr<SoldierThoughtsComponent> solder_thoughts;	//兵士の思考
 	std::shared_ptr<SituationBattleComponent> battle_situation;	//戦闘場面
+	std::shared_ptr<HateComponent> hate_component;				//ヘイト
 	std::unique_ptr<LinearMove> linear_move;					//直線移動
 
 private:

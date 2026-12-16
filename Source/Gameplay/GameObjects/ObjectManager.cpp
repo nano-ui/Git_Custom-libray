@@ -68,7 +68,6 @@ void ObjectManager::Update(float elapsed_time)
 	BS_PROFILE_FUNCTION();
 	
 	SquadManager::Instance().Update(elapsed_time);
-	SquadManager::Instance().DistributeInitialHate(10.0f);
 
 	//生存している全オブジェクトの更新処理
 	for (auto& object : game_objects)

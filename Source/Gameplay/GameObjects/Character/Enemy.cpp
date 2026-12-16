@@ -70,7 +70,7 @@ void Enemy::Update(float elapsed_time)
 	BS_PROFILE_FUNCTION();
 	if (is_play)
 	{
-		target_selector->Update(elapsed_time);
+		//target_selector->Update(elapsed_time);
 		UpdateChase(elapsed_time);
 	}
 	Character::Update(elapsed_time);
@@ -147,15 +147,7 @@ std::string Enemy::GetDefaultModelPath() const
 void Enemy::OnDamage(uint32_t attacker_id, float hate)
 {
 	BS_PROFILE_FUNCTION();
-
-	if (auto enemys_hate = SquadManager::Instance().GetEnemysHate())
-	{
-		enemys_hate->AddHate(attacker_id, hate);
-	}
-	else
-	{
-		LOG_WARNING({ u8"ヘイト" }, u8"敵の共有ヘイトコンポーネントが取得できませんでした");
-	}
+	hate_component->AddHate(attacker_id, hate);
 }
 
 //死亡時のイベント
@@ -171,20 +163,27 @@ void Enemy::SetupComponent()
 
 	Character::SetupComponent();
 
+	//視界部品を設定
 	vision_sensor = GetComponent<VisionSensorComponent>();
 	if (!vision_sensor) vision_sensor = AddComponent<VisionSensorComponent>();
 	vision_sensor->SetTransformComponent(transform_component);
 
+	//ヘイト部品を設定
+	hate_component = GetComponent<HateComponent>();
+	if (!hate_component) hate_component = AddComponent<HateComponent>();
+
+	//知覚部品を設定
 	perception = GetComponent<PerceptionComponent>();
 	if (!perception)perception = AddComponent<PerceptionComponent>();
-	perception->SetHate(SquadManager::Instance().GetEnemysHate());
+	perception->SetHate(hate_component);
 	perception->SetVisionSensor(vision_sensor);
 
+	//対象選択部品を設定
 	target_selector = GetComponent<TargetSelectorComponent>();
 	if (!target_selector)target_selector = AddComponent<TargetSelectorComponent>();
 	target_selector->Initialize();
 	target_selector->SetTargetTransform(target_transform.lock());
-	target_selector->SetHateComponent(SquadManager::Instance().GetEnemysHate());
+	target_selector->SetHateComponent(hate_component);
 }
 
 //座標計算・移動入力の更新処理

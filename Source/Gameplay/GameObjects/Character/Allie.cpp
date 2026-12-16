@@ -163,20 +163,28 @@ void Allie::SetupComponent()
 {
 	Character::SetupComponent();
 
+	//視界部品を設定
 	vision_sensor = GetComponent<VisionSensorComponent>();
 	if (!vision_sensor) vision_sensor = AddComponent<VisionSensorComponent>();
 	vision_sensor->SetTransformComponent(transform_component);
 
+	//ヘイト部品を設定
+	hate_component = GetComponent<HateComponent>();
+	if (!hate_component) hate_component = AddComponent<HateComponent>();
+	
+	//知覚部品を設定
 	perception = GetComponent<PerceptionComponent>();
 	if (!perception)perception = AddComponent<PerceptionComponent>();
-	perception->SetHate(SquadManager::Instance().GetAlliesHate());
+	perception->SetHate(hate_component);
 	perception->SetVisionSensor(vision_sensor);
 
+	//対象選択部品を設定
 	target_selector = GetComponent<TargetSelectorComponent>();
 	if (!target_selector)target_selector = AddComponent<TargetSelectorComponent>();
 	target_selector->SetTargetTransform(target_transform.lock());
-	target_selector->SetHateComponent(SquadManager::Instance().GetAlliesHate());
+	target_selector->SetHateComponent(hate_component);
 
+	//ユーティリティAI部品を設定
 	utility_ai = GetComponent<UtilityAIComponent>();
 	if (!utility_ai)utility_ai = AddComponent<UtilityAIComponent>();
 
@@ -186,13 +194,14 @@ void Allie::SetupComponent()
 	if (!utility_ai_debug)utility_ai_debug = AddComponent<UtilityAIDebugComponent>();
 	utility_ai_debug->SetUtilityAiComponent(utility_ai);
 #endif
-
+	//戦闘場面部品を設定
 	battle_situation = GetComponent<SituationBattleComponent>();
 	if (!battle_situation) battle_situation = AddComponent<SituationBattleComponent>();
 	battle_situation->SetMyTransform(transform_component);
 	battle_situation->SetTargetSelector(target_selector);
 	battle_situation->SetHealthComponent(health_component);
 
+	//兵士の思考部品を設定
 	solder_thoughts = GetComponent<SoldierThoughtsComponent>();
 	if (!solder_thoughts)solder_thoughts = AddComponent<SoldierThoughtsComponent>();
 	solder_thoughts->SetBlackboard(blackboard);
@@ -358,14 +367,7 @@ void Allie::OnLanding()
 //被弾時イベント
 void Allie::OnDamage(uint32_t attacker_id, float hate)
 {
-	if (auto allis_hate = SquadManager::Instance().GetAlliesHate())
-	{
-		allis_hate->AddHate(attacker_id, hate);
-	}
-	else
-	{
-		LOG_WARNING({ u8"ヘイト" }, u8"味方の共有ヘイトコンポーネントが取得できませんでした");
-	}
+	hate_component->AddHate(attacker_id, hate);
 }
 
 //死亡時イベント

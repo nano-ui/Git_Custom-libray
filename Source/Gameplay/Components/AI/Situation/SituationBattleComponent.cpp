@@ -98,6 +98,7 @@ float SituationBattleComponent::CalculateTargetHelthRatio()
 {
 	std::shared_ptr<TargetSelectorComponent> target_selector = target_selector_component.lock();
 	if (!target_selector)return 0.0f;
+	if (!target_selector->GetTransformComponent())return 0.0f;
 	std::shared_ptr<HealthComponent> target_health = target_selector->GetHealthComponent();
 	if (!target_health)return 0.0f;
 	constexpr float MIN_HELTH = 0.0f;

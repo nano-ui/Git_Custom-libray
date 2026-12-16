@@ -12,6 +12,7 @@ class WanderMove;
 class VisionSensorComponent;
 class PerceptionComponent;
 class TargetSelectorComponent;
+class HateComponent;
 
 class Enemy :public Character
 {
@@ -64,13 +65,16 @@ private:
 	void UpdateChase(float elapsed_time);
 
 private:
-	bool is_play = true;										//playフラグ
 	std::weak_ptr<TransformComponent> target_transform;			//対象の座標
+	std::shared_ptr<HateComponent> hate_component;				//ヘイト
 	std::shared_ptr<VisionSensorComponent> vision_sensor;		//視界
 	std::shared_ptr<PerceptionComponent> perception;			//知覚管理
 	std::shared_ptr<TargetSelectorComponent> target_selector;	//対象選択
 	std::unique_ptr<LinearMove> linear_move;					//直線移動
 	std::unique_ptr<WanderMove> wander_move;					//徘徊移動
+
+private:
+	bool is_play = true;										//playフラグ
 	float chase_speed;											//移動速度
 	float stop_distance;										//停止距離
 };
