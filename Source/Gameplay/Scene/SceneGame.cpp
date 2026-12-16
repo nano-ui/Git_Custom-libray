@@ -377,8 +377,8 @@ void SceneGame::Render(float elapsed_time)
 	if (!is_editor && editor_manager)
 	{
 		editor_manager->RenderGui();
+		commander->RenderGui();
 	}
-	commander->RenderGui();
 //#endif
 }
 

@@ -8,6 +8,7 @@
 #include "Gameplay\Components\AI\PerceptionComponent.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
 #include "Gameplay\Components\AI\Utility\UtilityAIComponent.h"
+#include "Gameplay\Components\AI\Utility\UtilityAIDebugComponent.h"
 #include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.h"
 #include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsTypes.h"
 #include "Gameplay\Components\Sensor\VisionSensorComponent.h"
@@ -179,6 +180,13 @@ void Allie::SetupComponent()
 
 	utility_ai = GetComponent<UtilityAIComponent>();
 	if (!utility_ai)utility_ai = AddComponent<UtilityAIComponent>();
+
+#ifdef _DEBUG
+	//デバッグビルドのときだけ、判断の可視化部品を付ける（製品版には記録も描画も入らない）
+	std::shared_ptr<UtilityAIDebugComponent> utility_ai_debug = GetComponent<UtilityAIDebugComponent>();
+	if (!utility_ai_debug)utility_ai_debug = AddComponent<UtilityAIDebugComponent>();
+	utility_ai_debug->SetUtilityAiComponent(utility_ai);
+#endif
 
 	battle_situation = GetComponent<SituationBattleComponent>();
 	if (!battle_situation) battle_situation = AddComponent<SituationBattleComponent>();

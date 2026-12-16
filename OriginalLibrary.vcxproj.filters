@@ -591,6 +591,12 @@
     <ClCompile Include="Source\Gameplay\Components\AI\Situation\SituationBattleComponent.cpp">
       <Filter>Source\Gameplay\Components\AI\Situation\SituationBattleComponent</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Editor\Debug\DebugDrawUtility.cpp">
+      <Filter>Source\Editor\Debug\DebugDrawUtility</Filter>
+    </ClCompile>
+    <ClCompile Include="Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent.cpp">
+      <Filter>Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1171,6 +1177,12 @@
     </ClInclude>
     <ClInclude Include="Source\Gameplay\Components\AI\Situation\SituationBattleComponent.h">
       <Filter>Source\Gameplay\Components\AI\Situation\SituationBattleComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Editor\Debug\DebugDrawUtility.h">
+      <Filter>Source\Editor\Debug\DebugDrawUtility</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent.h">
+      <Filter>Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1913,6 +1925,15 @@
     </Filter>
     <Filter Include="Source\Gameplay\Components\AI\Situation\SituationBattleComponent">
       <UniqueIdentifier>{46248bf1-001e-4569-a6c7-63fc9b1a0257}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\Debug">
+      <UniqueIdentifier>{d98bf93c-5cfc-40d1-9cbb-2fbf5e552dd9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Editor\Debug\DebugDrawUtility">
+      <UniqueIdentifier>{492d66c0-1cdf-4037-816c-abf763af8751}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent">
+      <UniqueIdentifier>{7c5961c2-033c-4de2-9cfa-fbedc7636ae2}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

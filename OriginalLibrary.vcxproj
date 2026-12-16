@@ -240,6 +240,7 @@
     <ClCompile Include="Source\Editor\Behavior\EditorActionNode.cpp" />
     <ClCompile Include="Source\Editor\ConstentBrowser\ContentBrowserEditor.cpp" />
     <ClCompile Include="Source\Editor\Converter\ObjectClassConverter.cpp" />
+    <ClCompile Include="Source\Editor\Debug\DebugDrawUtility.cpp" />
     <ClCompile Include="Source\Editor\EditorManager.cpp" />
     <ClCompile Include="Source\Editor\EditorMediator.cpp" />
     <ClCompile Include="Source\Editor\EditorMenuBar.cpp" />
@@ -338,6 +339,7 @@
     <ClCompile Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\AI\TargetSelectorComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\AI\Utility\UtilityAIComponent.cpp" />
+    <ClCompile Include="Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Animation\AnimationBlender.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Animation\AnimationComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Animation\AnimationSequencerComponent.cpp" />
@@ -418,6 +420,7 @@
     <ClInclude Include="Source\Editor\Behavior\EditorActionNode.h" />
     <ClInclude Include="Source\Editor\ConstentBrowser\ContentBrowserEditor.h" />
     <ClInclude Include="Source\Editor\Converter\ObjectClassConverter.h" />
+    <ClInclude Include="Source\Editor\Debug\DebugDrawUtility.h" />
     <ClInclude Include="Source\Editor\EditorManager.h" />
     <ClInclude Include="Source\Editor\EditorMediator.h" />
     <ClInclude Include="Source\Editor\EditorMenuBar.h" />
@@ -526,6 +529,7 @@
     <ClInclude Include="Source\Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\TargetSelectorComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\Utility\UtilityAIComponent.h" />
+    <ClInclude Include="Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\AI\Utility\UtilityTypes.h" />
     <ClInclude Include="Source\Gameplay\Components\Animation\AnimationBlender.h" />
     <ClInclude Include="Source\Gameplay\Components\Animation\AnimationComponent.h" />

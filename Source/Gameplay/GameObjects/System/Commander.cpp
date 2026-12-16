@@ -4,6 +4,7 @@
 #include "Gameplay\Components\Tactics\TacticalCommandController.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
 #include "Gameplay\Components\AI\Utility\UtilityAIComponent.h"
+#include "Gameplay\Components\AI\Utility\UtilityAIDebugComponent.h"
 #include "Gameplay\Components\Tactics\SituationEvaluator.h"
 #include "Gameplay\Common\Blackboard.h"
 #include "Engine\Collision\CollisionManager.h"
@@ -72,6 +73,13 @@ void Commander::SetupComponent()
 	else target_selector = GetComponent<TargetSelectorComponent>();
 	if (!utility_ai)utility_ai = AddComponent<UtilityAIComponent>();
 	else utility_ai = GetComponent<UtilityAIComponent>();
+#ifdef _DEBUG
+	//デバッグビルドのときだけ、判断の可視化部品を付ける（製品版には記録も描画も入らない）
+	std::shared_ptr<UtilityAIDebugComponent> utility_ai_debug = GetComponent<UtilityAIDebugComponent>();
+	if (!utility_ai_debug)utility_ai_debug = AddComponent<UtilityAIDebugComponent>();
+	utility_ai_debug->SetUtilityAiComponent(utility_ai);
+#endif
+
 	if (!situaltion_evaluator)situaltion_evaluator = AddComponent<SituationEvaluator>();
 	else situaltion_evaluator = GetComponent<SituationEvaluator>();
 }
