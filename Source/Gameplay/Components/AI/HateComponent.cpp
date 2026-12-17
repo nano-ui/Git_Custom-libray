@@ -141,7 +141,7 @@ void HateComponent::SetupInspector(GuiInspector* inspector)
 //ヘイト減少量の算出
 float HateComponent::CalculateDecayRate(float limit, float time)
 {
-	if (limit <= MIN_LIMIT)return DEFAULT_DECAY_RATE;
+	if (time <= MIN_TIME)return DEFAULT_DECAY_RATE;
 	return limit / time;
 }
 

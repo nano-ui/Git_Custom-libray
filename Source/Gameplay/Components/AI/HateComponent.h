@@ -5,7 +5,7 @@
 
 static constexpr uint32_t NOT_TARGET_ID = 0;		//非注目対象ID
 static constexpr float DEFAULT_DECAY_RATE = 0.1f;	//初期ヘイト値
-static constexpr float MIN_LIMIT = 0.0f;			//最小上限値
+static constexpr float MIN_TIME = 0.0f;				//最小時間
 
 //ヘイト管理
 class HateComponent : public Component
