@@ -411,14 +411,21 @@
                 },
                 {
                     "BlendTime": 0.20000000298023224,
+                    "Conditions": [],
+                    "EndPinID": 121,
+                    "ID": 122,
+                    "StartPinID": 118
+                },
+                {
+                    "BlendTime": 0.20000000298023224,
                     "Conditions": [
                         {
-                            "CompOp": 3,
+                            "CompOp": 0,
                             "ParamSecond": 0.0,
                             "RefValue": 1.0,
                             "SecondaryVariableName": "",
                             "Type": 0,
-                            "VariableName": "移動速度",
+                            "VariableName": "逃げる思考",
                             "VectorRefValue": [
                                 0.0,
                                 0.0,
@@ -426,8 +433,8 @@
                             ]
                         }
                     ],
-                    "EndPinID": 121,
-                    "ID": 122,
+                    "EndPinID": 219,
+                    "ID": 220,
                     "StartPinID": 118
                 }
             ],
@@ -532,6 +539,38 @@
                     "Output": [],
                     "PosX": 496.9999694824219,
                     "PosY": 88.0,
+                    "SubGraphID": 0
+                },
+                {
+                    "ActionCategory": 1,
+                    "AnimationName": "Run_Back",
+                    "BehaviorData": {
+                        "ActionDuration": -1.0,
+                        "Category": 2,
+                        "CompositeType": 0,
+                        "CooldownRandomRange": 0.0,
+                        "CooldownTime": 0.0,
+                        "FinishResult": 0,
+                        "Weight": 1
+                    },
+                    "ID": 218,
+                    "Input": [
+                        {
+                            "ID": 219,
+                            "Kind": 0,
+                            "Name": ""
+                        }
+                    ],
+                    "IsLoop": true,
+                    "IsRootMotion": false,
+                    "IsSubGraph": false,
+                    "LinkColorB": 1.0,
+                    "LinkColorG": 1.0,
+                    "LinkColorR": 1.0,
+                    "Name": "Action",
+                    "Output": [],
+                    "PosX": 429.9915466308594,
+                    "PosY": -120.21233367919922,
                     "SubGraphID": 0
                 }
             ]
@@ -972,6 +1011,6 @@
             ]
         }
     ],
-    "NextID": 218,
+    "NextID": 221,
     "TargetModelPath": "Data\\Model\\Character\\Player\\Greystone_WhiteTiger.gltf"
 }

@@ -99,7 +99,7 @@ void Allie::Update(float elapsed_time)
 			//UpdateChase(elapsed_time);
 			break;
 		case SoldierThougths::Withdraw:
-			//UpdateWithdraw(elapsed_time);
+			UpdateWithdraw(elapsed_time);
 			break;
 		default:
 			break;
@@ -353,6 +353,10 @@ void Allie::UpdateWithdraw(float elapsed_time)
 
 	//ŽÀÛ‚ÉˆÚ“®
 	Character::Move(elapsed_time, -dir_x, -dir_z);
+	int withdraw = 0;
+	withdraw = blackboard->GetValue(withdraw_thouger, withdraw);
+	SoldierWithdrawThoughts thought = static_cast<SoldierWithdrawThoughts>(withdraw);
+	if (thought == SoldierWithdrawThoughts::WaitAndSee)return;
 	Character::Tuen(elapsed_time, -dir_x, -dir_z);
 }
 

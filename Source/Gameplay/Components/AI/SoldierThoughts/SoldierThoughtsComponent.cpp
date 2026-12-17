@@ -46,9 +46,10 @@ void SoldierThoughtsComponent::RenderGui()
 {
 	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DrawLinesFull))
 	{
+		constexpr float DRAG_SPPED = 0.1f;
 		constexpr float MIN_LIMIT = 0.0f;
 		constexpr float MAX_LIMIT = 1.0f;
-		ImGui::DragFloat(u8"逃げる閾値", &turn_away_ratoi, MIN_LIMIT, MAX_LIMIT);
+		ImGui::DragFloat(u8"背を向ける割合", &turn_away_ratoi, DRAG_SPPED, MIN_LIMIT, MAX_LIMIT);
 
 		ImGui::Text(u8"現在の逃げる思考:");
 		ImGui::SameLine();
@@ -73,7 +74,7 @@ void SoldierThoughtsComponent::RenderGui()
 void SoldierThoughtsComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
-	serializer->RegisterVariable(u8"逃げる閾値", &turn_away_ratoi, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"背を向ける割合", &turn_away_ratoi, SerializeTarget::Detail);
 }
 
 //思考の枠組みの設定
@@ -143,6 +144,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 
 	utility_ai->RegisterCallback([this](size_t id)
 		{
+			withdraw_thoughts = SoldierWithdrawThoughts::None;
 			if (id == NO_ACTION_ID)
 			{
 				current_thougths = SoldierThougths::None;
@@ -157,7 +159,6 @@ void SoldierThoughtsComponent::SetupThoughts()
 				return;
 			}
 			current_thougths = found->second;
-			withdraw_thoughts = SoldierWithdrawThoughts::None;
 			if (current_thougths == SoldierThougths::Withdraw)
 			{
 				withdraw_thoughts = DecideWithdrawThoughts();
