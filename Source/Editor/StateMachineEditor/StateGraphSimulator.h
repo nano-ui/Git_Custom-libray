@@ -82,9 +82,6 @@ public:
 	//アクティブノードID取得
 	uint32_t GetCurrentNodeID()const { return current_node_id; }
 
-	//アクティブノードIDの設定
-	void SetCurreentNodeID(uint32_t node_id) { current_node_id = node_id; }
-
 	//アニメーション名取得
 	std::string GetAnimationName()const { return current_animation_name; }
 

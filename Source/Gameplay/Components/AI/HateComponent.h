@@ -43,6 +43,9 @@ public:
 	//ヘイト加算
 	void AddHate(uint32_t target_id, float hate);
 
+	//上限付きヘイト加算
+	void AddCappedHate(uint32_t target_id, float elapsed_time);
+
 	//最大ヘイト値ID取得
 	uint32_t GetTopHateTargetId();
 
@@ -60,6 +63,7 @@ private:
 	float decay_rate;									//ヘイト値減衰量
 	float limit_hate;									//ヘイト上限
 	float remove_time;									//忘却時間
+	float second_limit_reached;							//上限に達するまでの秒数
 
 	uint32_t cached_top_hate_id = NOT_TARGET_ID;		//最大ヘイトを持つ対象のID
 	uint32_t debug_top_hate_id;							//デバッグ用最大ヘイトID

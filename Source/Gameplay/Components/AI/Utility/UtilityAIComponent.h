@@ -11,7 +11,7 @@ class ShapeRenderer;
 struct ID3D11DeviceContext;
 
 constexpr size_t NO_ACTION_ID = 0;	//未選択ID
-constexpr float MIN_SCORE = 0.0f;	//最少スコア
+constexpr float SELECT_SCORE_THRESHOLD = 0.0f;	//超えたら選ばれる基準
 
 class UtilityAIComponent : public Component
 {

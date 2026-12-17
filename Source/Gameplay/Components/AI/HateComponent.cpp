@@ -13,6 +13,7 @@ HateComponent::HateComponent()
 	, decay_rate(0.0f)
 	, limit_hate(1.0f)
 	, remove_time(3.0f)
+	, second_limit_reached(2.0f)
 {
 	BS_PROFILE_FUNCTION();
 
@@ -100,6 +101,7 @@ void HateComponent::RenderGui()
 		ImGui::Text(u8"減衰量:%.2f", decay_rate);
 		ImGui::DragFloat(u8"ヘイト上限", &limit_hate);
 		ImGui::DragFloat(u8"忘却時間", &remove_time);
+		ImGui::DragFloat(u8"制限ヘイト値に達するまでの時間", &second_limit_reached);
 		ImGui::Text(u8"最大ヘイトID:%u", debug_top_hate_id);
 		ImGui::Text(u8"最大ヘイト値:%.2f", debug_top_hate_value);
 		if (ImGui::TreeNode(u8"ヘイトリスト一覧"))
@@ -128,6 +130,7 @@ void HateComponent::SetupSerialization(JsonSerializer* serializer)
 	Component::SetupSerialization(serializer);
 	serializer->RegisterVariable(u8"ヘイト上限", &limit_hate, SerializeTarget::Detail);
 	serializer->RegisterVariable(u8"忘却時間", &remove_time, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"制限ヘイト値に達するまでの時間", &second_limit_reached, SerializeTarget::Detail);
 }
 
 //GuiInspector専用のインスペクター項目登録
@@ -159,6 +162,29 @@ void HateComponent::AddHate(uint32_t target_id, float hate)
 		return;
 	}
 	hate_table[target_id] += hate;
+}
+
+//上限付きヘイト加算
+void HateComponent::AddCappedHate(uint32_t target_id, float elapsed_time)
+{
+	//ガード処理
+	if (target_id == NOT_TARGET_ID)return;
+	//登録済みか確認
+	auto found = hate_table.find(target_id);
+	if (found == hate_table.end())
+	{
+		constexpr float FARST_HATE = 0.0f;
+		hate_table[target_id] = FARST_HATE;
+	}
+	//上限に達しているか確認
+	if (hate_table[target_id] >= limit_hate)return;
+	//加算量を計算
+	float second_increase = (limit_hate / second_limit_reached) + decay_rate;
+	float add_hate = second_increase * elapsed_time;
+	float hate = hate_table[target_id] + add_hate;
+	//上限の小さい方を設定
+	if (hate > limit_hate)hate_table[target_id] = limit_hate;
+	else hate_table[target_id] = hate;
 }
 
 //最大ヘイト値ID取得

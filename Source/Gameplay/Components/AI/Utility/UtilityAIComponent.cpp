@@ -48,8 +48,8 @@ void UtilityAIComponent::Update(float elapsed_time)
 	else time_spent_thinking = utility_settings.evaluate_interval;
 
 	//状況の数値化
-	float highest_score = MIN_SCORE;
-	size_t highest_action_id = 0;
+	float highest_score = SELECT_SCORE_THRESHOLD;
+	size_t highest_action_id = NO_ACTION_ID;
 	for (auto& [id, action] : utility_action_map)
 	{
 		float required_score = 1.0f;

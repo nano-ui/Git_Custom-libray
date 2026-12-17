@@ -62,8 +62,7 @@ void PerceptionComponent::Update(float elapsed_time)
 
 			if (sensor->IsTargetInSight(pos))
 			{
-				float hate_value = hate_per_second * elapsed_time;
-				my_hate->AddHate(target_id, hate_value);
+				my_hate->AddCappedHate(target_id, elapsed_time);
 			}
 		}
 	}

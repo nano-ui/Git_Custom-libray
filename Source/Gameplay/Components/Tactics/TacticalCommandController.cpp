@@ -177,13 +177,11 @@ void TacticalCommandController::Update(float elapsed_time)
 			std::shared_ptr<TargetSelectorComponent> selector = target_selector.lock();
 			if (!selector)
 			{
-				LOG_WARNING({ u8"Žæ“¾" }, u8"TargetSelectorComponent‚ªŽæ“¾‚Å‚«‚Ü‚¹‚ñ‚Å‚µ‚½");
 				return;
 			}
 			std::shared_ptr<TransformComponent> transform = selector->GetTransformComponent();
 			if (!transform)
 			{
-				LOG_WARNING({ u8"Žæ“¾" }, u8"TransformComponent‚ªŽæ“¾‚Å‚«‚Ü‚¹‚ñ‚Å‚µ‚½");
 				return;
 			}
 			target_position = transform->GetPosition();
