@@ -117,7 +117,11 @@ void SoldierThoughtsComponent::SetupThoughts()
 
 	utility_ai->RegisterCallback([this](size_t id)
 		{
-			if (id == NO_ACTION_ID)current_thougths = SoldierThougths::None;
+			if (id == NO_ACTION_ID)
+			{
+				current_thougths = SoldierThougths::None;
+				return;
+			}
 			std::shared_ptr<Blackboard> blackboard = blackboard_component.lock();
 			if (!blackboard)return;
 			auto found = thougths_map.find(id);

@@ -26,7 +26,7 @@ void UtilityAIComponent::Initialize()
 	Component::Initialize();
 
 	time_spent_thinking = 5.0f;
-	current_action_id = 0;
+	current_action_id = NO_ACTION_ID;
 	hash_id_list = {};
 	select_action_function = {};
 	utility_settings = {};
@@ -87,8 +87,9 @@ void UtilityAIComponent::Update(float elapsed_time)
 
 	++evaluation_count;
 	//条件判定
-	if (highest_action_id <= 0)
+	if (highest_action_id == NO_ACTION_ID)
 	{
+		current_action_id = NO_ACTION_ID;
 		return;
 	}
 	bool is_changed = (current_action_id != highest_action_id);
@@ -230,7 +231,7 @@ void UtilityAIComponent::Clear()
 {
 	utility_action_map.clear();
 	hash_id_list.clear();
-	current_action_id = 0;
+	current_action_id = NO_ACTION_ID;
 
 }
 
@@ -297,7 +298,7 @@ UtilitySettings UtilityAIComponent::GetUtilitySettings() const
 //現在の行動名の取得
 std::string UtilityAIComponent::GetCurrentActionName() const
 {
-	if (current_action_id == 0)return u8"未選択";
+	if (current_action_id == NO_ACTION_ID)return u8"未選択";
 	auto found = utility_action_map.find(current_action_id);
 	if (found == utility_action_map.end())
 	{
