@@ -34,6 +34,10 @@ public:
 	//GuiInspector専用のインスペクター項目登録
 	void SetupInspector(GuiInspector* inspector)override;
 
+private:
+	//ヘイト減少量の算出
+	float CalculateDecayRate(float limit, float time);
+
 public:
 	//ヘイト加算
 	void AddHate(uint32_t target_id, float hate);
@@ -53,6 +57,8 @@ public:
 private:
 	std::unordered_map<uint32_t, float> hate_table;		//ヘイトコンテナ
 	float decay_rate;									//ヘイト値減衰量
+	float limit_hate;									//ヘイト上限
+	float remove_time;									//忘却時間
 
 	uint32_t cached_top_hate_id = NOT_TARGET_ID;		//最大ヘイトを持つ対象のID
 	uint32_t debug_top_hate_id;							//デバッグ用最大ヘイトID

@@ -40,6 +40,9 @@ public:
 	//‘ÎÛ‚Ì‘Ì—Í‚ÌZo
 	float CalculateTargetHelthRatio();
 
+	//‘ÎÛ‚ª‘¶İ‚·‚é‚©
+	float IsTarget();
+
 public:
 	//©g‚Ìs—ñ‚ğİ’è
 	void SetMyTransform(std::shared_ptr<TransformComponent> transform);

@@ -8,9 +8,11 @@
 
 //コンストラクタ
 HateComponent::HateComponent()
-	:decay_rate(DEFAULT_DECAY_RATE)
-	, debug_top_hate_id(NOT_TARGET_ID)
+	: debug_top_hate_id(NOT_TARGET_ID)
 	, debug_top_hate_value(0.0f)
+	, decay_rate(0.0f)
+	, limit_hate(1.0f)
+	, remove_time(3.0f)
 {
 	BS_PROFILE_FUNCTION();
 
@@ -26,6 +28,7 @@ void HateComponent::Initialize()
 	BS_PROFILE_FUNCTION();
 
 	Component::Initialize();
+	decay_rate = CalculateDecayRate(limit_hate, remove_time);
 	hate_table.clear();
 	cached_top_hate_id = NOT_TARGET_ID;
 	debug_top_hate_value = 0.0f;
@@ -55,19 +58,15 @@ void HateComponent::Update(float elapsed_time)
 
 	//ヘイト値の減少
 	float decay_amount = decay_rate * elapsed_time;
-	constexpr size_t only = 1;
 
-	if (hate_table.size() > only)
+	for (auto it = hate_table.begin(); it != hate_table.end();)
 	{
-		for (auto it = hate_table.begin(); it != hate_table.end();)
+		it->second -= decay_amount;
+		if (it->second <= 0.0f)
 		{
-			it->second -= decay_amount;
-			if (it->second <= 0.0f)
-			{
-				it = hate_table.erase(it);
-			}
-			else ++it;
+			it = hate_table.erase(it);
 		}
+		else ++it;
 	}
 
 	float max_hate = 0.0f;
@@ -98,9 +97,10 @@ void HateComponent::RenderGui()
 	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DrawLinesFull))
 	{
 		ImGui::DragFloat(u8"減衰量", &decay_rate);
+		ImGui::DragFloat(u8"ヘイト上限", &limit_hate);
+		ImGui::DragFloat(u8"忘却時間", &remove_time);
 		ImGui::Text(u8"最大ヘイトID:%u", debug_top_hate_id);
-		ImGui::Text(u8"最大ヘイト値:%.2f", &debug_top_hate_value);
-
+		ImGui::Text(u8"最大ヘイト値:%.2f", debug_top_hate_value);
 		if (ImGui::TreeNode(u8"ヘイトリスト一覧"))
 		{
 			if (hate_table.empty())
@@ -126,6 +126,8 @@ void HateComponent::SetupSerialization(JsonSerializer* serializer)
 
 	Component::SetupSerialization(serializer);
 	serializer->RegisterVariable(u8"減衰量", &decay_rate, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"ヘイト上限", &limit_hate, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"忘却時間", &remove_time, SerializeTarget::Detail);
 }
 
 //GuiInspector専用のインスペクター項目登録
@@ -134,6 +136,12 @@ void HateComponent::SetupInspector(GuiInspector* inspector)
 	BS_PROFILE_FUNCTION();
 
 	Component::SetupInspector(inspector);
+}
+
+//ヘイト減少量の算出
+float HateComponent::CalculateDecayRate(float limit, float time)
+{
+	return limit / time;
 }
 
 //ヘイト加算
@@ -172,7 +180,7 @@ bool HateComponent::HasTarget() const
 float HateComponent::GetFindHate(uint32_t id)
 {
 	auto found = hate_table.find(id);
-	if (found == hate_table.end())return NOT_TARGET_ID;
+	if (found == hate_table.end())return static_cast<float>(NOT_TARGET_ID);
 	return found->second;
 }
 

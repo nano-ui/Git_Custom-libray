@@ -70,6 +70,7 @@ void TargetSelectorComponent::Reset()
 {
 	target_transform.reset();
 	health_component.reset();
+	target_id = NOT_TARGET_ID;
 }
 
 //ヘイトコンポーネントを設定

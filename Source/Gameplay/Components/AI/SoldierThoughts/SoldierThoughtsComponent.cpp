@@ -65,6 +65,13 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return situation->CalculateHelthRatio();
 		}
 	);
+	utility_ai->AddRequirements(id, u8"‘ÎÛ‚Ì‘¶İ", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return situation->IsTarget();
+		}
+	);
 	utility_ai->AddBonus(id, u8"³–Ê", [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
@@ -91,6 +98,13 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return (1.0f - situation->CalculateHelthRatio());
 		}
 	);
+	utility_ai->AddRequirements(id, u8"‘ÎÛ‚Ì‘¶İ", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return situation->IsTarget();
+		}
+	);
 	utility_ai->AddBonus(id, u8"‘ÎÛ‚Ì‘Ì—Í", [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
@@ -108,6 +122,11 @@ void SoldierThoughtsComponent::SetupThoughts()
 			auto found = thougths_map.find(id);
 			if (found == thougths_map.end())
 			{
+				if (found->second == SoldierThougths::None)
+				{
+					current_thougths = found->second;
+					return;
+				}
 				LOG_WARNING({ u8"ŒŸõ" }, u8"“o˜^‚³‚ê‚Ä‚¢‚È‚¢ID‚ªŒÄ‚Ño‚³‚ê‚Ü‚µ‚½(ID:%zu)", id);
 				return;
 			}

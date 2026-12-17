@@ -107,6 +107,15 @@ float SituationBattleComponent::CalculateTargetHelthRatio()
 	return ConvertUtility::ConvertNormalized(current_helth, MIN_HELTH, max_helth);
 }
 
+//‘ÎÛ‚ª‘¶İ‚·‚é‚©
+float SituationBattleComponent::IsTarget()
+{
+	std::shared_ptr<TargetSelectorComponent> selector = target_selector_component.lock();
+	if (!selector)return 0.0f;
+	std::shared_ptr<TransformComponent> transform = selector->GetTransformComponent();
+	return (transform) ? 1.0f : 0.0f;
+}
+
 //©g‚Ìs—ñ‚ğİ’è
 void SituationBattleComponent::SetMyTransform(std::shared_ptr<TransformComponent> transform)
 {
