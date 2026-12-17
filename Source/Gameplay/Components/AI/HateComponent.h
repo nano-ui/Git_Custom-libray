@@ -37,7 +37,7 @@ public:
 
 private:
 	//ƒwƒCƒgŒ¸­—Ê‚ÌZo
-	float CalculateDecayRate(float limit, float time);
+	float CalculateSecondRate(float limit, float time);
 
 public:
 	//ƒwƒCƒg‰ÁZ

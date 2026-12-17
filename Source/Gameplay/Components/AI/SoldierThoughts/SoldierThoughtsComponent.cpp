@@ -8,12 +8,19 @@
 
 #include <imgui.h>
 
+namespace
+{
+	constexpr float DEFALUT_WIDTHDRAW_THRESHOLD = 0.2f;	//逃げる閾値の初期値
+}
+
 //コンストラクタ
 SoldierThoughtsComponent::SoldierThoughtsComponent()
 {
 	SetComponentName(u8"兵士の思考");
 	thougths_map = {};
 	current_thougths = SoldierThougths::None;
+	widthdraw_thoughts = SoldierWithdrawThoughts::None;
+	widthdraw_threshold = DEFALUT_WIDTHDRAW_THRESHOLD;
 }
 
 //デストラクタ
@@ -39,7 +46,7 @@ void SoldierThoughtsComponent::RenderGui()
 {
 	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DrawLinesFull))
 	{
-
+		ImGui::DragFloat(u8"逃げる閾値", &widthdraw_threshold);
 	}
 }
 
@@ -47,7 +54,7 @@ void SoldierThoughtsComponent::RenderGui()
 void SoldierThoughtsComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
-
+	serializer->RegisterVariable(u8"逃げる閾値", &widthdraw_threshold, SerializeTarget::Detail);
 }
 
 //思考の枠組みの設定
@@ -131,8 +138,25 @@ void SoldierThoughtsComponent::SetupThoughts()
 				return;
 			}
 			current_thougths = found->second;
+
+			if (current_thougths == SoldierThougths::Withdraw)
+			{
+				widthdraw_thoughts = WidthdrawThoughts();
+			}
 		}
 	);
+}
+
+//逃げる思考
+SoldierWithdrawThoughts SoldierThoughtsComponent::WidthdrawThoughts()
+{
+	std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+	if (!situation)return SoldierWithdrawThoughts::None;
+	float helth_score = situation->CalculateHelthRatio();
+	SoldierWithdrawThoughts result_thoughts = SoldierWithdrawThoughts::None;
+	if (helth_score <= widthdraw_threshold)result_thoughts = SoldierWithdrawThoughts::Desperate;
+	else result_thoughts = SoldierWithdrawThoughts::WaitAndSee;
+	return result_thoughts;
 }
 
 //UtilityAIComponentの設定
@@ -157,4 +181,10 @@ void SoldierThoughtsComponent::SetBlackboard(std::shared_ptr<Blackboard> board)
 int SoldierThoughtsComponent::GetCurrentThougths() const
 {
 	return static_cast<int>(current_thougths);
+}
+
+//現在の逃げる思考を取得
+int SoldierThoughtsComponent::GetWithdrawThoughts() const
+{
+	return static_cast<int>(widthdraw_thoughts);
 }

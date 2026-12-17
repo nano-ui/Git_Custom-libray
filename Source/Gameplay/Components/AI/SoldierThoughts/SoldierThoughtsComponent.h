@@ -34,6 +34,9 @@ private:
 	//思考の枠組みの設定
 	void SetupThoughts();
 
+	//逃げる思考
+	SoldierWithdrawThoughts WidthdrawThoughts();
+
 public:
 	//UtilityAIComponentの設定
 	void SetUtilityAiComponent(std::shared_ptr<UtilityAIComponent> utility_ai);
@@ -47,6 +50,9 @@ public:
 	//現在の思考を取得
 	int GetCurrentThougths()const;
 
+	//現在の逃げる思考を取得
+	int GetWithdrawThoughts()const;
+
 private:
 	std::weak_ptr<Blackboard> blackboard_component;				//ブラックボード
 	std::weak_ptr<UtilityAIComponent> utility_ai_component;		//ユーティリティAI
@@ -54,6 +60,8 @@ private:
 
 private:
 	std::unordered_map<size_t, SoldierThougths> thougths_map;	//思考の辞書
-	SoldierThougths current_thougths;							//現在の施行
+	SoldierThougths current_thougths;							//現在の思考
+	SoldierWithdrawThoughts widthdraw_thoughts;					//逃げる思考
+	float widthdraw_threshold;									//逃げる閾値
 };
 

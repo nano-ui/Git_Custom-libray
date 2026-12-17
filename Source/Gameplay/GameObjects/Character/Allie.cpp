@@ -226,6 +226,11 @@ void Allie::SetupBlackboard()
 			return solder_thoughts->GetCurrentThougths();
 		}
 	);
+	blackboard->BindVariable(withdraw_thouger, [this]()
+		{
+			return solder_thoughts->GetWithdrawThoughts();
+		}
+	);
 }
 
 //アニメーション終了イベント

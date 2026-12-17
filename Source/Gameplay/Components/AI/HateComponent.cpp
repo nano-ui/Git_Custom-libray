@@ -9,6 +9,7 @@
 namespace
 {
 	constexpr float DEFAULT_RATE = 0.0f;		//初期ヘイト値
+	constexpr float DEFAULT_LIMIT_HATE = 1.0f;	//初期上限ヘイト値
 	constexpr float DEFAULT_REMOVE_TIME = 3.0f;	//初期忘却時間
 	constexpr float DEFAULT_LIMIT_TIME = 2.0f;	//初期上限時間
 }
@@ -18,7 +19,7 @@ HateComponent::HateComponent()
 	: debug_top_hate_id(NOT_TARGET_ID)
 	, debug_top_hate_value(DEFAULT_RATE)
 	, decay_rate(DEFAULT_RATE)
-	, limit_hate(DEFAULT_RATE)
+	, limit_hate(DEFAULT_LIMIT_HATE)
 	, remove_time(DEFAULT_REMOVE_TIME)
 	, reach_limit_time(DEFAULT_LIMIT_TIME)
 {
@@ -55,12 +56,12 @@ void HateComponent::Update(float elapsed_time)
 		return;
 	}
 
-	decay_rate = CalculateDecayRate(limit_hate, remove_time);
+	decay_rate = CalculateSecondRate(limit_hate, remove_time);
 
 	if (!HasTarget())
 	{
 		cached_top_hate_id = NOT_TARGET_ID;
-		debug_top_hate_value = 0.0f;
+		debug_top_hate_value = DEFAULT_RATE;
 		debug_top_hate_id = NOT_TARGET_ID;
 		return;
 	}
@@ -149,7 +150,7 @@ void HateComponent::SetupInspector(GuiInspector* inspector)
 }
 
 //ヘイト減少量の算出
-float HateComponent::CalculateDecayRate(float limit, float time)
+float HateComponent::CalculateSecondRate(float limit, float time)
 {
 	if (time <= MIN_TIME)return DEFAULT_DECAY_RATE;
 	return limit / time;
@@ -181,7 +182,7 @@ void HateComponent::AddCappedHate(uint32_t target_id, float elapsed_time)
 	//上限に達しているか確認
 	if (target_hate >= limit_hate)return;
 	//加算量を計算
-	float second_increase = CalculateDecayRate(limit_hate, reach_limit_time) + decay_rate;
+	float second_increase = CalculateSecondRate(limit_hate, reach_limit_time) + decay_rate;
 	float add_hate = second_increase * elapsed_time;
 	float hate = target_hate + add_hate;
 	//上限の小さい方を設定
