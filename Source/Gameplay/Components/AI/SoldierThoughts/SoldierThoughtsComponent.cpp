@@ -10,7 +10,7 @@
 
 namespace
 {
-	constexpr float DEFALUT_WIDTHDRAW_THRESHOLD = 0.2f;	//逃げる閾値の初期値
+	constexpr float DEFALUT_TURN_AWAY_RATOI = 0.2f;	//背を向けて逃げる閾値の初期値
 }
 
 //コンストラクタ
@@ -19,8 +19,8 @@ SoldierThoughtsComponent::SoldierThoughtsComponent()
 	SetComponentName(u8"兵士の思考");
 	thougths_map = {};
 	current_thougths = SoldierThougths::None;
-	widthdraw_thoughts = SoldierWithdrawThoughts::None;
-	widthdraw_threshold = DEFALUT_WIDTHDRAW_THRESHOLD;
+	withdraw_thoughts = SoldierWithdrawThoughts::None;
+	turn_away_ratoi = DEFALUT_TURN_AWAY_RATOI;
 }
 
 //デストラクタ
@@ -46,7 +46,26 @@ void SoldierThoughtsComponent::RenderGui()
 {
 	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DrawLinesFull))
 	{
-		ImGui::DragFloat(u8"逃げる閾値", &widthdraw_threshold);
+		constexpr float MIN_LIMIT = 0.0f;
+		constexpr float MAX_LIMIT = 1.0f;
+		ImGui::DragFloat(u8"逃げる閾値", &turn_away_ratoi, MIN_LIMIT, MAX_LIMIT);
+
+		ImGui::Text(u8"現在の逃げる思考:");
+		ImGui::SameLine();
+		switch (withdraw_thoughts)
+		{
+		case SoldierWithdrawThoughts::None:
+			ImGui::Text("None");
+			break;
+		case SoldierWithdrawThoughts::WaitAndSee:
+			ImGui::Text(u8"様子見");
+			break;
+		case SoldierWithdrawThoughts::Desperate:
+			ImGui::Text(u8"必死");
+			break;
+		default:
+			break;
+		}
 	}
 }
 
@@ -54,7 +73,7 @@ void SoldierThoughtsComponent::RenderGui()
 void SoldierThoughtsComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
-	serializer->RegisterVariable(u8"逃げる閾値", &widthdraw_threshold, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"逃げる閾値", &turn_away_ratoi, SerializeTarget::Detail);
 }
 
 //思考の枠組みの設定
@@ -138,23 +157,23 @@ void SoldierThoughtsComponent::SetupThoughts()
 				return;
 			}
 			current_thougths = found->second;
-
+			withdraw_thoughts = SoldierWithdrawThoughts::None;
 			if (current_thougths == SoldierThougths::Withdraw)
 			{
-				widthdraw_thoughts = WidthdrawThoughts();
+				withdraw_thoughts = DecideWithdrawThoughts();
 			}
 		}
 	);
 }
 
 //逃げる思考
-SoldierWithdrawThoughts SoldierThoughtsComponent::WidthdrawThoughts()
+SoldierWithdrawThoughts SoldierThoughtsComponent::DecideWithdrawThoughts()
 {
 	std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 	if (!situation)return SoldierWithdrawThoughts::None;
 	float helth_score = situation->CalculateHelthRatio();
 	SoldierWithdrawThoughts result_thoughts = SoldierWithdrawThoughts::None;
-	if (helth_score <= widthdraw_threshold)result_thoughts = SoldierWithdrawThoughts::Desperate;
+	if (helth_score < turn_away_ratoi)result_thoughts = SoldierWithdrawThoughts::Desperate;
 	else result_thoughts = SoldierWithdrawThoughts::WaitAndSee;
 	return result_thoughts;
 }
@@ -186,5 +205,5 @@ int SoldierThoughtsComponent::GetCurrentThougths() const
 //現在の逃げる思考を取得
 int SoldierThoughtsComponent::GetWithdrawThoughts() const
 {
-	return static_cast<int>(widthdraw_thoughts);
+	return static_cast<int>(withdraw_thoughts);
 }

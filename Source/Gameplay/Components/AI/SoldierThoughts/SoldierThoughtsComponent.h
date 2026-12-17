@@ -35,7 +35,7 @@ private:
 	void SetupThoughts();
 
 	//逃げる思考
-	SoldierWithdrawThoughts WidthdrawThoughts();
+	SoldierWithdrawThoughts DecideWithdrawThoughts();
 
 public:
 	//UtilityAIComponentの設定
@@ -61,7 +61,7 @@ private:
 private:
 	std::unordered_map<size_t, SoldierThougths> thougths_map;	//思考の辞書
 	SoldierThougths current_thougths;							//現在の思考
-	SoldierWithdrawThoughts widthdraw_thoughts;					//逃げる思考
-	float widthdraw_threshold;									//逃げる閾値
+	SoldierWithdrawThoughts withdraw_thoughts;					//逃げる思考
+	float turn_away_ratoi;										//背を向けて逃げる閾値
 };
 

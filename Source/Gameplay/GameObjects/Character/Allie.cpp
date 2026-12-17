@@ -99,7 +99,7 @@ void Allie::Update(float elapsed_time)
 			//UpdateChase(elapsed_time);
 			break;
 		case SoldierThougths::Withdraw:
-			UpdateWithdraw(elapsed_time);
+			//UpdateWithdraw(elapsed_time);
 			break;
 		default:
 			break;
