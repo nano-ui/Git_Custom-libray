@@ -440,7 +440,14 @@ void StateMachineComponent::LoadAnimationMap()
 	if (state_graph_simulator)
 	{
 		state_graph_simulator->SetupRuntimeGraph(runtime_nodes, runtime_links, layer_entry_nodes);
-		state_graph_simulator->SetCurreentNodeID(current_node_id);
+
+		//番号だけを書き換えると、シミュレーター側のアニメーション名が空のまま残る
+		//（UpdateSimulation の初回処理は「番号が未設定」のときしか動かないため）
+		//EnterNode を使い、アニメーション名・ループ・カテゴリもまとめて設定する
+		state_graph_simulator->EnterNode(current_node_id, current_blend_time);
+
+		//サブグラフの入口まで潜った結果を、コンポーネント側にも反映する
+		SyncFromStateGraph();
 	}
 
 	bt_nodes_map.clear();

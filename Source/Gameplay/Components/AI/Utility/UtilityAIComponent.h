@@ -10,7 +10,8 @@ class GuiInspector;
 class ShapeRenderer;
 struct ID3D11DeviceContext;
 
-constexpr size_t NO_ACTION_ID = 0;					//未選択ID
+constexpr size_t NO_ACTION_ID = 0;	//未選択ID
+constexpr float MIN_SCORE = 0.0f;	//最少スコア
 
 class UtilityAIComponent : public Component
 {

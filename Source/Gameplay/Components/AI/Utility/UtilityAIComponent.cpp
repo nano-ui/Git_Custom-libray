@@ -48,7 +48,7 @@ void UtilityAIComponent::Update(float elapsed_time)
 	else time_spent_thinking = utility_settings.evaluate_interval;
 
 	//状況の数値化
-	float highest_score = NO_ACTION_ID;
+	float highest_score = MIN_SCORE;
 	size_t highest_action_id = 0;
 	for (auto& [id, action] : utility_action_map)
 	{
@@ -87,11 +87,6 @@ void UtilityAIComponent::Update(float elapsed_time)
 
 	++evaluation_count;
 	//条件判定
-	if (highest_action_id == NO_ACTION_ID)
-	{
-		current_action_id = NO_ACTION_ID;
-		return;
-	}
 	bool is_changed = (current_action_id != highest_action_id);
 	current_action_id = highest_action_id;
 	if (select_action_function && (!utility_settings.notify_on_change_only || is_changed))select_action_function(current_action_id);
