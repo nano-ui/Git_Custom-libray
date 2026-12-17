@@ -36,12 +36,6 @@ public:
 	//タグの取得
 	GameObjectTag GetTargetTag()const { return target_tag; }
 
-	//ヘイト増加量の設定
-	void SetHatePerSecond(float rate) { hate_per_second = rate; }
-
-	//ヘイト増加量の取得
-	float GetHatePerSecond()const { return hate_per_second; }
-
 	//視界の持ち主の設定
 	void SetVisionSensor(const std::shared_ptr<VisionSensorComponent>& sensor) noexcept { vision_sensor = sensor; }
 
@@ -50,7 +44,6 @@ public:
 
 private:
 	GameObjectTag target_tag;							//検知対象のタグ
-	float hate_per_second;								//ヘイト増加量
 	std::weak_ptr<VisionSensorComponent> vision_sensor;	//持ち主の視界
 	std::weak_ptr<HateComponent> hate;					//持ち主のヘイト
 };

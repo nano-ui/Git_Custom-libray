@@ -22,7 +22,6 @@ PerceptionComponent::~PerceptionComponent() = default;
 //初期化処理
 void PerceptionComponent::Initialize()
 {
-	hate_per_second = 0.0f;
 	target_tag = GameObjectTag::None;
 }
 
@@ -72,12 +71,10 @@ void PerceptionComponent::Update(float elapsed_time)
 void PerceptionComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
-	serializer->RegisterVariable(u8"ヘイト増加量", &hate_per_second, SerializeTarget::Detail);
 }
 
 //GuiInspector専用のインスペクター項目登録
 void PerceptionComponent::SetupInspector(GuiInspector* inspector)
 {
 	Component::SetupInspector(inspector);
-	inspector->RegisterVariable(u8"ヘイト増加量", &hate_per_second, GetComponentName());
 }
