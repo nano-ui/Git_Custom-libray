@@ -77,6 +77,12 @@ private:
 	//対象から逃げる
 	void UpdateWithdraw(float elapsed_time);
 
+	//対象の位置を調べる
+	bool IsTargetLocation(DirectX::XMFLOAT3& position, float& distance, float limit_distance);
+
+	//移動処理
+	void UpdateMove(float elapsed_time, DirectX::XMFLOAT3 velocity);
+
 protected:
 	//デフォルトパスの取得
 	std::string GetDefaultModelPath()const override;
