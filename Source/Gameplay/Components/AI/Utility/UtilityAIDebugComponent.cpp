@@ -15,7 +15,6 @@ namespace
 	constexpr ImU32 WINNER_COLOR = IM_COL32(255, 210, 80, 255);		//選ばれている行動の見出し（金）
 	constexpr ImU32 DIM_COLOR = IM_COL32(150, 150, 150, 255);		//選ばれていない行動の見出し
 	constexpr float MARKER_ALPHA = 0.35f;							//履歴グラフの切り替わりの縦帯の濃さ
-	constexpr size_t NO_ACTION_ID = 0;								//「除く行動なし」を表すID（ユーティリティAIで未選択は0）
 	constexpr float NORMALIZED_MIN = 0.0f;							//条件の値の下限
 	constexpr float NORMALIZED_MAX = 1.0f;							//条件の値の上限
 	constexpr float BONUS_BASE = 1.0f;								//スコア式「(1 ＋ ボーナス)」の1

@@ -117,16 +117,12 @@ void SoldierThoughtsComponent::SetupThoughts()
 
 	utility_ai->RegisterCallback([this](size_t id)
 		{
+			if (id == NO_ACTION_ID)current_thougths = SoldierThougths::None;
 			std::shared_ptr<Blackboard> blackboard = blackboard_component.lock();
 			if (!blackboard)return;
 			auto found = thougths_map.find(id);
 			if (found == thougths_map.end())
 			{
-				if (found->second == SoldierThougths::None)
-				{
-					current_thougths = found->second;
-					return;
-				}
 				LOG_WARNING({ u8"ŒŸõ" }, u8"“o˜^‚³‚ê‚Ä‚¢‚È‚¢ID‚ªŒÄ‚Ño‚³‚ê‚Ü‚µ‚½(ID:%zu)", id);
 				return;
 			}

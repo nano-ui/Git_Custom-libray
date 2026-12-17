@@ -10,6 +10,8 @@ class GuiInspector;
 class ShapeRenderer;
 struct ID3D11DeviceContext;
 
+constexpr size_t NO_ACTION_ID = 0;					//「除く行動なし」を表すID（ユーティリティAIで未選択は0）
+
 class UtilityAIComponent : public Component
 {
 public:

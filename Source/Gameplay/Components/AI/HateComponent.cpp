@@ -28,7 +28,6 @@ void HateComponent::Initialize()
 	BS_PROFILE_FUNCTION();
 
 	Component::Initialize();
-	decay_rate = CalculateDecayRate(limit_hate, remove_time);
 	hate_table.clear();
 	cached_top_hate_id = NOT_TARGET_ID;
 	debug_top_hate_value = 0.0f;
@@ -55,6 +54,8 @@ void HateComponent::Update(float elapsed_time)
 		debug_top_hate_id = NOT_TARGET_ID;
 		return;
 	}
+
+	decay_rate = CalculateDecayRate(limit_hate, remove_time);
 
 	//ヘイト値の減少
 	float decay_amount = decay_rate * elapsed_time;
@@ -96,7 +97,7 @@ void HateComponent::RenderGui()
 
 	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DrawLinesFull))
 	{
-		ImGui::DragFloat(u8"減衰量", &decay_rate);
+		ImGui::Text(u8"減衰量:%.2f", decay_rate);
 		ImGui::DragFloat(u8"ヘイト上限", &limit_hate);
 		ImGui::DragFloat(u8"忘却時間", &remove_time);
 		ImGui::Text(u8"最大ヘイトID:%u", debug_top_hate_id);
@@ -125,7 +126,6 @@ void HateComponent::SetupSerialization(JsonSerializer* serializer)
 	BS_PROFILE_FUNCTION();
 
 	Component::SetupSerialization(serializer);
-	serializer->RegisterVariable(u8"減衰量", &decay_rate, SerializeTarget::Detail);
 	serializer->RegisterVariable(u8"ヘイト上限", &limit_hate, SerializeTarget::Detail);
 	serializer->RegisterVariable(u8"忘却時間", &remove_time, SerializeTarget::Detail);
 }

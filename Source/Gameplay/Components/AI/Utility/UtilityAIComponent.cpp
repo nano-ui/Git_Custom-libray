@@ -9,6 +9,7 @@
 #include <vector>
 #include <Engine\Core\MacroTracy.h>
 
+
 //コンストラクタ
 UtilityAIComponent::UtilityAIComponent()
 {
@@ -86,7 +87,7 @@ void UtilityAIComponent::Update(float elapsed_time)
 
 	++evaluation_count;
 	//条件判定
-	if (highest_action_id == 0)
+	if (highest_action_id <= 0)
 	{
 		return;
 	}
