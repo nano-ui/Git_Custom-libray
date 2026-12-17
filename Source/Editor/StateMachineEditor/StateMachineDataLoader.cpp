@@ -224,6 +224,13 @@ void StateMachineDataLoader::ParseRuntimeLink(
         out_link.blend_time = DEFAULT_RUNTIME_BLEND_TIME;
     }
 
+    //優先順位の復元（古いデータには無いので、無ければ初期値）
+    out_link.priority = DEFAULT_LINK_PRIORITY;
+    if (link_json.contains("Priority") && link_json["Priority"].is_number_integer())
+    {
+        out_link.priority = std::clamp(link_json["Priority"].get<int>(), MIN_LINK_PRIORITY, MAX_LINK_PRIORITY);
+    }
+
     //リンクに紐づく遷移条件リストの復元
     if (link_json.contains("Conditions") && link_json["Conditions"].is_array())
     {

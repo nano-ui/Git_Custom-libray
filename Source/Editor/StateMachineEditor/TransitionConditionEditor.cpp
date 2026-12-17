@@ -11,6 +11,22 @@
 #include <Windows.h>
 #include <winuser.h>
 
+namespace
+{
+	//指定した階層がビヘイビアツリーかどうか（優先順位はビヘイビアツリーだけで使う）
+	bool IsBehaviorTreeLayer(StateGraphDataManager* data_manager, uint32_t graph_id)
+	{
+		for (const GraphData& graph : data_manager->GetLayerDatas())
+		{
+			if (graph.id == graph_id)
+			{
+				return graph.layer_type == LayerType::BehaviorTree;
+			}
+		}
+		return false;
+	}
+}
+
 //コンストラクタ
 TransitionConditionEditor::TransitionConditionEditor() = default;
 
@@ -37,6 +53,18 @@ bool TransitionConditionEditor::DrawConditonSettings(
 	ImGui::DragFloat(u8"ブレンド時間", &target_link->blend_time, drag_spped, drag_min, drag_max);
 
 	bool is_changed = false;
+
+	//ビヘイビアツリーの階層だけ、優先順位を編集できるようにする
+	if (IsBehaviorTreeLayer(data_manager, grap_id))
+	{
+		if (ImGui::InputInt(u8"優先順位", &target_link->priority))
+		{
+			target_link->priority = std::clamp(target_link->priority, MIN_LINK_PRIORITY, MAX_LINK_PRIORITY);
+			is_changed = true;
+		}
+		ImGui::SameLine();
+		ImGui::TextDisabled(u8"(小さいほど先に試す)");
+	}
 
 	//遷移条件の新規追加ボタン処理
 	if (ImGui::Button(u8"遷移条件を追加"))

@@ -4,6 +4,8 @@
 #include "Gameplay\AI\WeightedNode.h"
 #include "Gameplay\Common\Blackboard.h"
 
+#include <algorithm>
+
 //ツリーを構築
 std::shared_ptr<BehaviorNode> BehaviorTreeBuilder::BuildTree(
 	const std::vector<SimulatorRuntimeNode>& runtime_nodes,
@@ -48,6 +50,19 @@ std::shared_ptr<BehaviorNode> BehaviorTreeBuilder::BuildTree(
 		}
 	}
 
+	//子ノードとリンクの組（優先順位で並べ替えるために使う）
+	struct ChildEntry
+	{
+		uint32_t child_id;					//子ノードID
+		const SimulatorRuntimeLink* link;	//親→子のリンク（見つからなければ nullptr）
+	};
+
+	//リンクの優先順位を取得（リンクが無い子は初期値として扱う）
+	auto get_priority = [](const SimulatorRuntimeLink* link) -> int
+		{
+			return link ? link->priority : DEFAULT_LINK_PRIORITY;
+		};
+
 	for (size_t n = 0; n < runtime_nodes.size(); n++)
 	{
 		const SimulatorRuntimeNode& parent_node = runtime_nodes[n];
@@ -57,28 +72,49 @@ std::shared_ptr<BehaviorNode> BehaviorTreeBuilder::BuildTree(
 			continue;
 		}
 
+		//子ごとのリンクを、構築時に1回だけ探しておく
 		std::vector<uint32_t> child_ids = GetChildNodeIds(runtime_nodes, runtime_links, parent_node.id);
+		std::vector<ChildEntry> children;
+		children.reserve(child_ids.size());
 		for (size_t c = 0; c < child_ids.size(); c++)
 		{
-			auto child_it = created_nodes.find(child_ids[c]);
+			children.push_back({ child_ids[c], FindLinkBetweenNodes(runtime_nodes, runtime_links, parent_node.id, child_ids[c]) });
+		}
+
+		//優先順位の小さい順に並べる
+		//stable_sort なので、同じ優先順位どうしはリンクの並び順のまま（既存データの動きは変わらない）
+		std::stable_sort(children.begin(), children.end(),
+			[&get_priority](const ChildEntry& a, const ChildEntry& b)
+			{
+				return get_priority(a.link) < get_priority(b.link);
+			});
+
+		for (size_t c = 0; c < children.size(); c++)
+		{
+			auto child_it = created_nodes.find(children[c].child_id);
 			if (child_it == created_nodes.end())
 			{
 				continue;
 			}
-			const SimulatorRuntimeNode* child_graph_node = FindGraphNode(runtime_nodes, child_ids[c]);
+			const SimulatorRuntimeNode* child_graph_node = FindGraphNode(runtime_nodes, children[c].child_id);
 			int weight = (child_graph_node && child_graph_node->behavior_data.weight > 0) ? child_graph_node->behavior_data.weight : 1;
 
-			const uint32_t current_parent_id = parent_node.id;
-			const uint32_t current_child_id = child_ids[c];
+			//条件は「そのリンクの条件だけ」をコピーして持たせる
+			//（以前はノード・リンクの配列全体をコピーし、判定のたびにリンクを探していた）
+			std::vector<TransitionCondition> conditions;
+			if (children[c].link)
+			{
+				conditions = children[c].link->conditions;
+			}
 
-			child_it->second->SetCondition([this, runtime_nodes, runtime_links, current_parent_id, current_child_id]() -> bool
+			child_it->second->SetCondition([this, conditions = std::move(conditions)]() -> bool
 				{
-					const SimulatorRuntimeLink* current_link = this->FindLinkBetweenNodes(runtime_nodes, runtime_links, current_parent_id, current_child_id);
-					if (!current_link || current_link->conditions.empty())
+					//条件の無いリンクは常に通す
+					if (conditions.empty())
 					{
 						return true;
 					}
-					return this->EvaluateConditions(current_link->conditions, this->active_blackboard);
+					return this->EvaluateConditions(conditions, this->active_blackboard);
 				});
 
 			auto selector = std::dynamic_pointer_cast<SelectorNode>(parent_it->second);

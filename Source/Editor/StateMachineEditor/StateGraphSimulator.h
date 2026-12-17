@@ -22,6 +22,7 @@ struct SimulatorRuntimeLink
 	uint32_t start_pin_id;	//開始ピンID
 	uint32_t end_pin_id;	//終了ピンID
 	float blend_time = DEFAULT_RUNTIME_BLEND_TIME;	//ブレンド時間
+	int priority = DEFAULT_LINK_PRIORITY;			//優先順位（ビヘイビアツリー用・小さいほど先）
 	std::vector<TransitionCondition> conditions;	//遷移条件配列
 };
 

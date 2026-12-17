@@ -12,6 +12,11 @@
 
 constexpr float DEFAULT_BLEND_TIME = 0.2f;	//初期時のブレンド時間
 
+//ビヘイビアツリーのリンクの優先順位（小さいほど先に試す）
+constexpr int DEFAULT_LINK_PRIORITY = 0;	//初期値（古いデータもこの値として読む）
+constexpr int MIN_LINK_PRIORITY = 0;		//最小値
+constexpr int MAX_LINK_PRIORITY = 99;		//最大値
+
 //キャラクターのアクションカテゴリー
 enum class ActionCategory
 {
@@ -69,6 +74,7 @@ struct GraphLink
 	uint32_t start_pin_id;									//接続元の出力ピンID
 	uint32_t end_pin_id;									//接続先の入力ピンID
 	float blend_time = DEFAULT_BLEND_TIME;					//ブレンド時間
+	int priority = DEFAULT_LINK_PRIORITY;					//優先順位（ビヘイビアツリー用・小さいほど先）
 	std::vector<TransitionCondition> conditions;			//遷移条件リスト
 };
 

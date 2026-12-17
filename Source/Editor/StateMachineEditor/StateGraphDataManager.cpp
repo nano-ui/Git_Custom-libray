@@ -3,6 +3,7 @@
 #include <cstdio>
 #include <fstream>
 #include <iomanip>
+#include <algorithm>
 
 //コンストラクタ
 StateGraphDataManager::StateGraphDataManager()
@@ -90,6 +91,7 @@ void StateGraphDataManager::SaveToFile(const std::string& file_path)
 			link_json["StartPinID"] = link.start_pin_id;
 			link_json["EndPinID"] = link.end_pin_id;
 			link_json["BlendTime"] = link.blend_time;
+			link_json["Priority"] = link.priority;	//優先順位
 
 			nlohmann::json conds_array = nlohmann::json::array();
 			for (const auto& cond : link.conditions)
@@ -291,6 +293,13 @@ bool StateGraphDataManager::LoadFromFile(const std::string& file_path)
 				{
 					printf("Warning: LoadFromFile - リンクID %u のブレンド時間が負の値(%.2f)のため、0.0fに補正しました。\n", link.id, link.blend_time);
 					link.blend_time = min_blend_time;
+				}
+				//優先順位の復元（古いデータには無いので、無ければ初期値）
+				link.priority = DEFAULT_LINK_PRIORITY;
+				if (link_json.contains("Priority") && link_json["Priority"].is_number_integer())
+				{
+					//範囲外の値が書かれていても壊れないように丸める
+					link.priority = std::clamp(link_json["Priority"].get<int>(), MIN_LINK_PRIORITY, MAX_LINK_PRIORITY);
 				}
 			}
 			else
@@ -1082,6 +1091,7 @@ void StateGraphDataManager::AddSubGrapNode(uint32_t graph_id, float click_x, flo
 			if (copied_link.start_pin_id != invalid_id && copied_link.end_pin_id != invalid_id)
 			{
 				copied_link.blend_time = src_link.blend_time;
+				copied_link.priority = src_link.priority;	//優先順位も引き継ぐ
 				copied_link.conditions = src_link.conditions;
 				copied_links.push_back(copied_link);
 			}
