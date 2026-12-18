@@ -12,7 +12,7 @@ private:
 	struct ColliderHitEntry
 	{
 		const Collider* collider;		//当たり判定
-		std::vector<uint32_t> hit_list;	//触れたリスト
+		std::vector<uint32_t> hit_ids;	//触れたリスト
 
 		ColliderHitEntry()
 		{
@@ -28,7 +28,7 @@ public:
 	~AttackHitRegistry();
 
 	//登録できるか試す
-	bool TryRegister(const Collider* collider, uint32_t entry);
+	bool TryRegister(const Collider* collider, uint32_t hit_id);
 
 	//クリア
 	void Clear(const Collider* collider);
@@ -41,7 +41,7 @@ private:
 	ColliderHitEntry* FindCollider(const Collider* collider);
 
 private:
-	std::vector<ColliderHitEntry > entries;	//当たり判定の触れたリスト
+	std::vector<ColliderHitEntry> entries;	//当たり判定の触れたリスト
 
 };
 

@@ -41,7 +41,7 @@ public:
 	void SetAttackPower(float power) { attack_power = power; }
 
 private:
-	std::unique_ptr<AttackHitRegistry> attack_hit_register;	//ÚG‚µ‚½UŒ‚‚Ì“o˜^
+	std::unique_ptr<AttackHitRegistry> attack_hit_registry;	//ÚG‚µ‚½UŒ‚‚Ì“o˜^
 
 private:
 	float attack_power;						//UŒ‚—Í

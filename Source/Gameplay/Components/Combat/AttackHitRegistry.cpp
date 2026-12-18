@@ -1,5 +1,8 @@
 #include "AttackHitRegistry.h"
 
+#include <algorithm>
+#include <utility>
+
 //コンストラクタ
 AttackHitRegistry::AttackHitRegistry() = default;
 
@@ -7,7 +10,7 @@ AttackHitRegistry::AttackHitRegistry() = default;
 AttackHitRegistry::~AttackHitRegistry() = default;
 
 //登録できるか試す
-bool AttackHitRegistry::TryRegister(const Collider* collider, uint32_t entry)
+bool AttackHitRegistry::TryRegister(const Collider* collider, uint32_t hit_id)
 {
 	//検索
 	ColliderHitEntry* found_collider_hit_entry = FindCollider(collider);
@@ -20,12 +23,12 @@ bool AttackHitRegistry::TryRegister(const Collider* collider, uint32_t entry)
 	}
 	//IDの検索
 	auto id_found = std::find(
-		found_collider_hit_entry->hit_list.begin(),
-		found_collider_hit_entry->hit_list.end(),
-		entry);
-	if (id_found == found_collider_hit_entry->hit_list.end())
+		found_collider_hit_entry->hit_ids.begin(),
+		found_collider_hit_entry->hit_ids.end(),
+		hit_id);
+	if (id_found == found_collider_hit_entry->hit_ids.end())
 	{
-		found_collider_hit_entry->hit_list.push_back(entry);
+		found_collider_hit_entry->hit_ids.push_back(hit_id);
 		return true;
 	}
 	return false;
@@ -36,7 +39,7 @@ void AttackHitRegistry::Clear(const Collider* collider)
 {
 	ColliderHitEntry* hit_list = FindCollider(collider);
 	if (!hit_list)return;
-	hit_list->hit_list.clear();
+	hit_list->hit_ids.clear();
 }
 
 //すべてクリア

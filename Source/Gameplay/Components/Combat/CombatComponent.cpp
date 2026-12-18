@@ -9,7 +9,7 @@ CombatComponent::CombatComponent()
 {
 	SetComponentName(u8"戦闘");
 	Initialize();
-	attack_hit_register = std::make_unique<AttackHitRegistry>();
+	attack_hit_registry = std::make_unique<AttackHitRegistry>();
 }
 
 //デストラクタ
