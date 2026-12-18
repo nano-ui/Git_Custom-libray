@@ -381,7 +381,7 @@ void Character::Move(float elapsed_time, float vx, float vz)
 	if (state_machine_component->GetCurrentActionCategory() != ActionCategory::Attack)
 	{
 		movement_component->Move(vx, vz);
-		
+		return;
 	}
 	constexpr float STOP_VECTOR = 0.0f;
 	movement_component->Move(STOP_VECTOR, STOP_VECTOR);

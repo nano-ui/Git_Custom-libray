@@ -287,14 +287,15 @@ void Allie::UpdateChase(float elapsed_time)
 		UpdateMove(elapsed_time, STOP_DIRECTION, STOP_DIRECTION);
 		return;
 	}
+	//移動速度を算出
+	move_velocity = linear_move->UpdateLiner(my_position, target_position, movement_component->GetMaxSpeed());
 	float limit_distance_sq = stop_distance * stop_distance;
 	if (distance_sq <= limit_distance_sq)
 	{
-		UpdateMove(elapsed_time, STOP_DIRECTION, STOP_DIRECTION);
+
+		UpdateMove(elapsed_time, STOP_DIRECTION, move_velocity);
 		return;
 	}
-	//移動速度を算出
-	move_velocity = linear_move->UpdateLiner(my_position, target_position, movement_component->GetMaxSpeed());
 
 	//移動処理
 	UpdateMove(elapsed_time, move_velocity, move_velocity);
