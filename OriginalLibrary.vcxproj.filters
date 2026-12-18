@@ -597,6 +597,9 @@
     <ClCompile Include="Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent.cpp">
       <Filter>Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Gameplay\Components\Combat\AttackHitRegistry.cpp">
+      <Filter>Source\Gameplay\Components\Combat\AttackHitRegistry</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1183,6 +1186,9 @@
     </ClInclude>
     <ClInclude Include="Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent.h">
       <Filter>Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Gameplay\Components\Combat\AttackHitRegistry.h">
+      <Filter>Source\Gameplay\Components\Combat\AttackHitRegistry</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1934,6 +1940,9 @@
     </Filter>
     <Filter Include="Source\Gameplay\Components\AI\Utility\UtilityAIDebugComponent">
       <UniqueIdentifier>{7c5961c2-033c-4de2-9cfa-fbedc7636ae2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\Combat\AttackHitRegistry">
+      <UniqueIdentifier>{f68b8d6b-e9de-45c4-93ff-b2ee37139a09}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

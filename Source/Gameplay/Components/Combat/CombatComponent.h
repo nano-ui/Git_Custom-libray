@@ -3,11 +3,10 @@
 
 #include <vector>
 #include <cstdint>
+#include <memory>
 
 class JsonSerializer;
-class HitList;
-
-struct Collider;
+class AttackHitRegistry;
 
 class CombatComponent :public Component
 {
@@ -42,46 +41,10 @@ public:
 	void SetAttackPower(float power) { attack_power = power; }
 
 private:
+	std::unique_ptr<AttackHitRegistry> attack_hit_register;	//接触した攻撃の登録
+
+private:
 	float attack_power;						//攻撃力
 	std::vector<uint32_t> current_hit_ids;	//今回の接触IDリスト
 	std::vector<uint32_t> previous_hit_ids;	//前回の接触IDリスト
-};
-
-class HitList
-{
-public:
-	//当たり判定の触れたリスト
-	struct ColliderHitList
-	{
-		const Collider* collider;		//当たり判定
-		std::vector<uint32_t> hit_list;	//触れたリスト
-
-		ColliderHitList()
-		{
-			collider = nullptr;
-		}
-	};
-
-public:
-	//コンストラクタ
-	HitList();
-
-	//デストラクタ
-	~HitList();
-
-	//登録できるか試す
-	bool TryRegister(const Collider* collider, uint32_t hit_id);
-
-	//クリア
-	void Clear(const Collider* collider);
-
-	//すべてクリア
-	void ClearAll();
-
-private:
-	//キーで要素を探す
-	ColliderHitList* FindCollider(const Collider* collider);
-
-private:
-	std::vector<ColliderHitList> collider_hit_list;	//当たり判定の触れたリスト
 };

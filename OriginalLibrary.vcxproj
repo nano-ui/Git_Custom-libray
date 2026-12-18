@@ -348,6 +348,7 @@
     <ClCompile Include="Source\Gameplay\Components\Collision\BoneCapsuleColliderComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Collision\CapsuleColliderComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Collision\ColliderComponent.cpp" />
+    <ClCompile Include="Source\Gameplay\Components\Combat\AttackHitRegistry.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Combat\CombatComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Editor\AttachmentColliderComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Editor\StateMachineComponent.cpp" />
@@ -539,6 +540,7 @@
     <ClInclude Include="Source\Gameplay\Components\Collision\BoneCapsuleColliderComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Collision\CapsuleColliderComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Collision\ColliderComponent.h" />
+    <ClInclude Include="Source\Gameplay\Components\Combat\AttackHitRegistry.h" />
     <ClInclude Include="Source\Gameplay\Components\Combat\CombatComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Editor\AttachmentColliderComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Editor\StateMachineComponent.h" />
