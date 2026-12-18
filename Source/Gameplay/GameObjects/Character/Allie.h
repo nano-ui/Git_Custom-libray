@@ -78,7 +78,7 @@ private:
 	void UpdateWithdraw(float elapsed_time);
 
 	//‘ÎÛ‚ÌˆÊ’u‚ğ’²‚×‚é
-	bool IsTargetLocation(DirectX::XMFLOAT3& position, float& distance, float limit_distance);
+	bool TryGetTargetLocation(DirectX::XMFLOAT3& position, float& distance_sq);
 
 	//ˆÚ“®ˆ—
 	void UpdateMove(float elapsed_time, DirectX::XMFLOAT3 velocity);

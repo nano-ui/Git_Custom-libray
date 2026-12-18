@@ -23,6 +23,12 @@ static AutoRegister<Allie> auto_register_class("Allie");
 static constexpr uint32_t DUMMY_BLACKBOARD_KEY = 0;
 static constexpr float DEFAULT_STOP_DISTANCE = 1.5f;
 
+namespace
+{
+	constexpr float STOP_VELOCITY = 0.0f;
+	constexpr float EPSILON_DISTANCE_SQ = 1.0E-4F;
+}
+
 //コンストラクタ
 Allie::Allie()
 {
@@ -271,7 +277,6 @@ void Allie::MoveTarget(float elapsed_time)
 //ヘイト対象に向かって移動
 void Allie::UpdateChase(float elapsed_time)
 {
-	constexpr float EPSILON_DISTANCE_SQ = 0.0001f;
 	target_transform = target_selector->GetTransformComponent();
 	DirectX::XMFLOAT3 move_velocity = { 0.0f,0.0f,0.0f };
 	if (!target_transform.lock())return;
@@ -315,28 +320,35 @@ void Allie::UpdateChase(float elapsed_time)
 //対象から逃げる
 void Allie::UpdateWithdraw(float elapsed_time)
 {
-	std::shared_ptr<TransformComponent> my_transform = target_selector->GetTransformComponent();
+	DirectX::XMFLOAT3 my_position = transform_component->GetPosition();
 	DirectX::XMFLOAT3 move_velocity = { 0.0f,0.0f,0.0f };
-	if (!target_transform.lock())return;
 	DirectX::XMFLOAT3 target_position = { 0.0f,0.0f,0.0f };
-	float distance = 0.0f;
-	float limit_distance = 20.0f;
-	if (!IsTargetLocation(target_position, distance, limit_distance))
+	float distance_sq = 0.0f;
+	if (!TryGetTargetLocation(target_position, distance_sq))
 	{
-		constexpr float MIN_VELOCITY = 0.0f;
-		Character::Move(elapsed_time, MIN_VELOCITY, MIN_VELOCITY);
+		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
 		return;
 	}
-	DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
+	float limit_distance = 20.0f;
+	float limit_distance_sq = limit_distance * limit_distance;
+	if (distance_sq >= limit_distance_sq)
+	{
+		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
+		return;
+	}
 	//移動速度を算出
 	move_velocity = linear_move->UpdateLiner(my_position, target_position, movement_component->GetMaxSpeed());
+	constexpr float REVERSE = -1.0f;
+	move_velocity.x *= REVERSE;
+	move_velocity.y *= REVERSE;
+	move_velocity.z *= REVERSE;
 	
 	//移動処理
 	UpdateMove(elapsed_time, move_velocity);
 }
 
 //対象の位置を調べる
-bool Allie::IsTargetLocation(DirectX::XMFLOAT3& position, float& distance, float limit_distance)
+bool Allie::TryGetTargetLocation(DirectX::XMFLOAT3& position, float& distance_sq)
 {
 	//ガード処理
 	std::shared_ptr<TransformComponent> target_transform = target_selector->GetTransformComponent();
@@ -344,16 +356,14 @@ bool Allie::IsTargetLocation(DirectX::XMFLOAT3& position, float& distance, float
 	//座標の取得
 	DirectX::XMFLOAT3 my_position = transform_component->GetPosition();
 	position = target_transform->GetPosition();
+	my_position.y = position.y;
 	//距離の算出
 	DirectX::XMVECTOR my_vec = DirectX::XMLoadFloat3(&my_position);
 	DirectX::XMVECTOR target_vec = DirectX::XMLoadFloat3(&position);
 	DirectX::XMVECTOR distance_vec = DirectX::XMVectorSubtract(target_vec, my_vec);
 	//長さの算出
 	distance_vec = DirectX::XMVector3LengthSq(distance_vec);
-	DirectX::XMStoreFloat(&distance, distance_vec);
-	//長さの確認
-	float limit_distance_sq = limit_distance * limit_distance;
-	if (distance <= limit_distance_sq)return false;
+	DirectX::XMStoreFloat(&distance_sq, distance_vec);
 	return true;
 }
 
@@ -362,6 +372,12 @@ void Allie::UpdateMove(float elapsed_time, DirectX::XMFLOAT3 velocity)
 {
 	//長さの算出
 	float length = std::sqrtf((velocity.x * velocity.x) + (velocity.z * velocity.z));
+	//長さのガード処理
+	if (length <= EPSILON_DISTANCE_SQ)
+	{
+		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
+		return;
+	}
 	//方向の正規化
 	float direction_x = velocity.x / length;
 	float direction_z = velocity.z / length;

@@ -70,7 +70,6 @@ void Enemy::Update(float elapsed_time)
 	BS_PROFILE_FUNCTION();
 	if (is_play)
 	{
-		//target_selector->Update(elapsed_time);
 		UpdateChase(elapsed_time);
 	}
 	Character::Update(elapsed_time);
