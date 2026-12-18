@@ -27,6 +27,7 @@ namespace
 {
 	constexpr float STOP_VELOCITY = 0.0f;
 	constexpr float EPSILON_DISTANCE = 1.0E-4F;
+	constexpr DirectX::XMFLOAT3 STOP_DIRECTION = { 0.0f,0.0f,0.0f };
 }
 
 //コンストラクタ
@@ -283,13 +284,13 @@ void Allie::UpdateChase(float elapsed_time)
 	float distance_sq = 0.0f;
 	if (!TryGetTargetLocation(target_position, distance_sq))
 	{
-		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
+		UpdateMove(elapsed_time, STOP_DIRECTION, STOP_DIRECTION);
 		return;
 	}
 	float limit_distance_sq = stop_distance * stop_distance;
 	if (distance_sq <= limit_distance_sq)
 	{
-		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
+		UpdateMove(elapsed_time, STOP_DIRECTION, STOP_DIRECTION);
 		return;
 	}
 	//移動速度を算出

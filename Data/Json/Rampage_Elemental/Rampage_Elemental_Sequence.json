@@ -6,7 +6,7 @@
                 {
                     "collider_name": "攻撃判定_右腕",
                     "end_time": 0.5,
-                    "start_time": 0.30000001192092896
+                    "start_time": 0.20000000298023224
                 }
             ],
             "effective_duration": 1.0,
@@ -104,13 +104,28 @@
                 }
             ]
         },
+        "Attack_GroundSmash_Start": {
+            "animation_duration": 0.8333332538604736,
+            "collider_tracks": [],
+            "effective_duration": 0.8333332538604736,
+            "keyframes": [
+                {
+                    "sequencer_time": 0.0,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "sequencer_time": 0.8333332538604736,
+                    "speed_multiplier": 1.0
+                }
+            ]
+        },
         "Attack_Melee_A": {
             "animation_duration": 0.966666579246521,
             "collider_tracks": [
                 {
                     "collider_name": "攻撃判定_左腕",
                     "end_time": 0.5,
-                    "start_time": 0.33000001311302185
+                    "start_time": 0.30000001192092896
                 }
             ],
             "effective_duration": 0.966666579246521,
@@ -150,9 +165,9 @@
             "animation_duration": 0.966666579246521,
             "collider_tracks": [
                 {
-                    "collider_name": "攻撃判定_右腕",
+                    "collider_name": "攻撃判定_左腕",
                     "end_time": 0.5,
-                    "start_time": 0.33000001311302185
+                    "start_time": 0.30000001192092896
                 }
             ],
             "effective_duration": 0.966666579246521,
@@ -195,18 +210,7 @@
         },
         "Attack_RipNToss_Rip": {
             "animation_duration": 1.1333332061767578,
-            "collider_tracks": [
-                {
-                    "collider_name": "攻撃判定_右腕",
-                    "end_time": 0.30000001192092896,
-                    "start_time": 0.15000000596046448
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.550000011920929,
-                    "start_time": 0.4000000059604645
-                }
-            ],
+            "collider_tracks": [],
             "effective_duration": 1.1333332061767578,
             "keyframes": [
                 {
@@ -226,11 +230,6 @@
                     "collider_name": "攻撃判定_右腕",
                     "end_time": 0.30000001192092896,
                     "start_time": 0.15000000596046448
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.550000011920929,
-                    "start_time": 0.4000000059604645
                 }
             ],
             "effective_duration": 0.8666666746139526,
@@ -248,6 +247,11 @@
         "Attack_SelectScreenSkeleton_Sequence": {
             "animation_duration": 14.300000190734863,
             "collider_tracks": [
+                {
+                    "collider_name": "攻撃判定_左腕",
+                    "end_time": 0.5,
+                    "start_time": 0.30000001192092896
+                },
                 {
                     "collider_name": "攻撃判定_右腕",
                     "end_time": 0.5,
@@ -323,648 +327,7 @@
         },
         "Idle": {
             "animation_duration": 7.666666030883789,
-            "collider_tracks": [
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                },
-                {
-                    "collider_name": "攻撃判定_左腕",
-                    "end_time": 0.5,
-                    "start_time": 0.33000001311302185
-                }
-            ],
+            "collider_tracks": [],
             "effective_duration": 7.666666030883789,
             "keyframes": [
                 {
@@ -973,6 +336,36 @@
                 },
                 {
                     "sequencer_time": 7.666666030883789,
+                    "speed_multiplier": 1.0
+                }
+            ]
+        },
+        "Move_Back_Loop": {
+            "animation_duration": 0.5333333611488342,
+            "collider_tracks": [],
+            "effective_duration": 0.5333333611488342,
+            "keyframes": [
+                {
+                    "sequencer_time": 0.0,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "sequencer_time": 0.5333333611488342,
+                    "speed_multiplier": 1.0
+                }
+            ]
+        },
+        "Move_Back_Start": {
+            "animation_duration": 2.0,
+            "collider_tracks": [],
+            "effective_duration": 2.0,
+            "keyframes": [
+                {
+                    "sequencer_time": 0.0,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "sequencer_time": 2.0,
                     "speed_multiplier": 1.0
                 }
             ]
@@ -1007,6 +400,21 @@
                 }
             ]
         },
+        "Move_Front_Stop": {
+            "animation_duration": 3.6666667461395264,
+            "collider_tracks": [],
+            "effective_duration": 3.6666667461395264,
+            "keyframes": [
+                {
+                    "sequencer_time": 0.0,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "sequencer_time": 3.6666667461395264,
+                    "speed_multiplier": 1.0
+                }
+            ]
+        },
         "Move_Left_Loop": {
             "animation_duration": 0.5333333611488342,
             "collider_tracks": [],
@@ -1037,6 +445,21 @@
                 }
             ]
         },
+        "Move_Left_Stop": {
+            "animation_duration": 3.3333330154418945,
+            "collider_tracks": [],
+            "effective_duration": 3.3333330154418945,
+            "keyframes": [
+                {
+                    "sequencer_time": 0.0,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "sequencer_time": 3.3333330154418945,
+                    "speed_multiplier": 1.0
+                }
+            ]
+        },
         "Move_Right_Loop": {
             "animation_duration": 0.5333333611488342,
             "collider_tracks": [],
@@ -1048,6 +471,21 @@
                 },
                 {
                     "sequencer_time": 0.5333333611488342,
+                    "speed_multiplier": 1.0
+                }
+            ]
+        },
+        "Move_Right_Start": {
+            "animation_duration": 2.0,
+            "collider_tracks": [],
+            "effective_duration": 2.0,
+            "keyframes": [
+                {
+                    "sequencer_time": 0.0,
+                    "speed_multiplier": 1.0
+                },
+                {
+                    "sequencer_time": 2.0,
                     "speed_multiplier": 1.0
                 }
             ]

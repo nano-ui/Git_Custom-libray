@@ -381,18 +381,17 @@ void Character::Move(float elapsed_time, float vx, float vz)
 	if (state_machine_component->GetCurrentActionCategory() != ActionCategory::Attack)
 	{
 		movement_component->Move(vx, vz);
+		
 	}
+	constexpr float STOP_VECTOR = 0.0f;
+	movement_component->Move(STOP_VECTOR, STOP_VECTOR);
 }
 
 //ù‰ñˆ—
 void Character::Tuen(float elapsed_time, float vx, float vz)
 {
 	BS_PROFILE_FUNCTION();
-
-	if (state_machine_component->GetCurrentActionCategory() != ActionCategory::Attack)
-	{
-		movement_component->Turn(elapsed_time, vx, vz);
-	}
+	movement_component->Turn(elapsed_time, vx, vz);
 }
 
 //ƒWƒƒƒ“ƒvˆ—
