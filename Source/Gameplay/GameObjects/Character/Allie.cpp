@@ -292,7 +292,6 @@ void Allie::UpdateChase(float elapsed_time)
 	float limit_distance_sq = stop_distance * stop_distance;
 	if (distance_sq <= limit_distance_sq)
 	{
-
 		UpdateMove(elapsed_time, STOP_DIRECTION, move_velocity);
 		return;
 	}

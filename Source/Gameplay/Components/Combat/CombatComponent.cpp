@@ -55,3 +55,32 @@ bool CombatComponent::TryRegisterHit(uint32_t attack_id)
 	if (previous_found == previous_hit_ids.end())return true;
 	return false;
 }
+
+//コンストラクタ
+HitList::HitList()
+{
+	collider_hit_list = {};
+}
+
+//デストラクタ
+HitList::~HitList() = default;
+
+//登録できるか試す
+bool HitList::TryRegister(const Collider* collider, uint32_t hit_id)
+{
+
+
+	return false;
+}
+
+//クリア
+void HitList::Clear(const Collider* collider)
+{
+
+}
+
+//すべてクリア
+void HitList::AllClear()
+{
+	collider_hit_list.clear();
+}

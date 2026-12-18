@@ -5,6 +5,9 @@
 #include <cstdint>
 
 class JsonSerializer;
+class HitList;
+
+struct Collider;
 
 class CombatComponent :public Component
 {
@@ -44,3 +47,24 @@ private:
 	std::vector<uint32_t> previous_hit_ids;	//前回の接触IDリスト
 };
 
+class HitList
+{
+public:
+	//コンストラクタ
+	HitList();
+
+	//デストラクタ
+	~HitList();
+
+	//登録できるか試す
+	bool TryRegister(const Collider* collider, uint32_t hit_id);
+
+	//クリア
+	void Clear(const Collider* collider);
+
+	//すべてクリア
+	void AllClear();
+
+private:
+	std::vector<const Collider*, uint32_t> collider_hit_list;	//当たり判定の触れたリスト
+};
