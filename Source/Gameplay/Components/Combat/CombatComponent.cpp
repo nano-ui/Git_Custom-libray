@@ -1,5 +1,6 @@
 #include "CombatComponent.h"
 #include "Serialization\JsonSerializer.h"
+#include "Engine\Core\Log\Log.h"
 #include <imgui.h>
 #include <algorithm>
 
@@ -57,10 +58,7 @@ bool CombatComponent::TryRegisterHit(uint32_t attack_id)
 }
 
 //コンストラクタ
-HitList::HitList()
-{
-	collider_hit_list = {};
-}
+HitList::HitList() = default;
 
 //デストラクタ
 HitList::~HitList() = default;
@@ -68,19 +66,54 @@ HitList::~HitList() = default;
 //登録できるか試す
 bool HitList::TryRegister(const Collider* collider, uint32_t hit_id)
 {
-
-
+	//検索
+	auto found = std::find_if(collider_hit_list.begin(), collider_hit_list.end(),
+		[collider](const ColliderHitList& entry)
+		{
+			return entry.collider == collider;
+		}
+	);
+	if (found == collider_hit_list.end())
+	{
+		ColliderHitList new_hit_list = {};
+		new_hit_list.collider = collider;
+		new_hit_list.hit_list = {};
+		collider_hit_list.push_back(new_hit_list);
+	}
+	//IDの検索
+	auto id_found = std::find(
+		collider_hit_list.begin()->hit_list.begin(),
+		collider_hit_list.end()->hit_list.end(),
+		hit_id);
+	if (id_found == collider_hit_list.end()->hit_list.end())
+	{
+		collider_hit_list.back().hit_list.push_back(hit_id);
+		return true;
+	}
 	return false;
 }
 
 //クリア
 void HitList::Clear(const Collider* collider)
 {
-
+	//検索
+	auto found = std::find_if(collider_hit_list.begin(), collider_hit_list.end(),
+		[collider](const ColliderHitList& entry)
+		{
+			return entry.collider == collider;
+		}
+	);
+	if (found == collider_hit_list.end())
+	{
+		LOG_WARNING({ u8"検索" }, u8"登録してない判定を探しています");
+		return;
+	}
+	found->collider = nullptr;
+	found->hit_list.clear();
 }
 
 //すべてクリア
-void HitList::AllClear()
+void HitList::ClearAll()
 {
 	collider_hit_list.clear();
 }

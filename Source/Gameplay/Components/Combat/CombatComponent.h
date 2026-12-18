@@ -49,6 +49,14 @@ private:
 
 class HitList
 {
+private:
+	//当たり判定の触れたリスト
+	struct ColliderHitList
+	{
+		const Collider* collider;		//当たり判定
+		std::vector<uint32_t> hit_list;	//触れたリスト
+	};
+
 public:
 	//コンストラクタ
 	HitList();
@@ -63,8 +71,8 @@ public:
 	void Clear(const Collider* collider);
 
 	//すべてクリア
-	void AllClear();
+	void ClearAll();
 
 private:
-	std::vector<const Collider*, uint32_t> collider_hit_list;	//当たり判定の触れたリスト
+	std::vector<ColliderHitList> collider_hit_list;	//当たり判定の触れたリスト
 };
