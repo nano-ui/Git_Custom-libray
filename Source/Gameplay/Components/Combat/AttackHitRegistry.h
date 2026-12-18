@@ -42,6 +42,4 @@ private:
 
 private:
 	std::vector<ColliderHitEntry> entries;	//“–‚½‚è”»’è‚ÌG‚ê‚½ƒŠƒXƒg
-
 };
-

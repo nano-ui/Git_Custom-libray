@@ -1,5 +1,4 @@
 #include "CombatComponent.h"
-#include "Gameplay\Components\Combat\AttackHitRegistry.h"
 #include "Serialization\JsonSerializer.h"
 #include <imgui.h>
 #include <algorithm>
@@ -9,7 +8,7 @@ CombatComponent::CombatComponent()
 {
 	SetComponentName(u8"戦闘");
 	Initialize();
-	attack_hit_registry = std::make_unique<AttackHitRegistry>();
+	attack_hit_registry = std::shared_ptr<AttackHitRegistry>();
 }
 
 //デストラクタ
@@ -24,8 +23,7 @@ void CombatComponent::Initialize()
 //更新処理
 void CombatComponent::Update(float elapsed_time)
 {
-	previous_hit_ids = std::move(current_hit_ids);
-	current_hit_ids.clear();
+
 }
 
 //Gui描画
@@ -44,16 +42,8 @@ void CombatComponent::SetupSerialization(JsonSerializer* serializer)
 	serializer->RegisterVariable(u8"攻撃力", &attack_power, SerializeTarget::Detail);
 }
 
-//登録済みの判定か確認
-bool CombatComponent::TryRegisterHit(uint32_t attack_id)
+//AttackHitRegistryの取得
+std::shared_ptr<AttackHitRegistry> CombatComponent::GetAttackHitRegistry()
 {
-	const auto current_found = std::find(current_hit_ids.begin(), current_hit_ids.end(), attack_id);
-	if (current_found != current_hit_ids.end())
-	{
-		return false;
-	}
-	current_hit_ids.push_back(attack_id);
-	const auto previous_found = std::find(previous_hit_ids.begin(), previous_hit_ids.end(), attack_id);
-	if (previous_found == previous_hit_ids.end())return true;
-	return false;
+	return attack_hit_registry;
 }

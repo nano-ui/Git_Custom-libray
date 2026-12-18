@@ -1,12 +1,12 @@
 #pragma once
 #include "Gameplay\Components\Base\Component.h"
+#include "Gameplay\Components\Combat\AttackHitRegistry.h"
 
 #include <vector>
 #include <cstdint>
 #include <memory>
 
 class JsonSerializer;
-class AttackHitRegistry;
 
 class CombatComponent :public Component
 {
@@ -30,21 +30,18 @@ public:
 	void SetupSerialization(JsonSerializer* serializer)override;
 
 public:
-	//“o˜^Ï‚İ‚Ì”»’è‚©Šm”F
-	bool TryRegisterHit(uint32_t attack_id);
-
-public:
 	//UŒ‚—Í‚Ìæ“¾
 	float GetAttackPower()const { return attack_power; }
 
 	//UŒ‚—Í‚Ìİ’è
 	void SetAttackPower(float power) { attack_power = power; }
 
+	//AttackHitRegistry‚Ìæ“¾
+	std::shared_ptr<AttackHitRegistry> GetAttackHitRegistry();
+
 private:
-	std::unique_ptr<AttackHitRegistry> attack_hit_registry;	//ÚG‚µ‚½UŒ‚‚Ì“o˜^
+	std::shared_ptr<AttackHitRegistry> attack_hit_registry;	//ÚG‚µ‚½UŒ‚‚Ì“o˜^
 
 private:
 	float attack_power;						//UŒ‚—Í
-	std::vector<uint32_t> current_hit_ids;	//¡‰ñ‚ÌÚGIDƒŠƒXƒg
-	std::vector<uint32_t> previous_hit_ids;	//‘O‰ñ‚ÌÚGIDƒŠƒXƒg
 };

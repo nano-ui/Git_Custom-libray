@@ -147,6 +147,8 @@ void Character::Update(float elapsed_time)
 			if (sequencer_component)
 			{
 				sequencer_component->ChangeAnimation(target_anim_name, belnd_time);
+				std::shared_ptr<AttackHitRegistry> attack_hit_registry = combat_component->GetAttackHitRegistry();
+				attack_hit_registry->ClearAll();
 			}
 
 			if (root_motion_component && model_component && model_component->GetModelData())
@@ -251,7 +253,8 @@ void Character::OnCollisionHit(const CollisionResult& result)
 				}
 			}
 			if (!attack_obj || this->GetTag() == attack_obj->GetTag())return;
-			if (combat_component->TryRegisterHit(attack_obj->GetObjectId()))
+			std::shared_ptr<AttackHitRegistry> attack_hit_registry = combat_component->GetAttackHitRegistry();
+			if (attack_hit_registry->TryRegister(result.hit_collider,attack_obj->GetObjectId()))
 			{
 				std::shared_ptr<CombatComponent> attack = attack_obj->GetComponent<CombatComponent>();
 				if (!attack)return;
@@ -467,6 +470,8 @@ void Character::UpdateColliderSequencer()
 		if (is_in_range)
 		{
 			attachment_collider_component->SetColliderActive(track.collider_name, true);
+			std::shared_ptr<AttackHitRegistry> attack_hit_registry = combat_component->GetAttackHitRegistry();
+			//attack_hit_registry->Clear()
 		}
 	}
 }
