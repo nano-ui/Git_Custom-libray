@@ -26,7 +26,7 @@ static constexpr float DEFAULT_STOP_DISTANCE = 1.5f;
 namespace
 {
 	constexpr float STOP_VELOCITY = 0.0f;
-	constexpr float EPSILON_DISTANCE_SQ = 1.0E-4F;
+	constexpr float EPSILON_DISTANCE = 1.0E-4F;
 }
 
 //コンストラクタ
@@ -286,7 +286,6 @@ void Allie::UpdateChase(float elapsed_time)
 		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
 		return;
 	}
-	constexpr float stop_distance = 1.5f;
 	float limit_distance_sq = stop_distance * stop_distance;
 	if (distance_sq <= limit_distance_sq)
 	{
@@ -377,7 +376,7 @@ void Allie::UpdateMove(
 	//長さの算出
 	float move_length = std::sqrtf((move_velocity.x * move_velocity.x) + (move_velocity.z * move_velocity.z));
 	//長さのガード処理
-	if (move_length <= EPSILON_DISTANCE_SQ)
+	if (move_length <= EPSILON_DISTANCE)
 	{
 		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
 	}
