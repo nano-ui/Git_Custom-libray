@@ -286,8 +286,9 @@ void Allie::UpdateChase(float elapsed_time)
 		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
 		return;
 	}
-	float limit_distance_sq = EPSILON_DISTANCE_SQ * EPSILON_DISTANCE_SQ;
-	if (distance_sq >= limit_distance_sq)
+	constexpr float stop_distance = 1.5f;
+	float limit_distance_sq = stop_distance * stop_distance;
+	if (distance_sq <= limit_distance_sq)
 	{
 		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
 		return;
@@ -335,7 +336,6 @@ void Allie::UpdateWithdraw(float elapsed_time)
 		break;
 	case SoldierWithdrawThoughts::WaitAndSee:
 		turn_velocity.x *= REVERSE;
-		turn_velocity.y *= REVERSE;
 		turn_velocity.z *= REVERSE;
 		break;
 	case SoldierWithdrawThoughts::Desperate:
@@ -357,7 +357,7 @@ bool Allie::TryGetTargetLocation(DirectX::XMFLOAT3& position, float& distance_sq
 	//座標の取得
 	DirectX::XMFLOAT3 my_position = transform_component->GetPosition();
 	position = target_transform->GetPosition();
-	my_position.y = position.y;
+	position.y = my_position.y;
 	//距離の算出
 	DirectX::XMVECTOR my_vec = DirectX::XMLoadFloat3(&my_position);
 	DirectX::XMVECTOR target_vec = DirectX::XMLoadFloat3(&position);
@@ -372,11 +372,10 @@ bool Allie::TryGetTargetLocation(DirectX::XMFLOAT3& position, float& distance_sq
 void Allie::UpdateMove(
 	float elapsed_time,
 	DirectX::XMFLOAT3 move_velocity,
-	DirectX::XMFLOAT3 turn_velocity)
+	DirectX::XMFLOAT3 turn_direction)
 {
 	//長さの算出
 	float move_length = std::sqrtf((move_velocity.x * move_velocity.x) + (move_velocity.z * move_velocity.z));
-	float turn_length = std::sqrtf((turn_velocity.x * turn_velocity.x) + (turn_velocity.z * turn_velocity.z));
 	//長さのガード処理
 	if (move_length <= EPSILON_DISTANCE_SQ)
 	{
@@ -390,16 +389,7 @@ void Allie::UpdateMove(
 		//移動・回転
 		Character::Move(elapsed_time, move_direction_x, move_direction_z);
 	}
-	if (turn_length <= EPSILON_DISTANCE_SQ)
-	{
-		Character::Tuen(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
-	}
-	else
-	{
-		float turn_direction_x = turn_velocity.x / turn_length;
-		float turn_direction_z = turn_velocity.z / turn_length;
-		Character::Tuen(elapsed_time, turn_direction_x, turn_direction_z);
-	}
+	Character::Tuen(elapsed_time, turn_direction.x, turn_direction.z);
 }
 
 //デフォルトパスの取得

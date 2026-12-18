@@ -81,7 +81,7 @@ private:
 	bool TryGetTargetLocation(DirectX::XMFLOAT3& position, float& distance_sq);
 
 	//移動処理
-	void UpdateMove(float elapsed_time, DirectX::XMFLOAT3 move_velocity, DirectX::XMFLOAT3 turn_velocity);
+	void UpdateMove(float elapsed_time, DirectX::XMFLOAT3 move_velocity, DirectX::XMFLOAT3 turn_direction);
 
 protected:
 	//デフォルトパスの取得
