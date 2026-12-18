@@ -195,6 +195,19 @@ void AttachmentColliderComponent::SetColliderActive(const std::string& target_na
 	}
 }
 
+//コライダー名を指定してコライダーを取得
+Collider* AttachmentColliderComponent::GetCollider(const std::string& target_name) const
+{
+	for (size_t i = 0; i < collider_items.size() && i < runtime_colliders.size(); i++)
+	{
+		if (collider_items[i] && collider_items[i]->name == target_name)
+		{
+			return runtime_colliders[i].get();
+		}
+	}
+	return nullptr;
+}
+
 //攻撃判定属性のコライダーのみ一括で有効/無効切り替え
 void AttachmentColliderComponent::SetAttackCollidersActive(bool is_active)
 {

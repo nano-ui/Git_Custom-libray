@@ -8,7 +8,7 @@ CombatComponent::CombatComponent()
 {
 	SetComponentName(u8"戦闘");
 	Initialize();
-	attack_hit_registry = std::shared_ptr<AttackHitRegistry>();
+	attack_hit_registry = std::make_shared<AttackHitRegistry>();
 }
 
 //デストラクタ
