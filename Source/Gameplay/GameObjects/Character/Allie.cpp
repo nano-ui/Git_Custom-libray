@@ -277,44 +277,26 @@ void Allie::MoveTarget(float elapsed_time)
 //ヘイト対象に向かって移動
 void Allie::UpdateChase(float elapsed_time)
 {
-	target_transform = target_selector->GetTransformComponent();
+	DirectX::XMFLOAT3 my_position = transform_component->GetPosition();
 	DirectX::XMFLOAT3 move_velocity = { 0.0f,0.0f,0.0f };
-	if (!target_transform.lock())return;
-	//座標の取得
-	DirectX::XMFLOAT3 current_pos = transform_component->GetPosition();
-	DirectX::XMFLOAT3 target_pos = target_transform.lock()->GetPosition();
-	target_pos.y = current_pos.y;
-
-	//距離を算出
-	DirectX::XMVECTOR current_v = DirectX::XMLoadFloat3(&current_pos);
-	DirectX::XMVECTOR target_v = DirectX::XMLoadFloat3(&target_pos);
-	DirectX::XMVECTOR diff_v = DirectX::XMVectorSubtract(target_v, current_v);
-	DirectX::XMVECTOR dist_sq_v = DirectX::XMVector3LengthSq(diff_v);
-
+	DirectX::XMFLOAT3 target_position = { 0.0f,0.0f,0.0f };
 	float distance_sq = 0.0f;
-	DirectX::XMStoreFloat(&distance_sq, dist_sq_v);
-	float stop_distance_sq = stop_distance * stop_distance;
-	if (distance_sq <= stop_distance_sq || distance_sq < EPSILON_DISTANCE_SQ)
+	if (!TryGetTargetLocation(target_position, distance_sq))
 	{
-		Character::Move(elapsed_time, 0.0f, 0.0f);
+		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
 		return;
 	}
-
+	float limit_distance_sq = EPSILON_DISTANCE_SQ * EPSILON_DISTANCE_SQ;
+	if (distance_sq >= limit_distance_sq)
+	{
+		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
+		return;
+	}
 	//移動速度を算出
-	move_velocity = linear_move->UpdateLiner(current_pos, target_pos, movement_component->GetMaxSpeed());
-	float length = std::sqrtf((move_velocity.x * move_velocity.x) + (move_velocity.z * move_velocity.z));
-	if (length < EPSILON_DISTANCE_SQ)
-	{
-		Character::Move(elapsed_time, 0.0f, 0.0f);
-		return;
-	}
+	move_velocity = linear_move->UpdateLiner(my_position, target_position, movement_component->GetMaxSpeed());
 
-	float dir_x = move_velocity.x / length;
-	float dir_z = move_velocity.z / length;
-
-	//実際に移動
-	Character::Move(elapsed_time, dir_x, dir_z);
-	Character::Tuen(elapsed_time, dir_x, dir_z);
+	//移動処理
+	UpdateMove(elapsed_time, move_velocity, move_velocity);
 }
 
 //対象から逃げる
@@ -342,9 +324,28 @@ void Allie::UpdateWithdraw(float elapsed_time)
 	move_velocity.x *= REVERSE;
 	move_velocity.y *= REVERSE;
 	move_velocity.z *= REVERSE;
-	
+
+	int int_thoughts = static_cast<int>(SoldierWithdrawThoughts::None);
+	int_thoughts = blackboard->GetValue(withdraw_thouger, int_thoughts);
+	SoldierWithdrawThoughts withdraw_thoughts = static_cast<SoldierWithdrawThoughts>(int_thoughts);
+	DirectX::XMFLOAT3 turn_velocity = move_velocity;
+	switch (withdraw_thoughts)
+	{
+	case SoldierWithdrawThoughts::None:
+		break;
+	case SoldierWithdrawThoughts::WaitAndSee:
+		turn_velocity.x *= REVERSE;
+		turn_velocity.y *= REVERSE;
+		turn_velocity.z *= REVERSE;
+		break;
+	case SoldierWithdrawThoughts::Desperate:
+		break;
+	default:
+		break;
+	}
+
 	//移動処理
-	UpdateMove(elapsed_time, move_velocity);
+	UpdateMove(elapsed_time, move_velocity, turn_velocity);
 }
 
 //対象の位置を調べる
@@ -368,22 +369,37 @@ bool Allie::TryGetTargetLocation(DirectX::XMFLOAT3& position, float& distance_sq
 }
 
 //移動処理
-void Allie::UpdateMove(float elapsed_time, DirectX::XMFLOAT3 velocity)
+void Allie::UpdateMove(
+	float elapsed_time,
+	DirectX::XMFLOAT3 move_velocity,
+	DirectX::XMFLOAT3 turn_velocity)
 {
 	//長さの算出
-	float length = std::sqrtf((velocity.x * velocity.x) + (velocity.z * velocity.z));
+	float move_length = std::sqrtf((move_velocity.x * move_velocity.x) + (move_velocity.z * move_velocity.z));
+	float turn_length = std::sqrtf((turn_velocity.x * turn_velocity.x) + (turn_velocity.z * turn_velocity.z));
 	//長さのガード処理
-	if (length <= EPSILON_DISTANCE_SQ)
+	if (move_length <= EPSILON_DISTANCE_SQ)
 	{
 		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
-		return;
 	}
-	//方向の正規化
-	float direction_x = velocity.x / length;
-	float direction_z = velocity.z / length;
-	//移動・回転
-	Character::Move(elapsed_time, direction_x, direction_z);
-	Character::Tuen(elapsed_time, direction_x, direction_z);
+	else
+	{
+		//方向の正規化
+		float move_direction_x = move_velocity.x / move_length;
+		float move_direction_z = move_velocity.z / move_length;
+		//移動・回転
+		Character::Move(elapsed_time, move_direction_x, move_direction_z);
+	}
+	if (turn_length <= EPSILON_DISTANCE_SQ)
+	{
+		Character::Tuen(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
+	}
+	else
+	{
+		float turn_direction_x = turn_velocity.x / turn_length;
+		float turn_direction_z = turn_velocity.z / turn_length;
+		Character::Tuen(elapsed_time, turn_direction_x, turn_direction_z);
+	}
 }
 
 //デフォルトパスの取得
