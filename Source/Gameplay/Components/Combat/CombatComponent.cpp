@@ -1,6 +1,5 @@
 #include "CombatComponent.h"
 #include "Serialization\JsonSerializer.h"
-#include "Engine\Core\Log\Log.h"
 #include <imgui.h>
 #include <algorithm>
 
@@ -67,25 +66,19 @@ HitList::~HitList() = default;
 bool HitList::TryRegister(const Collider* collider, uint32_t hit_id)
 {
 	//検索
-	auto found = std::find_if(collider_hit_list.begin(), collider_hit_list.end(),
-		[collider](const ColliderHitList& entry)
-		{
-			return entry.collider == collider;
-		}
-	);
-	if (found == collider_hit_list.end())
+	ColliderHitList* hit_list = FindCollider(collider);
+	if (!hit_list)
 	{
 		ColliderHitList new_hit_list = {};
 		new_hit_list.collider = collider;
-		new_hit_list.hit_list = {};
 		collider_hit_list.push_back(new_hit_list);
 	}
 	//IDの検索
 	auto id_found = std::find(
-		collider_hit_list.begin()->hit_list.begin(),
-		collider_hit_list.end()->hit_list.end(),
+		hit_list->hit_list.begin(),
+		hit_list->hit_list.end(),
 		hit_id);
-	if (id_found == collider_hit_list.end()->hit_list.end())
+	if (id_found == hit_list->hit_list.end())
 	{
 		collider_hit_list.back().hit_list.push_back(hit_id);
 		return true;
@@ -96,6 +89,20 @@ bool HitList::TryRegister(const Collider* collider, uint32_t hit_id)
 //クリア
 void HitList::Clear(const Collider* collider)
 {
+	ColliderHitList* hit_list = FindCollider(collider);
+	if (!hit_list)return;
+	hit_list->hit_list.clear();
+}
+
+//すべてクリア
+void HitList::ClearAll()
+{
+	collider_hit_list.clear();
+}
+
+//キーで要素を探す
+HitList::ColliderHitList* HitList::FindCollider(const Collider* collider)
+{
 	//検索
 	auto found = std::find_if(collider_hit_list.begin(), collider_hit_list.end(),
 		[collider](const ColliderHitList& entry)
@@ -103,17 +110,6 @@ void HitList::Clear(const Collider* collider)
 			return entry.collider == collider;
 		}
 	);
-	if (found == collider_hit_list.end())
-	{
-		LOG_WARNING({ u8"検索" }, u8"登録してない判定を探しています");
-		return;
-	}
-	found->collider = nullptr;
-	found->hit_list.clear();
-}
-
-//すべてクリア
-void HitList::ClearAll()
-{
-	collider_hit_list.clear();
+	if (found == collider_hit_list.end())return nullptr;
+	return &*found;
 }

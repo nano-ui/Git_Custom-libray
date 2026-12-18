@@ -49,12 +49,17 @@ private:
 
 class HitList
 {
-private:
+public:
 	//当たり判定の触れたリスト
 	struct ColliderHitList
 	{
 		const Collider* collider;		//当たり判定
 		std::vector<uint32_t> hit_list;	//触れたリスト
+
+		ColliderHitList()
+		{
+			collider = nullptr;
+		}
 	};
 
 public:
@@ -72,6 +77,10 @@ public:
 
 	//すべてクリア
 	void ClearAll();
+
+private:
+	//キーで要素を探す
+	ColliderHitList* FindCollider(const Collider* collider);
 
 private:
 	std::vector<ColliderHitList> collider_hit_list;	//当たり判定の触れたリスト
