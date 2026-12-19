@@ -16,6 +16,7 @@
 #include "Gameplay\Components\Movement\MovementComponent.h"
 #include "Gameplay\Components\Movement\Behavior\MovementBehaviorComponent.h"
 #include "Gameplay\Components\Movement\Behavior\ChaseBehaviorComponent.h"
+#include "Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent.h"
 #include "Gameplay\Components\Combat\CombatComponent.h"
 #include "Gameplay\Components\AI\Situation\SituationBattleComponent.h"
 #include "Gameplay\Common\Blackboard.h"
@@ -104,21 +105,16 @@ void Allie::Update(float elapsed_time)
 		case SoldierThougths::None:
 			break;
 		case SoldierThougths::Attack:
-			//UpdateChase(elapsed_time);
 			break;
 		case SoldierThougths::Withdraw:
-			//UpdateWithdraw(elapsed_time);
 			break;
 		default:
 			break;
 		}
-		//UpdateChase(elapsed_time);
 		break;
 	}
 	case TacticalAction::Formation:
 	{
-		UpdateChase(elapsed_time);
-		//Character::Move(elapsed_time, 0.0f, 0.0f);
 		break;
 	}
 	case TacticalAction::TargetPoint:
@@ -128,7 +124,6 @@ void Allie::Update(float elapsed_time)
 	}
 	case TacticalAction::Automous:
 	{
-		UpdateChase(elapsed_time);
 		break;
 	}
 	}
@@ -281,79 +276,6 @@ void Allie::MoveTarget(float elapsed_time)
 	}
 	Character::Move(elapsed_time, vector_x, vector_z);
 	Character::Tuen(elapsed_time, vector_x, vector_z);
-}
-
-//ヘイト対象に向かって移動
-void Allie::UpdateChase(float elapsed_time)
-{
-	DirectX::XMFLOAT3 my_position = transform_component->GetPosition();
-	DirectX::XMFLOAT3 move_velocity = { 0.0f,0.0f,0.0f };
-	DirectX::XMFLOAT3 target_position = { 0.0f,0.0f,0.0f };
-	float distance_sq = 0.0f;
-	if (!TryGetTargetLocation(target_position, distance_sq))
-	{
-		UpdateMove(elapsed_time, STOP_DIRECTION, STOP_DIRECTION);
-		return;
-	}
-	//移動速度を算出
-	move_velocity = linear_move->UpdateLiner(my_position, target_position, movement_component->GetMaxSpeed());
-	float limit_distance_sq = stop_distance * stop_distance;
-	if (distance_sq <= limit_distance_sq)
-	{
-		UpdateMove(elapsed_time, STOP_DIRECTION, move_velocity);
-		return;
-	}
-
-	//移動処理
-	UpdateMove(elapsed_time, move_velocity, move_velocity);
-}
-
-//対象から逃げる
-void Allie::UpdateWithdraw(float elapsed_time)
-{
-	DirectX::XMFLOAT3 my_position = transform_component->GetPosition();
-	DirectX::XMFLOAT3 move_velocity = { 0.0f,0.0f,0.0f };
-	DirectX::XMFLOAT3 target_position = { 0.0f,0.0f,0.0f };
-	float distance_sq = 0.0f;
-	if (!TryGetTargetLocation(target_position, distance_sq))
-	{
-		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
-		return;
-	}
-	float limit_distance = 20.0f;
-	float limit_distance_sq = limit_distance * limit_distance;
-	if (distance_sq >= limit_distance_sq)
-	{
-		Character::Move(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
-		return;
-	}
-	//移動速度を算出
-	move_velocity = linear_move->UpdateLiner(my_position, target_position, movement_component->GetMaxSpeed());
-	constexpr float REVERSE = -1.0f;
-	move_velocity.x *= REVERSE;
-	move_velocity.y *= REVERSE;
-	move_velocity.z *= REVERSE;
-
-	int int_thoughts = static_cast<int>(SoldierWithdrawThoughts::None);
-	int_thoughts = blackboard->GetValue(withdraw_thouger, int_thoughts);
-	SoldierWithdrawThoughts withdraw_thoughts = static_cast<SoldierWithdrawThoughts>(int_thoughts);
-	DirectX::XMFLOAT3 turn_velocity = move_velocity;
-	switch (withdraw_thoughts)
-	{
-	case SoldierWithdrawThoughts::None:
-		break;
-	case SoldierWithdrawThoughts::WaitAndSee:
-		turn_velocity.x *= REVERSE;
-		turn_velocity.z *= REVERSE;
-		break;
-	case SoldierWithdrawThoughts::Desperate:
-		break;
-	default:
-		break;
-	}
-
-	//移動処理
-	UpdateMove(elapsed_time, move_velocity, turn_velocity);
 }
 
 //対象の位置を調べる

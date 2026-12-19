@@ -72,12 +72,6 @@ private:
 	//目標地点に向けて進む
 	void MoveTarget(float elapsed_time);
 
-	//ヘイト対象に向かって移動
-	void UpdateChase(float elapsed_time);
-
-	//対象から逃げる
-	void UpdateWithdraw(float elapsed_time);
-
 	//対象の位置を調べる
 	bool TryGetTargetLocation(DirectX::XMFLOAT3& position, float& distance_sq);
 
