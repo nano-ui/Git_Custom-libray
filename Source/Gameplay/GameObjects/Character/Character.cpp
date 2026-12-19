@@ -26,6 +26,7 @@ Character::Character()
 	inner_radius = 0.0f;
 	outer_radius = 0.0f;
 	weight = 10.0f;
+	is_previous_attack = false;
 }
 
 //デストラクタ
