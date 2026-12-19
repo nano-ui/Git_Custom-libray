@@ -10,7 +10,7 @@
 //コンストラクタ
 ChaseBehaviorComponent::ChaseBehaviorComponent()
 {
-	SetComponentName(u8"直進の動きの振る舞い");
+	SetComponentName(u8"追跡の振る舞い");
 	Initialize();
 	linear_move = std::make_unique<LinearMove>();
 }
@@ -29,7 +29,9 @@ void ChaseBehaviorComponent::RenderGui()
 {
 	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DefaultOpen))
 	{
-		ImGui::DragFloat(u8"停止距離", &stop_distance);
+		constexpr float DRAG_SPEED = 0.1f;
+		constexpr float MIN_LIMIT = 0.0f;
+		ImGui::DragFloat(u8"停止距離", &stop_distance, DRAG_SPEED, MIN_LIMIT);
 	}
 }
 

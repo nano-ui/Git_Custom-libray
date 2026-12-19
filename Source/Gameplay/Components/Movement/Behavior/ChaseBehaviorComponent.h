@@ -6,7 +6,7 @@
 class JsonSerializer;
 class LinearMove;
 
-//’¼iˆÚ“®‚ÌU‚é•‘‚¢
+//’ÇÕ‚ÌU‚é•‘‚¢
 class ChaseBehaviorComponent : public MovementBehaviorComponent
 {
 public:

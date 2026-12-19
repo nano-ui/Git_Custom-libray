@@ -6,7 +6,7 @@
 //コンストラクタ
 WanderMove::WanderMove()
 {
-	liner_move = std::make_unique<LinearMove>(0);
+	liner_move = std::make_unique<LinearMove>();
 	home_position = { 0.0f,0.0f,0.0f };
 	wander_radius = 30.0f;
 	target_pos = { 0.0f,0.0f,0.0f };

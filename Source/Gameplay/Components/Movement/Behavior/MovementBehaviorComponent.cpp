@@ -115,23 +115,17 @@ void MovementBehaviorComponent::SetMovementComponent(std::shared_ptr<MovementCom
 //TransformComponent�̎擾
 std::shared_ptr<TransformComponent> MovementBehaviorComponent::GetTransformComponent()const
 {
-	std::shared_ptr<TransformComponent> transform = transform_component.lock();
-	if (!transform)return nullptr;
-	return transform;
+	return transform_component.lock();
 }
 
 //TargetSelectorComponent�̎擾
 std::shared_ptr<TargetSelectorComponent> MovementBehaviorComponent::GetTargetSelectorComponent() const
 {
-	std::shared_ptr<TargetSelectorComponent> target_selector = target_selector_component.lock();
-	if (!target_selector)return nullptr;
-	return target_selector;
+	return target_selector_component.lock();
 }
 
 //MovementComponent�̎擾
 std::shared_ptr<MovementComponent> MovementBehaviorComponent::GetMovementComponent() const
 {
-	std::shared_ptr<MovementComponent> movement = movement_component.lock();
-	if (!movement)return nullptr;
-	return movement;
+	return movement_component.lock();
 }

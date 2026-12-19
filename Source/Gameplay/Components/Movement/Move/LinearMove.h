@@ -11,8 +11,5 @@ public:
 
 	//’¼üˆÚ“®XVˆ—
 	DirectX::XMFLOAT3 UpdateLiner(const DirectX::XMFLOAT3& current_pos, const DirectX::XMFLOAT3& target_pos, const float speed);
-
-private:
-	uint32_t speed_key;
 };
 

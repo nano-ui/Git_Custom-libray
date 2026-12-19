@@ -15,13 +15,13 @@
 #include "Gameplay\Components\Movement\Move\LinearMove.h"
 #include "Gameplay\Components\Movement\MovementComponent.h"
 #include "Gameplay\Components\Movement\Behavior\MovementBehaviorComponent.h"
+#include "Gameplay\Components\Movement\Behavior\ChaseBehaviorComponent.h"
 #include "Gameplay\Components\Combat\CombatComponent.h"
 #include "Gameplay\Components\AI\Situation\SituationBattleComponent.h"
 #include "Gameplay\Common\Blackboard.h"
 #include "Engine\Core\Log\Log.h"
 
 static AutoRegister<Allie> auto_register_class("Allie");
-static constexpr uint32_t DUMMY_BLACKBOARD_KEY = 0;
 static constexpr float DEFAULT_STOP_DISTANCE = 1.5f;
 
 namespace
@@ -36,7 +36,7 @@ Allie::Allie()
 {
 	SetClassName("Allie");
 	SetTag(GameObjectTag::Allies);
-	linear_move = std::make_unique<LinearMove>(DUMMY_BLACKBOARD_KEY);
+	linear_move = std::make_unique<LinearMove>();
 	weight = 10.0f;
 }
 
@@ -104,11 +104,10 @@ void Allie::Update(float elapsed_time)
 		case SoldierThougths::None:
 			break;
 		case SoldierThougths::Attack:
-			movement_behavior->Update(elapsed_time);
 			//UpdateChase(elapsed_time);
 			break;
 		case SoldierThougths::Withdraw:
-			UpdateWithdraw(elapsed_time);
+			//UpdateWithdraw(elapsed_time);
 			break;
 		default:
 			break;
@@ -218,8 +217,8 @@ void Allie::SetupComponent()
 	solder_thoughts->SetSituationBattleComponent(battle_situation);
 
 	//à⁄ìÆÇÃêUÇÈïëÇ¢ïîïiÇê›íË
-	movement_behavior = GetComponent<MovementBehaviorComponent>();
-	if (!movement_behavior) movement_behavior = AddComponent<MovementBehaviorComponent>();
+	movement_behavior = GetComponent<ChaseBehaviorComponent>();
+	if (!movement_behavior) movement_behavior = AddComponent<ChaseBehaviorComponent>();
 	movement_behavior->SetTransformComponent(transform_component);
 	movement_behavior->SetMovementComponent(movement_component);
 	movement_behavior->SetTargetSelectorComponent(target_selector);
