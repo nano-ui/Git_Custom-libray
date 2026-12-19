@@ -34,6 +34,9 @@ public:
 	//デバッグ描画処理
 	void RenderDebug(ShapeRenderer* renderer);
 
+	//有効フラグが立ったか
+	bool IsJustActivated(const std::string& collider_name);
+
 	//コライダー名を指定して有効/無効切り替え
 	void SetColliderActive(const std::string& target_name, bool is_active);
 
@@ -61,10 +64,17 @@ private:
 		DirectX::XMFLOAT3& out_end
 	);
 
+	//最初に行う当たり判定
+	void BeginColliderUpdate();
+
+	//名前から番号を返す
+	size_t* NameToNumber(const std::string& collider_name)const;
+
 private:
 	std::string model_name = "";	//モデル名
 	std::vector<std::unique_ptr<ColliderAttachmentItem>> collider_items;	//コライダー定義リスト
 	std::vector<std::unique_ptr<CapsuleCollider>> runtime_colliders;		//判定用コライダー
+	std::vector<bool>previous_actives;										//前回の有効フラグリスト
 
 	std::weak_ptr<ModelComponent> model_component;							//参照モデルコンポーネント
 	std::weak_ptr<TransformComponent> transform_component;					//参照トランスフォームコンポーネント

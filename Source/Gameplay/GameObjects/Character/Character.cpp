@@ -26,7 +26,6 @@ Character::Character()
 	inner_radius = 0.0f;
 	outer_radius = 0.0f;
 	weight = 10.0f;
-	is_previous_attack = false;
 }
 
 //デストラクタ
@@ -473,11 +472,13 @@ void Character::UpdateColliderSequencer()
 		if (is_in_range)
 		{
 			attachment_collider_component->SetColliderActive(track.collider_name, true);
-			std::shared_ptr<AttackHitRegistry> attack_hit_registry = combat_component->GetAttackHitRegistry();
 			Collider* col = attachment_collider_component->GetCollider(track.collider_name);
-			if (is_in_range != is_previous_attack)attack_hit_registry->Clear(col);
+			if (attachment_collider_component->IsJustActivated(track.collider_name))
+			{
+				std::shared_ptr<AttackHitRegistry> attack_hit_registry = combat_component->GetAttackHitRegistry();
+				attack_hit_registry->Clear(col);
+			}
 		}
-		is_previous_attack = is_in_range;
 	}
 }
 

@@ -71,6 +71,7 @@ void AttachmentColliderComponent::Initializa(
 		}
 
 		runtime_colliders.push_back(std::move(capsule));
+		previous_actives.push_back(false);
 	}
 	OutputDebugStringA("[AttachmentColliderComponent] コライダー初期化が完了しました。\n");
 }
@@ -80,6 +81,8 @@ void AttachmentColliderComponent::Update(float elapsed_time)
 {
 	BS_PROFILE_FUNCTION();
 	if (!is_active)return;
+
+	BeginColliderUpdate();
 
 	auto model_comp = model_component.lock();
 	auto trans_comp = transform_component.lock();
@@ -172,40 +175,44 @@ void AttachmentColliderComponent::RenderDebug(ShapeRenderer* renderer)
 	}
 }
 
+//有効フラグが立ったか
+bool AttachmentColliderComponent::IsJustActivated(const std::string& collider_name)
+{
+	size_t* number = NameToNumber(collider_name);
+	if (!number)
+	{
+		LOG_WARNING({ u8"取得" }, u8"指定されたコライダー名が取得できませんでした(コライダー名:%s)", collider_name.c_str());
+		return;
+	}
+	return (!previous_actives[*number] && runtime_colliders[*number]->is_active);
+}
+
 //コライダー名を指定して有効/無効切り替え
 void AttachmentColliderComponent::SetColliderActive(const std::string& target_name, bool is_active)
 {
 	BS_PROFILE_FUNCTION();
 
 	bool is_found = false;
-	for (size_t i = 0; i < collider_items.size() && i < runtime_colliders.size(); i++)
-	{
-		if (collider_items[i] && collider_items[i]->name == target_name)
-		{
-			collider_items[i]->is_active = is_active;
-			runtime_colliders[i]->is_active = is_active;
-			is_found = true;
-			break;
-		}
-	}
-
-	if (!is_found)
+	size_t* number = NameToNumber(target_name);
+	if (!number)
 	{
 		LOG_WARNING({ u8"取得" }, u8"指定されたコライダー名が取得できませんでした(コライダー名:%s)", target_name.c_str());
+		return;
 	}
+	collider_items[*number]->is_active = is_active;
+	runtime_colliders[*number]->is_active = is_active;
 }
 
 //コライダー名を指定してコライダーを取得
 Collider* AttachmentColliderComponent::GetCollider(const std::string& target_name) const
 {
-	for (size_t i = 0; i < collider_items.size() && i < runtime_colliders.size(); i++)
+	size_t* number = NameToNumber(target_name);
+	if (!number)
 	{
-		if (collider_items[i] && collider_items[i]->name == target_name)
-		{
-			return runtime_colliders[i].get();
-		}
+		LOG_WARNING({ u8"取得" }, u8"指定されたコライダー名が取得できませんでした(コライダー名:%s)", target_name.c_str());
+		return nullptr;
 	}
-	return nullptr;
+	return runtime_colliders[*number].get();
 }
 
 //攻撃判定属性のコライダーのみ一括で有効/無効切り替え
@@ -329,4 +336,27 @@ bool AttachmentColliderComponent::CalculateCapsulePoints(
 	DirectX::XMStoreFloat3(&out_start, v_start);
 	DirectX::XMStoreFloat3(&out_end, v_end);
 	return true;
+}
+
+//最初に行う当たり判定
+void AttachmentColliderComponent::BeginColliderUpdate()
+{
+	for (size_t i = 0; i < runtime_colliders.size(); ++i)
+	{
+		previous_actives[i] = runtime_colliders[i]->is_active;
+	}
+	SetAttackCollidersActive(false);
+}
+
+//名前から番号を返す
+size_t* AttachmentColliderComponent::NameToNumber(const std::string& collider_name)const
+{
+	for (size_t i = 0; i < collider_items.size() && i < runtime_colliders.size(); i++)
+	{
+		if (collider_items[i] && collider_items[i]->name == collider_name)
+		{
+			return &i;
+		}
+	}
+	return nullptr;
 }

@@ -107,7 +107,6 @@ protected:
 
 	bool debug_root_motion_enabled = false;		//ルートモーションの有効状態監視用
 	DirectX::XMFLOAT3 debug_root_motion_delta = { 0.0f, 0.0f, 0.0f }; //ルートモーション移動差分監視用
-	bool is_previous_attack;		//前回の攻撃判定
 	float weight;				//重さ
 	float belnd_time = 0.2f;
 	float inner_radius;			//内径
