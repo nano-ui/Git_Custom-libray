@@ -25,6 +25,7 @@ MovementComponent::MovementComponent()
 	, gravity(-10.0f)
 	, air_control(0.3f)
 	, is_graund(false)
+	, is_fixed(false)
 {
 	SetComponentName(u8"移動コンポーネント");
 }
@@ -96,6 +97,13 @@ void MovementComponent::SetTransformComponent(const std::shared_ptr<TransformCom
 //移動方向と速度の入力設定
 void MovementComponent::Move(float vx, float vz)
 {
+	if (is_fixed)
+	{
+		move_input.x = 0.0f;
+		move_input.y = 0.0f;
+		return;
+	}
+
 	if (std::isnan(vx) || std::isnan(vz))
 	{
 		OutputDebugStringA("[MovementComponent エラー] Move: 入力値に NaN が検出されました。\n");

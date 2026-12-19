@@ -382,14 +382,15 @@ void Character::SetupBlackboard()
 void Character::Move(float elapsed_time, float vx, float vz)
 {
 	BS_PROFILE_FUNCTION();
-
+	bool fixed = true;
 	if (state_machine_component->GetCurrentActionCategory() != ActionCategory::Attack)
 	{
-		movement_component->Move(vx, vz);
+		fixed = false;
+		movement_component->SetFixed(fixed);
 		return;
 	}
 	constexpr float STOP_VECTOR = 0.0f;
-	movement_component->Move(STOP_VECTOR, STOP_VECTOR);
+	movement_component->SetFixed(fixed);
 }
 
 //ù‰ñˆ—

@@ -60,6 +60,7 @@ public:
 	//セッター群
 	void SetVelocity(const DirectX::XMFLOAT3& vel) { velocity = vel; }
 	void SetGround(bool ground) { is_graund = ground; }
+	void SetFixed(bool fixed) { is_fixed = fixed; }
 
 private:
 	void UpdateVelocity(float elapsed_time);
@@ -83,5 +84,6 @@ private:
 	float gravity = -10.0f;			//重力
 	float air_control = 0.3f;		//空中制御力
 	bool is_graund = false;			//接地フラグ
+	bool is_fixed = false;			//固定フラグ
 };
 
