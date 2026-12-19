@@ -9,6 +9,7 @@ class TransformComponent;
 class TargetSelectorComponent;
 class MovementComponent;
 
+//“®‚«‚ÌU‚é•‘‚¢
 class MovementBehaviorComponent :public Component
 {
 public:

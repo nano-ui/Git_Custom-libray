@@ -11,6 +11,7 @@ class TargetSelectorComponent;
 class UtilityAIComponent;
 class SoldierThoughtsComponent;
 class SituationBattleComponent;
+class MovementBehaviorComponent;
 
 class LinearMove;
 
@@ -97,15 +98,16 @@ protected:
 	void OnDead()override;
 
 private:
-	std::weak_ptr<TransformComponent> target_transform;			//対象の座標
-	std::shared_ptr<VisionSensorComponent> vision_sensor;		//視界
-	std::shared_ptr<PerceptionComponent> perception;			//知覚管理
-	std::shared_ptr<TargetSelectorComponent> target_selector;	//対象選択
-	std::shared_ptr<UtilityAIComponent> utility_ai;				//ユーティリティAI
-	std::shared_ptr<SoldierThoughtsComponent> solder_thoughts;	//兵士の思考
-	std::shared_ptr<SituationBattleComponent> battle_situation;	//戦闘場面
-	std::shared_ptr<HateComponent> hate_component;				//ヘイト
-	std::unique_ptr<LinearMove> linear_move;					//直線移動
+	std::weak_ptr<TransformComponent> target_transform;				//対象の座標
+	std::shared_ptr<VisionSensorComponent> vision_sensor;			//視界
+	std::shared_ptr<PerceptionComponent> perception;				//知覚管理
+	std::shared_ptr<TargetSelectorComponent> target_selector;		//対象選択
+	std::shared_ptr<UtilityAIComponent> utility_ai;					//ユーティリティAI
+	std::shared_ptr<SoldierThoughtsComponent> solder_thoughts;		//兵士の思考
+	std::shared_ptr<SituationBattleComponent> battle_situation;		//戦闘場面
+	std::shared_ptr<HateComponent> hate_component;					//ヘイト
+	std::shared_ptr<MovementBehaviorComponent> movement_behavior;	//移動の振る舞い
+	std::unique_ptr<LinearMove> linear_move;						//直線移動
 
 private:
 	DirectX::XMFLOAT3 target_position;	//目標座標

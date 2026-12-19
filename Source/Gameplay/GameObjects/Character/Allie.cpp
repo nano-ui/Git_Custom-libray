@@ -14,6 +14,7 @@
 #include "Gameplay\Components\Sensor\VisionSensorComponent.h"
 #include "Gameplay\Components\Movement\Move\LinearMove.h"
 #include "Gameplay\Components\Movement\MovementComponent.h"
+#include "Gameplay\Components\Movement\Behavior\MovementBehaviorComponent.h"
 #include "Gameplay\Components\Combat\CombatComponent.h"
 #include "Gameplay\Components\AI\Situation\SituationBattleComponent.h"
 #include "Gameplay\Common\Blackboard.h"
@@ -103,7 +104,8 @@ void Allie::Update(float elapsed_time)
 		case SoldierThougths::None:
 			break;
 		case SoldierThougths::Attack:
-			UpdateChase(elapsed_time);
+			movement_behavior->Update(elapsed_time);
+			//UpdateChase(elapsed_time);
 			break;
 		case SoldierThougths::Withdraw:
 			UpdateWithdraw(elapsed_time);
@@ -214,6 +216,13 @@ void Allie::SetupComponent()
 	solder_thoughts->SetBlackboard(blackboard);
 	solder_thoughts->SetUtilityAiComponent(utility_ai);
 	solder_thoughts->SetSituationBattleComponent(battle_situation);
+
+	//ˆÚ“®‚ÌU‚é•‘‚¢•”•i‚ğİ’è
+	movement_behavior = GetComponent<MovementBehaviorComponent>();
+	if (!movement_behavior) movement_behavior = AddComponent<MovementBehaviorComponent>();
+	movement_behavior->SetTransformComponent(transform_component);
+	movement_behavior->SetMovementComponent(movement_component);
+	movement_behavior->SetTargetSelectorComponent(target_selector);
 }
 
 

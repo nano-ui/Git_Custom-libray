@@ -4,7 +4,7 @@ class LinearMove : public MoveBase
 {
 public:
 	//コンストラクタ
-	LinearMove(uint32_t key);
+	LinearMove();
 
 	//更新処理
 	DirectX::XMFLOAT3 Update(const DirectX::XMFLOAT3& current_pos, const DirectX::XMFLOAT3& target_pos, const Blackboard* blackboard)override;

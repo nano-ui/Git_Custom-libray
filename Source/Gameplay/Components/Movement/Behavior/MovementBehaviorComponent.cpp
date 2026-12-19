@@ -7,7 +7,10 @@
 #include <imgui.h>
 
 //コンストラクタ
-MovementBehaviorComponent::MovementBehaviorComponent() = default;
+MovementBehaviorComponent::MovementBehaviorComponent()
+{
+	SetComponentName(u8"動きの振る舞い");
+}
 
 //デストラクタ
 MovementBehaviorComponent::~MovementBehaviorComponent() = default;

@@ -2,10 +2,7 @@
 #include "Gameplay\Common\Blackboard.h"
 
 //コンストラクタ
-LinearMove::LinearMove(uint32_t key)
-{
-	speed_key = key;
-}
+LinearMove::LinearMove() = default;
 
 //更新処理
 DirectX::XMFLOAT3 LinearMove::Update(const DirectX::XMFLOAT3& current_pos, const DirectX::XMFLOAT3& target_pos, const Blackboard* blackboard)
