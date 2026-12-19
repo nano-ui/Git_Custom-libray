@@ -253,7 +253,9 @@ void Character::OnCollisionHit(const CollisionResult& result)
 				}
 			}
 			if (!attack_obj || this->GetTag() == attack_obj->GetTag())return;
-			std::shared_ptr<AttackHitRegistry> attack_hit_registry = combat_component->GetAttackHitRegistry();
+			std::shared_ptr<CombatComponent> attacker_combat = attack_obj->GetComponent<CombatComponent>();
+			if (!attacker_combat)return;
+			std::shared_ptr<AttackHitRegistry> attack_hit_registry = attacker_combat->GetAttackHitRegistry();
 			if (attack_hit_registry->TryRegister(result.hit_collider, GetObjectId()))
 			{
 				std::shared_ptr<CombatComponent> attack = attack_obj->GetComponent<CombatComponent>();
@@ -467,12 +469,13 @@ void Character::UpdateColliderSequencer()
 	for (const auto& track : sequence_data->collider_tracks)
 	{
 		bool is_in_range = (current_animation_time >= track.start_time && current_animation_time <= track.end_time);
+		is_previous_attack = is_in_range;
 		if (is_in_range)
 		{
 			attachment_collider_component->SetColliderActive(track.collider_name, true);
 			std::shared_ptr<AttackHitRegistry> attack_hit_registry = combat_component->GetAttackHitRegistry();
 			Collider* col = attachment_collider_component->GetCollider(track.collider_name);
-			attack_hit_registry->Clear(col);
+			if (is_in_range != is_previous_attack)attack_hit_registry->Clear(col);
 		}
 	}
 }
