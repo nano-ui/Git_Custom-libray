@@ -207,6 +207,13 @@ void Character::Update(float elapsed_time)
 	}
 
 	UpdateColliderSequencer();
+
+	//ˆÚ“®ŒÅ’èƒtƒ‰ƒO‚ÌÝ’è
+	if (state_machine_component->GetCurrentActionCategory() != ActionCategory::Attack)
+	{
+		movement_component->SetFixed(false);
+	}
+	else movement_component->SetFixed(true);
 }
 
 //Õ“Ëˆ—
@@ -382,15 +389,8 @@ void Character::SetupBlackboard()
 void Character::Move(float elapsed_time, float vx, float vz)
 {
 	BS_PROFILE_FUNCTION();
-	bool fixed = true;
-	if (state_machine_component->GetCurrentActionCategory() != ActionCategory::Attack)
-	{
-		fixed = false;
-		movement_component->SetFixed(fixed);
-		return;
-	}
-	constexpr float STOP_VECTOR = 0.0f;
-	movement_component->SetFixed(fixed);
+
+	movement_component->Move(vx, vz);
 }
 
 //ù‰ñˆ—
