@@ -472,9 +472,10 @@ void Character::UpdateColliderSequencer()
 		if (is_in_range)
 		{
 			attachment_collider_component->SetColliderActive(track.collider_name, true);
-			Collider* col = attachment_collider_component->GetCollider(track.collider_name);
 			if (attachment_collider_component->IsJustActivated(track.collider_name))
 			{
+				Collider* col = attachment_collider_component->GetCollider(track.collider_name);
+				if (!col)return;
 				std::shared_ptr<AttackHitRegistry> attack_hit_registry = combat_component->GetAttackHitRegistry();
 				attack_hit_registry->Clear(col);
 			}

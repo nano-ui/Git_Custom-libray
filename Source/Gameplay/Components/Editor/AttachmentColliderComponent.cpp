@@ -82,6 +82,7 @@ void AttachmentColliderComponent::Update(float elapsed_time)
 	BS_PROFILE_FUNCTION();
 	if (!is_active)return;
 
+	//部品の Update が UpdateColliderSequencer より先に呼ばれる事が前提
 	BeginColliderUpdate();
 
 	auto model_comp = model_component.lock();
@@ -176,15 +177,15 @@ void AttachmentColliderComponent::RenderDebug(ShapeRenderer* renderer)
 }
 
 //有効フラグが立ったか
-bool AttachmentColliderComponent::IsJustActivated(const std::string& collider_name)
+bool AttachmentColliderComponent::IsJustActivated(const std::string& collider_name)const
 {
-	size_t* number = NameToNumber(collider_name);
-	if (!number)
+	size_t number = NameToNumber(collider_name);
+	if (number == UINT32_MAX)
 	{
 		LOG_WARNING({ u8"取得" }, u8"指定されたコライダー名が取得できませんでした(コライダー名:%s)", collider_name.c_str());
-		return;
+		return false;
 	}
-	return (!previous_actives[*number] && runtime_colliders[*number]->is_active);
+	return (!previous_actives[number] && runtime_colliders[number]->is_active);
 }
 
 //コライダー名を指定して有効/無効切り替え
@@ -193,26 +194,26 @@ void AttachmentColliderComponent::SetColliderActive(const std::string& target_na
 	BS_PROFILE_FUNCTION();
 
 	bool is_found = false;
-	size_t* number = NameToNumber(target_name);
-	if (!number)
+	size_t number = NameToNumber(target_name);
+	if (number == UINT32_MAX)
 	{
 		LOG_WARNING({ u8"取得" }, u8"指定されたコライダー名が取得できませんでした(コライダー名:%s)", target_name.c_str());
 		return;
 	}
-	collider_items[*number]->is_active = is_active;
-	runtime_colliders[*number]->is_active = is_active;
+	collider_items[number]->is_active = is_active;
+	runtime_colliders[number]->is_active = is_active;
 }
 
 //コライダー名を指定してコライダーを取得
 Collider* AttachmentColliderComponent::GetCollider(const std::string& target_name) const
 {
-	size_t* number = NameToNumber(target_name);
-	if (!number)
+	size_t number = NameToNumber(target_name);
+	if (number == UINT32_MAX)
 	{
 		LOG_WARNING({ u8"取得" }, u8"指定されたコライダー名が取得できませんでした(コライダー名:%s)", target_name.c_str());
 		return nullptr;
 	}
-	return runtime_colliders[*number].get();
+	return runtime_colliders[number].get();
 }
 
 //攻撃判定属性のコライダーのみ一括で有効/無効切り替え
@@ -349,14 +350,14 @@ void AttachmentColliderComponent::BeginColliderUpdate()
 }
 
 //名前から番号を返す
-size_t* AttachmentColliderComponent::NameToNumber(const std::string& collider_name)const
+size_t AttachmentColliderComponent::NameToNumber(const std::string& collider_name)const
 {
 	for (size_t i = 0; i < collider_items.size() && i < runtime_colliders.size(); i++)
 	{
 		if (collider_items[i] && collider_items[i]->name == collider_name)
 		{
-			return &i;
+			return i;
 		}
 	}
-	return nullptr;
+	return UINT32_MAX;
 }

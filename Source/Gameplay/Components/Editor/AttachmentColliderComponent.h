@@ -35,7 +35,7 @@ public:
 	void RenderDebug(ShapeRenderer* renderer);
 
 	//有効フラグが立ったか
-	bool IsJustActivated(const std::string& collider_name);
+	bool IsJustActivated(const std::string& collider_name)const;
 
 	//コライダー名を指定して有効/無効切り替え
 	void SetColliderActive(const std::string& target_name, bool is_active);
@@ -68,7 +68,7 @@ private:
 	void BeginColliderUpdate();
 
 	//名前から番号を返す
-	size_t* NameToNumber(const std::string& collider_name)const;
+	size_t NameToNumber(const std::string& collider_name)const;
 
 private:
 	std::string model_name = "";	//モデル名
