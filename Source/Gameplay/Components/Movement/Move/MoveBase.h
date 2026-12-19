@@ -4,7 +4,7 @@
 
 class Blackboard;
 
-//移動の基底クラス
+//移動の計算の基底クラス
 class MoveBase
 {
 public:

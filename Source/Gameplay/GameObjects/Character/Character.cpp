@@ -209,11 +209,8 @@ void Character::Update(float elapsed_time)
 	UpdateColliderSequencer();
 
 	//ˆÚ“®ŒÅ’èƒtƒ‰ƒO‚Ìİ’è
-	if (state_machine_component->GetCurrentActionCategory() != ActionCategory::Attack)
-	{
-		movement_component->SetFixed(false);
-	}
-	else movement_component->SetFixed(true);
+	bool fixed = (state_machine_component->GetCurrentActionCategory() != ActionCategory::Attack);
+	movement_component->SetFixed(fixed);
 }
 
 //Õ“Ëˆ—
