@@ -346,7 +346,6 @@ void AttachmentColliderComponent::BeginColliderUpdate()
 	{
 		previous_actives[i] = runtime_colliders[i]->is_active;
 	}
-	SetAttackCollidersActive(false);
 }
 
 //–¼‘O‚©‚ç”Ô†‚ğ•Ô‚·
