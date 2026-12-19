@@ -469,7 +469,6 @@ void Character::UpdateColliderSequencer()
 	for (const auto& track : sequence_data->collider_tracks)
 	{
 		bool is_in_range = (current_animation_time >= track.start_time && current_animation_time <= track.end_time);
-		is_previous_attack = is_in_range;
 		if (is_in_range)
 		{
 			attachment_collider_component->SetColliderActive(track.collider_name, true);
@@ -477,6 +476,7 @@ void Character::UpdateColliderSequencer()
 			Collider* col = attachment_collider_component->GetCollider(track.collider_name);
 			if (is_in_range != is_previous_attack)attack_hit_registry->Clear(col);
 		}
+		is_previous_attack = is_in_range;
 	}
 }
 
