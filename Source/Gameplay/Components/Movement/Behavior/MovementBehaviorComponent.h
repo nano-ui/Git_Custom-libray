@@ -34,11 +34,11 @@ public:
 	virtual void UpdateBehavior(float elapsed_time) = 0;
 
 protected:
-	//‘ÎÛ‚ÌêŠ‚ğæ“¾‚Å‚«‚é‚©‚·
-	std::shared_ptr<TransformComponent> TryGetTargetLocation()const;
+	//‘ÎÛ‚ÌˆÊ’u‚ğ’²‚×‚é
+	bool TryGetTargetLocation(DirectX::XMFLOAT3& position, float& distance_sq);
 
-	//ÀÛ‚ÌˆÚ“®ˆ—
-	void UpdateMove(float elapsed_time, float velocity_x, float velocity_z);
+	//ˆÚ“®ˆ—
+	void UpdateMove(float elapsed_time, DirectX::XMFLOAT3 move_velocity, DirectX::XMFLOAT3 turn_direction);
 
 public:
 	//TransformComponent‚Ìİ’è

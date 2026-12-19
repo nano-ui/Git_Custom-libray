@@ -22,11 +22,7 @@ void MovementBehaviorComponent::Initialize()
 void MovementBehaviorComponent::Update(float elapsed_time)
 {
 	//ガード処理
-	std::shared_ptr<TransformComponent> my_transform = transform_component.lock();
-	std::shared_ptr<TargetSelectorComponent> target_selector = target_selector_component.lock();
-	std::shared_ptr<MovementComponent> movement = movement_component.lock();
-	if (!my_transform || !target_selector || !movement)return;
-
+	if (!is_active)return;
 	//移動方法の処理
 	UpdateBehavior(elapsed_time);
 }
@@ -44,22 +40,53 @@ void MovementBehaviorComponent::SetupSerialization(JsonSerializer* serializer)
 }
 
 //対象の場所を取得できるか試す
-std::shared_ptr<TransformComponent> MovementBehaviorComponent::TryGetTargetLocation()const
+bool MovementBehaviorComponent::TryGetTargetLocation(DirectX::XMFLOAT3& position, float& distance_sq)
 {
+	//ガード処理
 	std::shared_ptr<TargetSelectorComponent> target_selector = target_selector_component.lock();
-	if (!target_selector)return nullptr;
+	if (!target_selector)return false;
 	std::shared_ptr<TransformComponent> target_transform = target_selector->GetTransformComponent();
-	if (!target_transform)return nullptr;
-	return target_transform;
+	if (!target_transform)return false;
+	//座標の取得
+	DirectX::XMFLOAT3 my_position = target_transform->GetPosition();
+	position = target_transform->GetPosition();
+	position.y = my_position.y;
+	//距離の算出
+	DirectX::XMVECTOR my_vec = DirectX::XMLoadFloat3(&my_position);
+	DirectX::XMVECTOR target_vec = DirectX::XMLoadFloat3(&position);
+	DirectX::XMVECTOR distance_vec = DirectX::XMVectorSubtract(target_vec, my_vec);
+	//長さの算出
+	distance_vec = DirectX::XMVector3LengthSq(distance_vec);
+	DirectX::XMStoreFloat(&distance_sq, distance_vec);
+	return true;
 }
 
 //実際の移動処理
-void MovementBehaviorComponent::UpdateMove(float elapsed_time, float velocity_x, float velocity_z)
+void MovementBehaviorComponent::UpdateMove(
+	float elapsed_time, 
+	DirectX::XMFLOAT3 move_velocity,
+	DirectX::XMFLOAT3 turn_direction)
 {
 	std::shared_ptr<MovementComponent> movement = movement_component.lock();
 	if (!movement)return;
-	movement->Move(velocity_x, velocity_z);
-	movement->Turn(elapsed_time, velocity_x, velocity_z);
+	//長さの算出
+	float move_length = std::sqrtf((move_velocity.x * move_velocity.x) + (move_velocity.z * move_velocity.z));
+	//長さのガード処理
+	constexpr float EPSILON_DISTANCE = 1.0E-4F;
+	if (move_length <= EPSILON_DISTANCE)
+	{
+		constexpr float STOP_VELOCITY = 0.0f;
+		movement->Move(STOP_VELOCITY, STOP_VELOCITY);
+	}
+	else
+	{
+		//方向の正規化
+		float move_direction_x = move_velocity.x / move_length;
+		float move_direction_z = move_velocity.z / move_length;
+		//移動・回転
+		movement->Move(move_direction_x, move_direction_z);
+	}
+	movement->Turn(elapsed_time, turn_direction.x, turn_direction.z);
 }
 
 //TransformComponentの設定
