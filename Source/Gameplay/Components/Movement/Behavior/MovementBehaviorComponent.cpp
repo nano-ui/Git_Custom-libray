@@ -47,8 +47,10 @@ bool MovementBehaviorComponent::TryGetTargetLocation(DirectX::XMFLOAT3& position
 	if (!target_selector)return false;
 	std::shared_ptr<TransformComponent> target_transform = target_selector->GetTransformComponent();
 	if (!target_transform)return false;
+	std::shared_ptr<TransformComponent> my_transform = transform_component.lock();
+	if (!my_transform)return false;
 	//À•W‚Ìæ“¾
-	DirectX::XMFLOAT3 my_position = target_transform->GetPosition();
+	DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
 	position = target_transform->GetPosition();
 	position.y = my_position.y;
 	//‹——£‚ÌZo
@@ -105,4 +107,28 @@ void MovementBehaviorComponent::SetTargetSelectorComponent(std::shared_ptr<Targe
 void MovementBehaviorComponent::SetMovementComponent(std::shared_ptr<MovementComponent> movement)
 {
 	movement_component = movement;
+}
+
+//TransformComponent‚Ìæ“¾
+std::shared_ptr<TransformComponent> MovementBehaviorComponent::GetTransformComponent()const
+{
+	std::shared_ptr<TransformComponent> transform = transform_component.lock();
+	if (!transform)return nullptr;
+	return transform;
+}
+
+//TargetSelectorComponent‚Ìæ“¾
+std::shared_ptr<TargetSelectorComponent> MovementBehaviorComponent::GetTargetSelectorComponent() const
+{
+	std::shared_ptr<TargetSelectorComponent> target_selector = target_selector_component.lock();
+	if (!target_selector)return nullptr;
+	return target_selector;
+}
+
+//MovementComponent‚Ìæ“¾
+std::shared_ptr<MovementComponent> MovementBehaviorComponent::GetMovementComponent() const
+{
+	std::shared_ptr<MovementComponent> movement = movement_component.lock();
+	if (!movement)return nullptr;
+	return movement;
 }

@@ -2,6 +2,7 @@
 #include "Gameplay\Components\Base\Component.h"
 
 #include <memory>
+#include <DirectXMath.h>
 
 class JsonSerializer;
 class TransformComponent;
@@ -49,6 +50,16 @@ public:
 
 	//MovementComponent‚Ìİ’è
 	void SetMovementComponent(std::shared_ptr<MovementComponent> movement);
+
+protected:
+	//TransformComponent‚Ìæ“¾
+	std::shared_ptr<TransformComponent> GetTransformComponent()const;
+
+	//TargetSelectorComponent‚Ìæ“¾
+	std::shared_ptr<TargetSelectorComponent> GetTargetSelectorComponent()const;
+
+	//MovementComponent‚Ìæ“¾
+	std::shared_ptr<MovementComponent> GetMovementComponent()const;
 
 private:
 	std::weak_ptr<TransformComponent> transform_component;				//s—ñ•”•i
