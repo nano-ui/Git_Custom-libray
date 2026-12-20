@@ -21,7 +21,7 @@ MovementBehaviorComponent::~MovementBehaviorComponent() = default;
 void MovementBehaviorComponent::Initialize()
 {
 	hash_key = UINT32_MAX;
-	value = 0;
+	value = -1;
 	is_setting = false;
 }
 
@@ -30,9 +30,18 @@ void MovementBehaviorComponent::Update(float elapsed_time)
 {
 	//ガード処理
 	if (!is_active)return;
-	
-
-
+	if (is_setting)
+	{
+		if (!IsSpecifiedValueEqual())
+		{
+			std::shared_ptr<MovementComponent> movement = movement_component.lock();
+			if (!movement)return;
+			constexpr float STOP_VELOCITY = 0.0f;
+			movement->Move(STOP_VELOCITY, STOP_VELOCITY);
+			movement->Turn(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
+			return;
+		}
+	}
 	//移動方法の処理
 	UpdateBehavior(elapsed_time);
 }
@@ -102,13 +111,12 @@ void MovementBehaviorComponent::UpdateMove(
 }
 
 //指定の値を等しいか判定
-bool MovementBehaviorComponent::IsSpecifiedValueEqual(const std::string& target_name)
+bool MovementBehaviorComponent::IsSpecifiedValueEqual()
 {
 	std::shared_ptr<Blackboard> board = blackboard.lock();
 	if (!board)return false;
-	uint32_t target_hash = board->GetKeyId(target_name);
-	int target_value = 0;
-	target_value = board->GetValue(target_hash, target_value);
+	int target_value = -1;
+	target_value = board->GetValue(hash_key, target_value);
 	return (value == target_value);
 }
 
@@ -137,12 +145,12 @@ void MovementBehaviorComponent::SetBlackboard(std::shared_ptr<Blackboard> board)
 }
 
 //文字列をハッシュに変換して設定
-void MovementBehaviorComponent::SetActivationCondition(const std::string& key_name)
+void MovementBehaviorComponent::SetActivationCondition(const std::string& key_name, const int condition_value)
 {
 	std::shared_ptr<Blackboard> board = blackboard.lock();
 	if (!board)return;
 	hash_key = board->GetKeyId(key_name);
-	value = board->GetValue(hash_key, value);
+	value = condition_value;
 	is_setting = true;
 }
 

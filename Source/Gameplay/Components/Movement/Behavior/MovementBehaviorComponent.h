@@ -45,7 +45,7 @@ protected:
 	void UpdateMove(float elapsed_time, DirectX::XMFLOAT3 move_velocity, DirectX::XMFLOAT3 turn_direction);
 
 	//指定の値を等しいか判定
-	bool IsSpecifiedValueEqual(const std::string& target_name);
+	bool IsSpecifiedValueEqual();
 
 public:
 	//TransformComponentの設定
@@ -61,7 +61,7 @@ public:
 	void SetBlackboard(std::shared_ptr<Blackboard> board);
 
 	//文字列をハッシュに変換して設定
-	void SetActivationCondition(const std::string& key_name);
+	void SetActivationCondition(const std::string& key_name, const int condition_value);
 
 protected:
 	//TransformComponentの取得
