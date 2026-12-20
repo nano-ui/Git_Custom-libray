@@ -11,6 +11,15 @@ class TargetSelectorComponent;
 class MovementComponent;
 class Blackboard;
 
+//移動の振る舞いの道具箱
+struct MovementBehaviorContext
+{
+	std::weak_ptr<TransformComponent> transform_component;				//行列部品
+	std::weak_ptr<TargetSelectorComponent> target_selector_component;	//対象選択部品
+	std::weak_ptr<MovementComponent> movement_component;				//移動部品
+	std::weak_ptr<Blackboard> blackboard;								//ブラックボード
+};
+
 //動きの振る舞い
 class MovementBehaviorComponent :public Component
 {
@@ -51,17 +60,8 @@ protected:
 	bool IsSpecifiedValueEqual();
 
 public:
-	//TransformComponentの設定
-	void SetTransformComponent(std::shared_ptr<TransformComponent> transform);
-
-	//TargetSelectorComponentの設定
-	void SetTargetSelectorComponent(std::shared_ptr<TargetSelectorComponent> target_selector);
-
-	//MovementComponentの設定
-	void SetMovementComponent(std::shared_ptr<MovementComponent> movement);
-
-	//Blackboardの設定
-	void SetBlackboard(std::shared_ptr<Blackboard> board);
+	//移動の道具箱の設定
+	void SetMovementBehaviorContext(const MovementBehaviorContext& context);
 
 	//文字列をハッシュに変換して設定
 	void SetActivationCondition(const std::string& key_name, const int condition_value);
@@ -77,10 +77,7 @@ protected:
 	std::shared_ptr<MovementComponent> GetMovementComponent()const;
 
 private:
-	std::weak_ptr<TransformComponent> transform_component;				//行列部品
-	std::weak_ptr<TargetSelectorComponent> target_selector_component;	//対象選択部品
-	std::weak_ptr<MovementComponent> movement_component;				//移動部品
-	std::weak_ptr<Blackboard> blackboard;								//ブラックボード
+	MovementBehaviorContext movement_behavior_context;					//移動の部品箱
 
 private:
 	uint32_t hash_key;		//鍵

@@ -212,20 +212,19 @@ void Allie::SetupComponent()
 	solder_thoughts->SetSituationBattleComponent(battle_situation);
 
 	//ˆÚ“®‚ÌU‚é•‘‚¢•”•i‚ğİ’è
+	MovementBehaviorContext new_movement_behavior_context = {};
+	new_movement_behavior_context.blackboard = blackboard;
+	new_movement_behavior_context.movement_component = movement_component;
+	new_movement_behavior_context.target_selector_component = target_selector;
+	new_movement_behavior_context.transform_component = transform_component;
 	movement_behavior = GetComponent<ChaseBehaviorComponent>();
 	if (!movement_behavior) movement_behavior = AddComponent<ChaseBehaviorComponent>();
+	movement_behavior->SetMovementBehaviorContext(new_movement_behavior_context);
 	movement_behavior->SetActivationCondition(soldier_thouger, static_cast<int>(SoldierThougths::Attack));
-	movement_behavior->SetTransformComponent(transform_component);
-	movement_behavior->SetMovementComponent(movement_component);
-	movement_behavior->SetTargetSelectorComponent(target_selector);
-	movement_behavior->SetBlackboard(blackboard);
 	movement_behavior = GetComponent<WithdrawBehaviorComponent>();
 	if (!movement_behavior) movement_behavior = AddComponent<WithdrawBehaviorComponent>();
+	movement_behavior->SetMovementBehaviorContext(new_movement_behavior_context);
 	movement_behavior->SetActivationCondition(soldier_thouger, static_cast<int>(SoldierThougths::Withdraw));
-	movement_behavior->SetTransformComponent(transform_component);
-	movement_behavior->SetMovementComponent(movement_component);
-	movement_behavior->SetTargetSelectorComponent(target_selector);
-	movement_behavior->SetBlackboard(blackboard);
 }
 
 

@@ -69,11 +69,11 @@ void MovementBehaviorComponent::SetupSerialization(JsonSerializer* serializer)
 bool MovementBehaviorComponent::TryGetTargetLocation(DirectX::XMFLOAT3& position, float& distance_sq)
 {
 	//ガード処理
-	std::shared_ptr<TargetSelectorComponent> target_selector = target_selector_component.lock();
+	std::shared_ptr<TargetSelectorComponent> target_selector = movement_behavior_context.target_selector_component.lock();
 	if (!target_selector)return false;
 	std::shared_ptr<TransformComponent> target_transform = target_selector->GetTransformComponent();
 	if (!target_transform)return false;
-	std::shared_ptr<TransformComponent> my_transform = transform_component.lock();
+	std::shared_ptr<TransformComponent> my_transform = movement_behavior_context.transform_component.lock();
 	if (!my_transform)return false;
 	//座標の取得
 	DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
@@ -95,7 +95,7 @@ void MovementBehaviorComponent::UpdateMove(
 	DirectX::XMFLOAT3 move_velocity,
 	DirectX::XMFLOAT3 turn_direction)
 {
-	std::shared_ptr<MovementComponent> movement = movement_component.lock();
+	std::shared_ptr<MovementComponent> movement = movement_behavior_context.movement_component.lock();
 	if (!movement)return;
 	//長さの算出
 	float move_length = std::sqrtf((move_velocity.x * move_velocity.x) + (move_velocity.z * move_velocity.z));
@@ -119,7 +119,7 @@ void MovementBehaviorComponent::UpdateMove(
 //停止処理
 void MovementBehaviorComponent::StopMove()
 {
-	std::shared_ptr<MovementComponent> movement = movement_component.lock();
+	std::shared_ptr<MovementComponent> movement = movement_behavior_context.movement_component.lock();
 	if (movement)
 	{
 		movement->Move(STOP_VELOCITY, STOP_VELOCITY);
@@ -129,35 +129,17 @@ void MovementBehaviorComponent::StopMove()
 //指定の値を等しいか判定
 bool MovementBehaviorComponent::IsSpecifiedValueEqual()
 {
-	std::shared_ptr<Blackboard> board = blackboard.lock();
+	std::shared_ptr<Blackboard> board = movement_behavior_context.blackboard.lock();
 	if (!board)return false;
 	int target_value = MISMATCHED_VALUES;
 	target_value = board->GetValue(hash_key, target_value);
 	return (value == target_value);
 }
 
-//TransformComponentの設定
-void MovementBehaviorComponent::SetTransformComponent(std::shared_ptr<TransformComponent> transform)
+//移動の道具箱の設定
+void MovementBehaviorComponent::SetMovementBehaviorContext(const MovementBehaviorContext& context)
 {
-	transform_component = transform;
-}
-
-//TargetSelectorComponentの設定
-void MovementBehaviorComponent::SetTargetSelectorComponent(std::shared_ptr<TargetSelectorComponent> target_selector)
-{
-	target_selector_component = target_selector;
-}
-
-//MovementComponentの設定
-void MovementBehaviorComponent::SetMovementComponent(std::shared_ptr<MovementComponent> movement)
-{
-	movement_component = movement;
-}
-
-//Blackboardの設定
-void MovementBehaviorComponent::SetBlackboard(std::shared_ptr<Blackboard> board)
-{
-	blackboard = board;
+	movement_behavior_context = context;
 }
 
 //文字列をハッシュに変換して設定
@@ -171,17 +153,17 @@ void MovementBehaviorComponent::SetActivationCondition(const std::string& key_na
 //TransformComponentの取得
 std::shared_ptr<TransformComponent> MovementBehaviorComponent::GetTransformComponent()const
 {
-	return transform_component.lock();
+	return movement_behavior_context.transform_component.lock();
 }
 
 //TargetSelectorComponentの取得
 std::shared_ptr<TargetSelectorComponent> MovementBehaviorComponent::GetTargetSelectorComponent() const
 {
-	return target_selector_component.lock();
+	return movement_behavior_context.target_selector_component.lock();
 }
 
 //MovementComponentの取得
 std::shared_ptr<MovementComponent> MovementBehaviorComponent::GetMovementComponent() const
 {
-	return movement_component.lock();
+	return movement_behavior_context.movement_component.lock();
 }
