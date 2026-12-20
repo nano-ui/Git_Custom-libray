@@ -214,14 +214,18 @@ void Allie::SetupComponent()
 	//ˆÚ“®‚ÌU‚é•‘‚¢•”•i‚ğİ’è
 	movement_behavior = GetComponent<ChaseBehaviorComponent>();
 	if (!movement_behavior) movement_behavior = AddComponent<ChaseBehaviorComponent>();
-	movement_behavior->SetActivationCondition(u8"’ÇÕ", static_cast<int>(SoldierThougths::Attack));
+	movement_behavior->SetActivationCondition(soldier_thouger, static_cast<int>(SoldierThougths::Attack));
 	movement_behavior->SetTransformComponent(transform_component);
 	movement_behavior->SetMovementComponent(movement_component);
 	movement_behavior->SetTargetSelectorComponent(target_selector);
 	movement_behavior->SetBlackboard(blackboard);
 	movement_behavior = GetComponent<WithdrawBehaviorComponent>();
 	if (!movement_behavior) movement_behavior = AddComponent<WithdrawBehaviorComponent>();
-	movement_behavior->SetActivationCondition(u8"‘Ş”ğ", static_cast<int>(SoldierThougths::Withdraw));
+	movement_behavior->SetActivationCondition(soldier_thouger, static_cast<int>(SoldierThougths::Withdraw));
+	movement_behavior->SetTransformComponent(transform_component);
+	movement_behavior->SetMovementComponent(movement_component);
+	movement_behavior->SetTargetSelectorComponent(target_selector);
+	movement_behavior->SetBlackboard(blackboard);
 }
 
 
