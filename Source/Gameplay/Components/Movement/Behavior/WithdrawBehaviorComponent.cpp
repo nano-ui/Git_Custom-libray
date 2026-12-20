@@ -1,5 +1,6 @@
 #include "WithdrawBehaviorComponent.h"
 #include "Serialization\JsonSerializer.h"
+#include "Gameplay\Common\Blackboard.h"
 #include "Gameplay\Components\Transform\TransformComponent.h"
 #include "Gameplay\Components\Movement\MovementComponent.h"
 #include "Gameplay\Components\Movement\Move\LinearMove.h"
@@ -7,6 +8,10 @@
 
 #include "imgui.h"
 
+namespace
+{
+	constexpr int MISMATCHED_VALUES = -1;	//どの条件とも一致しない
+}
 
 //コンストラクタ
 WithdrawBehaviorComponent::WithdrawBehaviorComponent()
@@ -23,6 +28,9 @@ WithdrawBehaviorComponent::~WithdrawBehaviorComponent() = default;
 void WithdrawBehaviorComponent::Initialize()
 {
 	limit_distance = 20.0f;
+	withdraw_hash = UINT32_MAX;
+	withdraw_value = MISMATCHED_VALUES;
+	is_widthdraw = false;
 }
 
 //Gui処理
@@ -75,4 +83,12 @@ void WithdrawBehaviorComponent::UpdateBehavior(float elapsed_time)
 
 	//移動処理
 	UpdateMove(elapsed_time, move_velocity, move_velocity);
+}
+
+//文字列をハッシュに変換して設定
+void WithdrawBehaviorComponent::SetActivationCondition(const std::string& key_name, const int condition_value)
+{
+	withdraw_hash = Blackboard::GetKeyId(key_name);
+	withdraw_value = condition_value;
+	is_widthdraw = true;
 }

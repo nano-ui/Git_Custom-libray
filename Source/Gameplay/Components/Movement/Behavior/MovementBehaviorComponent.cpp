@@ -39,7 +39,7 @@ void MovementBehaviorComponent::Update(float elapsed_time)
 	if (!is_active)return;
 
 	//ğŒ‚ªİ’è‚³‚ê‚Ä‚¢‚È‚¯‚ê‚Îí‚É“®‚­Bİ’è‚³‚ê‚Ä‚¢‚ê‚ÎğŒ‚ª‡‚¤‚Æ‚«‚¾‚¯“®‚­
-	bool is_running = !is_setting || IsSpecifiedValueEqual();
+	bool is_running = !is_setting || IsSpecifiedValueEqual(hash_key, value);
 
 	if (is_running)
 	{
@@ -127,12 +127,12 @@ void MovementBehaviorComponent::StopMove()
 }
 
 //w’è‚Ì’l‚ğ“™‚µ‚¢‚©”»’è
-bool MovementBehaviorComponent::IsSpecifiedValueEqual()
+bool MovementBehaviorComponent::IsSpecifiedValueEqual(uint32_t hash, int value)
 {
 	std::shared_ptr<Blackboard> board = movement_behavior_context.blackboard.lock();
 	if (!board)return false;
 	int target_value = MISMATCHED_VALUES;
-	target_value = board->GetValue(hash_key, target_value);
+	target_value = board->GetValue(hash, target_value);
 	return (value == target_value);
 }
 

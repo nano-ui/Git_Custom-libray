@@ -11,7 +11,7 @@ class TargetSelectorComponent;
 class MovementComponent;
 class Blackboard;
 
-//移動の振る舞いの道具箱
+//移動の部品箱
 struct MovementBehaviorContext
 {
 	std::weak_ptr<TransformComponent> transform_component;				//行列部品
@@ -57,14 +57,14 @@ protected:
 	void StopMove();
 
 	//指定の値を等しいか判定
-	bool IsSpecifiedValueEqual();
+	bool IsSpecifiedValueEqual(uint32_t hash, int value);
 
 public:
 	//移動の道具箱の設定
 	void SetMovementBehaviorContext(const MovementBehaviorContext& context);
 
 	//文字列をハッシュに変換して設定
-	void SetActivationCondition(const std::string& key_name, const int condition_value);
+	virtual void SetActivationCondition(const std::string& key_name, const int condition_value);
 
 protected:
 	//TransformComponentの取得
