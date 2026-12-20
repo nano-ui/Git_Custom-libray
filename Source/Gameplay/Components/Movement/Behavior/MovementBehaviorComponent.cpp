@@ -7,6 +7,11 @@
 
 #include <imgui.h>
 
+namespace
+{
+	constexpr int MISMATCHED_VALUES = -1;	//どの条件とも一致しない
+}
+
 //コンストラクタ
 MovementBehaviorComponent::MovementBehaviorComponent()
 {
@@ -21,8 +26,9 @@ MovementBehaviorComponent::~MovementBehaviorComponent() = default;
 void MovementBehaviorComponent::Initialize()
 {
 	hash_key = UINT32_MAX;
-	value = -1;
+	value = MISMATCHED_VALUES;
 	is_setting = false;
+	previous_movement = false;
 }
 
 //更新処理
@@ -30,20 +36,20 @@ void MovementBehaviorComponent::Update(float elapsed_time)
 {
 	//ガード処理
 	if (!is_active)return;
-	if (is_setting)
+
+	//条件が設定されていなければ常に動く。設定されていれば条件が合うときだけ動く
+	bool is_running = !is_setting || IsSpecifiedValueEqual();
+
+	if (is_running)
 	{
-		if (!IsSpecifiedValueEqual())
-		{
-			std::shared_ptr<MovementComponent> movement = movement_component.lock();
-			if (!movement)return;
-			constexpr float STOP_VELOCITY = 0.0f;
-			movement->Move(STOP_VELOCITY, STOP_VELOCITY);
-			movement->Turn(elapsed_time, STOP_VELOCITY, STOP_VELOCITY);
-			return;
-		}
+		UpdateBehavior(elapsed_time);
 	}
-	//移動方法の処理
-	UpdateBehavior(elapsed_time);
+	else if (previous_movement)
+	{
+		//動いていた → 止まった瞬間だけ入力を消す
+		StopMove();
+	}
+	previous_movement = is_running;
 }
 
 //Gui処理
@@ -110,12 +116,23 @@ void MovementBehaviorComponent::UpdateMove(
 	movement->Turn(elapsed_time, turn_direction.x, turn_direction.z);
 }
 
+//停止処理
+void MovementBehaviorComponent::StopMove()
+{
+	std::shared_ptr<MovementComponent> movement = movement_component.lock();
+	if (movement)
+	{
+		constexpr float STOP_VELOCITY = 0.0f;
+		movement->Move(STOP_VELOCITY, STOP_VELOCITY);
+	}
+}
+
 //指定の値を等しいか判定
 bool MovementBehaviorComponent::IsSpecifiedValueEqual()
 {
 	std::shared_ptr<Blackboard> board = blackboard.lock();
 	if (!board)return false;
-	int target_value = -1;
+	int target_value = MISMATCHED_VALUES;
 	target_value = board->GetValue(hash_key, target_value);
 	return (value == target_value);
 }

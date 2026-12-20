@@ -44,6 +44,9 @@ protected:
 	//移動処理
 	void UpdateMove(float elapsed_time, DirectX::XMFLOAT3 move_velocity, DirectX::XMFLOAT3 turn_direction);
 
+	//停止処理
+	void StopMove();
+
 	//指定の値を等しいか判定
 	bool IsSpecifiedValueEqual();
 
@@ -80,8 +83,9 @@ private:
 	std::weak_ptr<Blackboard> blackboard;								//ブラックボード
 
 private:
-	uint32_t hash_key;	//鍵
-	int value;			//値
-	bool is_setting;	//設定フラグ
+	uint32_t hash_key;		//鍵
+	int value;				//値
+	bool is_setting;		//設定フラグ
+	bool previous_movement;	//前回の動き
 };
 
