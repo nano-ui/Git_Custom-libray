@@ -60,17 +60,17 @@ DirectX::XMFLOAT3 CircularMove::UpdateCircular
 	//--------------------------------
 	//正規化して速度ベクトルを算出
 	//--------------------------------
-	diff.x = (diff.x / distance) * speed;	//X軸の速度ベクトルを算出
-	diff.y = (diff.y / distance) * speed;	//Y軸の速度ベクトルを算出
-	diff.z = (diff.z / distance) * speed;	//Z軸の速度ベクトルを算出
+	diff.x = (diff.x / distance);	//X軸の速度ベクトルを算出
+	diff.y = (diff.y / distance);	//Y軸の速度ベクトルを算出
+	diff.z = (diff.z / distance);	//Z軸の速度ベクトルを算出
 
 	//-------------------------
 	//接線ベクトルを算出
 	//-------------------------
 	float tangent_x;	//X軸の接線ベクトル
 	float tangent_z;	//Z軸の接線ベクトル
-	tangent_x = -diff.z * direction;	//X軸の接線ベクトルを算出
-	tangent_z = diff.x * direction;		//Z軸の接線ベクトルを算出
+	tangent_x = -diff.z * direction * speed;	//X軸の接線ベクトルを算出
+	tangent_z = diff.x * direction * speed;		//Z軸の接線ベクトルを算出
 
 	//-------------------------
 	//補正ベクトルを作成
