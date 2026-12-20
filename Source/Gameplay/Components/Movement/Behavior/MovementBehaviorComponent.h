@@ -1,6 +1,7 @@
 #pragma once
 #include "Gameplay\Components\Base\Component.h"
 
+#include <cstdint>
 #include <memory>
 #include <DirectXMath.h>
 
@@ -8,6 +9,7 @@ class JsonSerializer;
 class TransformComponent;
 class TargetSelectorComponent;
 class MovementComponent;
+class Blackboard;
 
 //動きの振る舞い
 class MovementBehaviorComponent :public Component
@@ -52,6 +54,12 @@ public:
 	//MovementComponentの設定
 	void SetMovementComponent(std::shared_ptr<MovementComponent> movement);
 
+	//Blackboardの設定
+	void SetBlackboard(std::shared_ptr<Blackboard> board);
+
+	//文字列をハッシュに変換して設定
+	void SetKey(const std::string& key_name);
+
 protected:
 	//TransformComponentの取得
 	std::shared_ptr<TransformComponent> GetTransformComponent()const;
@@ -66,5 +74,9 @@ private:
 	std::weak_ptr<TransformComponent> transform_component;				//行列部品
 	std::weak_ptr<TargetSelectorComponent> target_selector_component;	//対象選択部品
 	std::weak_ptr<MovementComponent> movement_component;				//移動部品
+	std::weak_ptr<Blackboard> blackboard;								//ブラックボード
+
+private:
+	uint32_t hash_key;	//鍵
 };
 

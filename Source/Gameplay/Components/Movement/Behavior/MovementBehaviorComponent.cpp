@@ -1,5 +1,7 @@
 #include "MovementBehaviorComponent.h"
 #include "Serialization\JsonSerializer.h"
+#include "Utility\ConvertUtility.h"
+#include "Gameplay\Common\Blackboard.h"
 #include "Gameplay\Components\Transform\TransformComponent.h"
 #include "Gameplay\Components\Movement\MovementComponent.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
@@ -18,7 +20,7 @@ MovementBehaviorComponent::~MovementBehaviorComponent() = default;
 //初期化処理
 void MovementBehaviorComponent::Initialize()
 {
-
+	hash_key = UINT32_MAX;
 }
 
 //更新処理
@@ -110,6 +112,18 @@ void MovementBehaviorComponent::SetTargetSelectorComponent(std::shared_ptr<Targe
 void MovementBehaviorComponent::SetMovementComponent(std::shared_ptr<MovementComponent> movement)
 {
 	movement_component = movement;
+}
+
+//Blackboardの設定
+void MovementBehaviorComponent::SetBlackboard(std::shared_ptr<Blackboard> board)
+{
+	blackboard = board;
+}
+
+//文字列をハッシュに変換して設定
+void MovementBehaviorComponent::SetKey(const std::string& key_name)
+{
+	hash_key = ConvertUtility::CalculateHash(key_name);
 }
 
 //TransformComponentの取得

@@ -606,6 +606,9 @@
     <ClCompile Include="Source\Gameplay\Components\Movement\Behavior\ChaseBehaviorComponent.cpp">
       <Filter>Source\Gameplay\Components\Movement\Behavior\ChaseBehaviorComponent</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent.cpp">
+      <Filter>Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1201,6 +1204,9 @@
     </ClInclude>
     <ClInclude Include="Source\Gameplay\Components\Movement\Behavior\ChaseBehaviorComponent.h">
       <Filter>Source\Gameplay\Components\Movement\Behavior\ChaseBehaviorComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent.h">
+      <Filter>Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1964,6 +1970,9 @@
     </Filter>
     <Filter Include="Source\Gameplay\Components\Movement\Behavior\ChaseBehaviorComponent">
       <UniqueIdentifier>{0c16ec26-d5be-4363-848b-9787246c1026}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent">
+      <UniqueIdentifier>{ee562878-2d7a-4b34-937f-2c9f2642f893}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

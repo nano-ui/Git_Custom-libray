@@ -217,6 +217,7 @@ void Allie::SetupComponent()
 	movement_behavior->SetTransformComponent(transform_component);
 	movement_behavior->SetMovementComponent(movement_component);
 	movement_behavior->SetTargetSelectorComponent(target_selector);
+	movement_behavior->SetBlackboard(blackboard);
 }
 
 
