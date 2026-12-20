@@ -57,14 +57,14 @@ protected:
 	void StopMove();
 
 	//指定の値を等しいか判定
-	bool IsSpecifiedValueEqual(uint32_t hash, int value);
+	bool IsSpecifiedValueEqual(uint32_t hash, int compare_value);
 
 public:
 	//移動の道具箱の設定
 	void SetMovementBehaviorContext(const MovementBehaviorContext& context);
 
 	//文字列をハッシュに変換して設定
-	virtual void SetActivationCondition(const std::string& key_name, const int condition_value);
+	void SetActivationCondition(const std::string& key_name, const int condition_value);
 
 protected:
 	//TransformComponentの取得
@@ -84,5 +84,8 @@ private:
 	int value;				//値
 	bool is_setting;		//設定フラグ
 	bool was_running;		//前回の動き
+
+protected:
+	static constexpr int MISMATCHED_VALUES = -1;	//どの条件とも一致しない
 };
 

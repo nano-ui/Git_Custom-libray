@@ -9,7 +9,6 @@
 
 namespace
 {
-	constexpr int MISMATCHED_VALUES = -1;	//‚Ç‚ÌğŒ‚Æ‚àˆê’v‚µ‚È‚¢
 	constexpr float STOP_VELOCITY = 0.0f;	//’â~‘¬“x
 }
 
@@ -127,13 +126,12 @@ void MovementBehaviorComponent::StopMove()
 }
 
 //w’è‚Ì’l‚ğ“™‚µ‚¢‚©”»’è
-bool MovementBehaviorComponent::IsSpecifiedValueEqual(uint32_t hash, int value)
+bool MovementBehaviorComponent::IsSpecifiedValueEqual(uint32_t hash, int compare_value)
 {
 	std::shared_ptr<Blackboard> board = movement_behavior_context.blackboard.lock();
 	if (!board)return false;
-	int target_value = MISMATCHED_VALUES;
-	target_value = board->GetValue(hash, target_value);
-	return (value == target_value);
+	compare_value = board->GetValue(hash, compare_value);
+	return (value == compare_value);
 }
 
 //ˆÚ“®‚Ì“¹‹ï” ‚Ìİ’è
