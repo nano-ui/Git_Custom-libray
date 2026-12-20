@@ -3,7 +3,6 @@
 
 #include <DirectXMath.h>
 #include <algorithm>
-#include <cstdint>
 
 struct HWND__;
 
@@ -46,19 +45,7 @@ public:
 		 return 1.0f - ConvertNormalized(current_value, min_value, max_value);
 	 }
 
-	 //文字列をビットに変換
-	 static constexpr uint32_t CalculateHash(std::string_view variable_name)
-	 {
-		 constexpr uint32_t FNV_OFFSET_BASIC = 2166136261u;	//ハッシュ計算のスタート地点
-		 uint32_t hash_value = FNV_OFFSET_BASIC;
+private:
 
-		 for (char c : variable_name)
-		 {
-			 hash_value ^= static_cast<uint32_t>(c);
-			 constexpr uint32_t FNV_PRIME = 16777619u;			//掛け合わせる素数
-			 hash_value *= FNV_PRIME;
-		 }
-		 return hash_value;
-	 }
 };
 

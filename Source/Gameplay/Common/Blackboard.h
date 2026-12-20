@@ -10,7 +10,6 @@
 #include <memory>
 #include <string_view>
 
-#include "Utility\ConvertUtility.h"
 #include "Engine\Core\Log\Log.h"
 #include <variant>
 
@@ -50,7 +49,7 @@ public:
 			LOG_ERROR({ u8"İ’è" }, u8"İ’è‚³‚ê‚½•Ï”‚ÌŒ^‚ª“o˜^‚Å‚«‚éŒ^‚Å‚Í‚ ‚è‚Ü‚¹‚ñ‚Å‚µ‚½");
 			return;
 		}
-		uint32_t hash_key = ConvertUtility::CalculateHash(variable_name);
+		uint32_t hash_key = CalculateHash(variable_name);
 		auto iterator = data_map.find(hash_key);
 		if (iterator != data_map.end())
 		{
@@ -78,7 +77,7 @@ public:
 		if constexpr(std::is_constructible_v<BlackboardValue, T>)
 		{
 			//İ’è
-			uint32_t hash_key = ConvertUtility::CalculateHash(variable_name);
+			uint32_t hash_key = CalculateHash(variable_name);
 			data_map[hash_key].getter = nullptr;
 			data_map[hash_key].value = value;
 			name_map[hash_key] = variable_name;
@@ -95,7 +94,7 @@ public:
 	T GetValue(const std::string& variable_name, const T& value)const
 	{
 		//î•ñ‚ÌŒŸõ
-		uint32_t hash_key = ConvertUtility::CalculateHash(variable_name);
+		uint32_t hash_key = CalculateHash(variable_name);
 		auto iterator = data_map.find(hash_key);
 		if (iterator == data_map.end())
 		{
@@ -144,7 +143,7 @@ public:
 	bool TryGetValue(const std::string& variable_name, T& value)const
 	{
 		//î•ñ‚ÌŒŸõ
-		uint32_t hash_key = ConvertUtility::CalculateHash(variable_name);
+		uint32_t hash_key = CalculateHash(variable_name);
 		auto iterator = data_map.find(hash_key);
 		if (iterator == data_map.end())
 		{
@@ -194,7 +193,25 @@ public:
 	std::vector<std::string> GetRegisteredNames()const;
 
 	//•Ï”–¼‚ÌID‚ğæ“¾
-	static uint32_t GetKeyId(const std::string& variable_name) { return ConvertUtility::CalculateHash(variable_name); }
+	static uint32_t GetKeyId(const std::string& variable_name) { return CalculateHash(variable_name); }
+
+private:
+	//•¶š—ñ‚ğƒrƒbƒg‚É•ÏŠ·
+	static constexpr uint32_t CalculateHash(std::string_view variable_name)
+	{
+		uint32_t hash_value = FNV_OFFSET_BASIC;
+
+		for (char c : variable_name)
+		{
+			hash_value ^= static_cast<uint32_t>(c);
+			hash_value *= FNV_PRIME;
+		}
+		return hash_value;
+	}
+
+private:
+	static constexpr uint32_t FNV_OFFSET_BASIC = 2166136261u;	//ƒnƒbƒVƒ…ŒvZ‚ÌƒXƒ^[ƒg’n“_
+	static constexpr uint32_t FNV_PRIME = 16777619u;			//Š|‚¯‡‚í‚¹‚é‘f”
 
 private:
 	std::unordered_map<uint32_t, BlackboardEntry> data_map;	//“o˜^î•ñ‚Ì«‘

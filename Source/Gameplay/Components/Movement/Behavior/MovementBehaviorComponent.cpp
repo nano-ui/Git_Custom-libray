@@ -1,6 +1,5 @@
 #include "MovementBehaviorComponent.h"
 #include "Serialization\JsonSerializer.h"
-#include "Utility\ConvertUtility.h"
 #include "Gameplay\Common\Blackboard.h"
 #include "Gameplay\Components\Transform\TransformComponent.h"
 #include "Gameplay\Components\Movement\MovementComponent.h"
@@ -12,6 +11,7 @@
 MovementBehaviorComponent::MovementBehaviorComponent()
 {
 	SetComponentName(u8"動きの振る舞い");
+	Initialize();
 }
 
 //デストラクタ
@@ -21,6 +21,8 @@ MovementBehaviorComponent::~MovementBehaviorComponent() = default;
 void MovementBehaviorComponent::Initialize()
 {
 	hash_key = UINT32_MAX;
+	value = 0;
+	is_setting = false;
 }
 
 //更新処理
@@ -28,6 +30,9 @@ void MovementBehaviorComponent::Update(float elapsed_time)
 {
 	//ガード処理
 	if (!is_active)return;
+	
+
+
 	//移動方法の処理
 	UpdateBehavior(elapsed_time);
 }
@@ -96,6 +101,17 @@ void MovementBehaviorComponent::UpdateMove(
 	movement->Turn(elapsed_time, turn_direction.x, turn_direction.z);
 }
 
+//指定の値を等しいか判定
+bool MovementBehaviorComponent::IsSpecifiedValueEqual(const std::string& target_name)
+{
+	std::shared_ptr<Blackboard> board = blackboard.lock();
+	if (!board)return false;
+	uint32_t target_hash = board->GetKeyId(target_name);
+	int target_value = 0;
+	target_value = board->GetValue(target_hash, target_value);
+	return (value == target_value);
+}
+
 //TransformComponentの設定
 void MovementBehaviorComponent::SetTransformComponent(std::shared_ptr<TransformComponent> transform)
 {
@@ -121,9 +137,13 @@ void MovementBehaviorComponent::SetBlackboard(std::shared_ptr<Blackboard> board)
 }
 
 //文字列をハッシュに変換して設定
-void MovementBehaviorComponent::SetKey(const std::string& key_name)
+void MovementBehaviorComponent::SetActivationCondition(const std::string& key_name)
 {
-	hash_key = ConvertUtility::CalculateHash(key_name);
+	std::shared_ptr<Blackboard> board = blackboard.lock();
+	if (!board)return;
+	hash_key = board->GetKeyId(key_name);
+	value = board->GetValue(hash_key, value);
+	is_setting = true;
 }
 
 //TransformComponentの取得
