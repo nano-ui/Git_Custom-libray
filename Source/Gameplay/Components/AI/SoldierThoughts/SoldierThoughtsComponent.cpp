@@ -21,6 +21,7 @@ SoldierThoughtsComponent::SoldierThoughtsComponent()
 	current_thougths = SoldierThougths::None;
 	withdraw_thoughts = SoldierWithdrawThoughts::None;
 	turn_away_ratoi = DEFALUT_TURN_AWAY_RATOI;
+	circumvention_weigth = 0.3f;
 }
 
 //デストラクタ
@@ -50,6 +51,7 @@ void SoldierThoughtsComponent::RenderGui()
 		constexpr float MIN_LIMIT = 0.0f;
 		constexpr float MAX_LIMIT = 1.0f;
 		ImGui::DragFloat(u8"背を向ける割合", &turn_away_ratoi, DRAG_SPPED, MIN_LIMIT, MAX_LIMIT);
+		ImGui::DragFloat(u8"回り込みの重み", &circumvention_weigth, DRAG_SPPED, MIN_LIMIT, MAX_LIMIT);
 
 		ImGui::Text(u8"現在の逃げる思考:");
 		ImGui::SameLine();
@@ -75,6 +77,7 @@ void SoldierThoughtsComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
 	serializer->RegisterVariable(u8"背を向ける割合", &turn_away_ratoi, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"回り込みの重み", &circumvention_weigth, SerializeTarget::Detail);
 }
 
 //思考の枠組みの設定
@@ -150,7 +153,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return situation->IsTarget();
 		}
 	);
-	utility_ai->AddRequirements(id, u8"体力", [this]()
+	utility_ai->AddBonus(id, u8"体力", [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
@@ -161,17 +164,17 @@ void SoldierThoughtsComponent::SetupThoughts()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
-			return situation->CalculateBehindRatio();
+			return 1.0f - situation->CalculateBehindRatio();
 		}
 	);
 	utility_ai->AddBonus(id, u8"対象の体力", [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
-			return 1.0f - situation->CalculateTargetHelthRatio();
+			return situation->CalculateTargetHelthRatio();
 		}
 	);
-	utility_ai->SetWeight(id, 0.8f);
+	utility_ai->SetWeight(id, circumvention_weigth);
 	thougths_map[id] = SoldierThougths::Circumvention;
 
 	utility_ai->RegisterCallback([this](size_t id)

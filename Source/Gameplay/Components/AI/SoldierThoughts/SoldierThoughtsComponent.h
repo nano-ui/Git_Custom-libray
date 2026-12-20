@@ -63,5 +63,6 @@ private:
 	SoldierThougths current_thougths;							//現在の思考
 	SoldierWithdrawThoughts withdraw_thoughts;					//逃げる思考
 	float turn_away_ratoi;										//背を向けて逃げる閾値
+	float circumvention_weigth;									//回り込みの重み
 };
 
