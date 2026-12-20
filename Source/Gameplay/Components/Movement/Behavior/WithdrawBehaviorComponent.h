@@ -30,16 +30,16 @@ public:
 	void UpdateBehavior(float elapsed_time)override;
 
 public:
-	//文字列をハッシュに変換して設定
-	void SetWidthdrawCondition(const std::string& key_name, const int condition_value);
+	//向く方向の設定
+	void SetFaceTargetCondition(const std::string& key_name, const int condition_value);
 
 private:
 	std::unique_ptr<LinearMove> linear_move;	//直進移動
 
 private:
-	float limit_distance;	//制限距離
-	uint32_t withdraw_hash;	//退避のハッシュ値
-	int withdraw_value;		//退避の値
-	bool is_withdraw;		//退避フラグ
+	float limit_distance;		//制限距離
+	uint32_t face_target_hash;	//向く方向のハッシュ値
+	int face_target_value;			//退避の値
+	bool is_face_target;			//退避フラグ
 };
 

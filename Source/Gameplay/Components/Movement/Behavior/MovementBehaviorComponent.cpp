@@ -130,8 +130,9 @@ bool MovementBehaviorComponent::IsSpecifiedValueEqual(uint32_t hash, int compare
 {
 	std::shared_ptr<Blackboard> board = movement_behavior_context.blackboard.lock();
 	if (!board)return false;
-	compare_value = board->GetValue(hash, compare_value);
-	return (value == compare_value);
+	int target_value = MISMATCHED_VALUES;
+	target_value = board->GetValue(hash, target_value);
+	return (compare_value == target_value);
 }
 
 //ˆÚ“®‚Ì“¹‹ï” ‚Ìİ’è

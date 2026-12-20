@@ -23,9 +23,9 @@ WithdrawBehaviorComponent::~WithdrawBehaviorComponent() = default;
 void WithdrawBehaviorComponent::Initialize()
 {
 	limit_distance = 20.0f;
-	withdraw_hash = UINT32_MAX;
-	withdraw_value = MISMATCHED_VALUES;
-	is_withdraw = false;
+	face_target_hash = UINT32_MAX;
+	face_target_value = MISMATCHED_VALUES;
+	is_face_target = false;
 }
 
 //Guiˆ—
@@ -77,7 +77,7 @@ void WithdrawBehaviorComponent::UpdateBehavior(float elapsed_time)
 	move_velocity.z *= REVERSE;
 	DirectX::XMFLOAT3 turn_velocity = move_velocity;
 	//ˆÚ“®ˆ—
-	if (is_withdraw && IsSpecifiedValueEqual(withdraw_hash, withdraw_value))
+	if (is_face_target && IsSpecifiedValueEqual(face_target_hash, face_target_value))
 	{
 		turn_velocity.x *= REVERSE;
 		turn_velocity.y *= REVERSE;
@@ -86,10 +86,10 @@ void WithdrawBehaviorComponent::UpdateBehavior(float elapsed_time)
 	UpdateMove(elapsed_time, move_velocity, turn_velocity);
 }
 
-//•¶š—ñ‚ğƒnƒbƒVƒ…‚É•ÏŠ·‚µ‚Äİ’è
-void WithdrawBehaviorComponent::SetWithdrawCondition(const std::string& key_name, const int condition_value)
+//Œü‚­•ûŒü‚Ìİ’è
+void WithdrawBehaviorComponent::SetFaceTargetCondition(const std::string& key_name, const int condition_value)
 {
-	withdraw_hash = Blackboard::GetKeyId(key_name);
-	withdraw_value = condition_value;
-	is_withdraw = true;
+	face_target_hash = Blackboard::GetKeyId(key_name);
+	face_target_value = condition_value;
+	is_face_target = true;
 }
