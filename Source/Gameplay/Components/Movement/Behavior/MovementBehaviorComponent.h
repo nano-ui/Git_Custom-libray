@@ -43,6 +43,9 @@ public:
 	void SetupSerialization(JsonSerializer* serializer)override;
 
 public:
+	//移動の振る舞いの開始
+	virtual void OnBehaviorStart() {}
+
 	//移動の振る舞いの更新処理
 	virtual void UpdateBehavior(float elapsed_time) = 0;
 

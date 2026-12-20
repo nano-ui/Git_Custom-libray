@@ -2,12 +2,9 @@
 #include "Gameplay\Common\Blackboard.h"
 
 //コンストラクタ
-CircularMove::CircularMove(uint32_t speed_k, uint32_t dir_k, uint32_t dist_k, uint32_t weight_k)
+CircularMove::CircularMove()
 {
-	//speed_key = speed_k;
-	//direction_key = dir_k;
-	//base_distance_key = dist_k;
-	//correction_weight_key = weight_k;
+
 }
 
 //更新

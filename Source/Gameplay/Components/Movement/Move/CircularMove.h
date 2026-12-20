@@ -10,12 +10,7 @@ class CircularMove : public MoveBase
 {
 public:
 	//コンストラクタ
-	CircularMove(
-		uint32_t speed_k,
-		uint32_t dir_k,
-		uint32_t dist_k,
-		uint32_t weight_k
-	);
+	CircularMove();
 
 	//デストラクタ
 	virtual ~CircularMove() = default;
@@ -55,11 +50,5 @@ private:
 	{
 		return { 0.0f,0.0f,0.0f };
 	}
-
-private:
-	//uint32_t speed_key;					//速度取得用のハッシュキー
-	//uint32_t direction_key;				//回転方向取得用のハッシュキー
-	//uint32_t base_distance_key;			//維持距離取得用のハッシュキー
-	//uint32_t correction_weight_key;		//補正の強さ取得用のハッシュキー
 };
 

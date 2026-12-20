@@ -21,7 +21,7 @@ SoldierThoughtsComponent::SoldierThoughtsComponent()
 	current_thougths = SoldierThougths::None;
 	withdraw_thoughts = SoldierWithdrawThoughts::None;
 	turn_away_ratoi = DEFALUT_TURN_AWAY_RATOI;
-	circumvention_weigth = 0.3f;
+	circumvention_weight = 0.3f;
 }
 
 //デストラクタ
@@ -51,7 +51,7 @@ void SoldierThoughtsComponent::RenderGui()
 		constexpr float MIN_LIMIT = 0.0f;
 		constexpr float MAX_LIMIT = 1.0f;
 		ImGui::DragFloat(u8"背を向ける割合", &turn_away_ratoi, DRAG_SPPED, MIN_LIMIT, MAX_LIMIT);
-		ImGui::DragFloat(u8"回り込みの重み", &circumvention_weigth, DRAG_SPPED, MIN_LIMIT, MAX_LIMIT);
+		ImGui::DragFloat(u8"回り込みの重み", &circumvention_weight, DRAG_SPPED, MIN_LIMIT, MAX_LIMIT);
 
 		ImGui::Text(u8"現在の逃げる思考:");
 		ImGui::SameLine();
@@ -77,7 +77,7 @@ void SoldierThoughtsComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
 	serializer->RegisterVariable(u8"背を向ける割合", &turn_away_ratoi, SerializeTarget::Detail);
-	serializer->RegisterVariable(u8"回り込みの重み", &circumvention_weigth, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"回り込みの重み", &circumvention_weight, SerializeTarget::Detail);
 }
 
 //思考の枠組みの設定
@@ -174,7 +174,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return situation->CalculateTargetHelthRatio();
 		}
 	);
-	utility_ai->SetWeight(id, circumvention_weigth);
+	utility_ai->SetWeight(id, circumvention_weight);
 	thougths_map[id] = SoldierThougths::Circumvention;
 
 	utility_ai->RegisterCallback([this](size_t id)
