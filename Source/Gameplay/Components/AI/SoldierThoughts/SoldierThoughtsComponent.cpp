@@ -142,6 +142,38 @@ void SoldierThoughtsComponent::SetupThoughts()
 	);
 	thougths_map[id] = SoldierThougths::Withdraw;
 
+	id = utility_ai->RegisterAction(u8"‰ñ‚è‚İ");
+	utility_ai->AddRequirements(id, u8"‘ÎÛ‚Ì‘¶İ", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return situation->IsTarget();
+		}
+	);
+	utility_ai->AddRequirements(id, u8"‘Ì—Í", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return 1.0f - situation->CalculateHelthRatio();
+		}
+	);
+	utility_ai->AddBonus(id, u8"”w–Ê“x", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return situation->CalculateBehindRatio();
+		}
+	);
+	utility_ai->AddBonus(id, u8"‘ÎÛ‚Ì‘Ì—Í", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return 1.0f - situation->CalculateTargetHelthRatio();
+		}
+	);
+	utility_ai->SetWeight(id, 0.8f);
+	thougths_map[id] = SoldierThougths::Circumvention;
+
 	utility_ai->RegisterCallback([this](size_t id)
 		{
 			withdraw_thoughts = SoldierWithdrawThoughts::None;

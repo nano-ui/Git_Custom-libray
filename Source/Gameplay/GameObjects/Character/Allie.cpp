@@ -221,10 +221,12 @@ void Allie::SetupComponent()
 	if (!movement_behavior) movement_behavior = AddComponent<ChaseBehaviorComponent>();
 	movement_behavior->SetMovementBehaviorContext(new_movement_behavior_context);
 	movement_behavior->SetActivationCondition(soldier_thouger, static_cast<int>(SoldierThougths::Attack));
-	movement_behavior = GetComponent<WithdrawBehaviorComponent>();
-	if (!movement_behavior) movement_behavior = AddComponent<WithdrawBehaviorComponent>();
-	movement_behavior->SetMovementBehaviorContext(new_movement_behavior_context);
-	movement_behavior->SetActivationCondition(soldier_thouger, static_cast<int>(SoldierThougths::Withdraw));
+	//退避の振る舞い（退く部品の型で受け取り、向き方の条件も設定する）
+	std::shared_ptr<WithdrawBehaviorComponent> withdraw_behavior = GetComponent<WithdrawBehaviorComponent>();
+	if (!withdraw_behavior) withdraw_behavior = AddComponent<WithdrawBehaviorComponent>();
+	withdraw_behavior->SetMovementBehaviorContext(new_movement_behavior_context);
+	withdraw_behavior->SetActivationCondition(soldier_thouger, static_cast<int>(SoldierThougths::Withdraw));
+	withdraw_behavior->SetFaceTargetCondition(withdraw_thouger, static_cast<int>(SoldierWithdrawThoughts::WaitAndSee));
 }
 
 

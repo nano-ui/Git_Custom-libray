@@ -7,9 +7,10 @@ inline const std::string withdraw_thouger = u8"逃げる思考";	//逃げる思考
 //兵士の思考種別
 enum class SoldierThougths
 {
-	None,		//無し
-	Attack,		//攻める
-	Withdraw,	//退く
+	None,			//無し
+	Attack,			//攻める
+	Withdraw,		//退く
+	Circumvention,	//回り込み
 };
 
 //兵士の逃げる思考種別

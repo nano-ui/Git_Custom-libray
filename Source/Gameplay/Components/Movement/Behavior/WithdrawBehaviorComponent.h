@@ -39,7 +39,7 @@ private:
 private:
 	float limit_distance;		//制限距離
 	uint32_t face_target_hash;	//向く方向のハッシュ値
-	int face_target_value;			//退避の値
-	bool is_face_target;			//退避フラグ
+	int face_target_value;		//向く方向の値
+	bool is_face_target;		//向く方向のフラグ
 };
 
