@@ -10,6 +10,7 @@
 namespace
 {
 	constexpr int MISMATCHED_VALUES = -1;	//どの条件とも一致しない
+	constexpr float STOP_VELOCITY = 0.0f;	//停止速度
 }
 
 //コンストラクタ
@@ -28,7 +29,7 @@ void MovementBehaviorComponent::Initialize()
 	hash_key = UINT32_MAX;
 	value = MISMATCHED_VALUES;
 	is_setting = false;
-	previous_movement = false;
+	was_running = false;
 }
 
 //更新処理
@@ -44,12 +45,12 @@ void MovementBehaviorComponent::Update(float elapsed_time)
 	{
 		UpdateBehavior(elapsed_time);
 	}
-	else if (previous_movement)
+	else if (was_running)
 	{
 		//動いていた → 止まった瞬間だけ入力を消す
 		StopMove();
 	}
-	previous_movement = is_running;
+	was_running = is_running;
 }
 
 //Gui処理
@@ -102,7 +103,6 @@ void MovementBehaviorComponent::UpdateMove(
 	constexpr float EPSILON_DISTANCE = 1.0E-4F;
 	if (move_length <= EPSILON_DISTANCE)
 	{
-		constexpr float STOP_VELOCITY = 0.0f;
 		movement->Move(STOP_VELOCITY, STOP_VELOCITY);
 	}
 	else
@@ -122,7 +122,6 @@ void MovementBehaviorComponent::StopMove()
 	std::shared_ptr<MovementComponent> movement = movement_component.lock();
 	if (movement)
 	{
-		constexpr float STOP_VELOCITY = 0.0f;
 		movement->Move(STOP_VELOCITY, STOP_VELOCITY);
 	}
 }
@@ -164,9 +163,7 @@ void MovementBehaviorComponent::SetBlackboard(std::shared_ptr<Blackboard> board)
 //文字列をハッシュに変換して設定
 void MovementBehaviorComponent::SetActivationCondition(const std::string& key_name, const int condition_value)
 {
-	std::shared_ptr<Blackboard> board = blackboard.lock();
-	if (!board)return;
-	hash_key = board->GetKeyId(key_name);
+	hash_key = Blackboard::GetKeyId(key_name);
 	value = condition_value;
 	is_setting = true;
 }

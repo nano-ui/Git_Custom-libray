@@ -86,6 +86,6 @@ private:
 	uint32_t hash_key;		//鍵
 	int value;				//値
 	bool is_setting;		//設定フラグ
-	bool previous_movement;	//前回の動き
+	bool was_running;		//前回の動き
 };
 
