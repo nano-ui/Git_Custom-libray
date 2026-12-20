@@ -17,6 +17,7 @@
 #include "Gameplay\Components\Movement\Behavior\MovementBehaviorComponent.h"
 #include "Gameplay\Components\Movement\Behavior\ChaseBehaviorComponent.h"
 #include "Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent.h"
+#include "Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent.h"
 #include "Gameplay\Components\Combat\CombatComponent.h"
 #include "Gameplay\Components\AI\Situation\SituationBattleComponent.h"
 #include "Gameplay\Common\Blackboard.h"
@@ -227,6 +228,11 @@ void Allie::SetupComponent()
 	withdraw_behavior->SetMovementBehaviorContext(new_movement_behavior_context);
 	withdraw_behavior->SetActivationCondition(soldier_thouger, static_cast<int>(SoldierThougths::Withdraw));
 	withdraw_behavior->SetFaceTargetCondition(withdraw_thouger, static_cast<int>(SoldierWithdrawThoughts::WaitAndSee));
+	//‰ñ‚è‚İ‚ÌU‚é•‘‚¢
+	std::shared_ptr<CircumventionBehaviorComponent> circumvention_behavior = GetComponent<CircumventionBehaviorComponent>();
+	if (!circumvention_behavior) circumvention_behavior = AddComponent<CircumventionBehaviorComponent>();
+	circumvention_behavior->SetMovementBehaviorContext(new_movement_behavior_context);
+	circumvention_behavior->SetActivationCondition(soldier_thouger, static_cast<int>(SoldierThougths::Circumvention));
 }
 
 

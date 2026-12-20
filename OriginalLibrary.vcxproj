@@ -354,6 +354,7 @@
     <ClCompile Include="Source\Gameplay\Components\Editor\StateMachineComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Model\ModelComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Movement\Behavior\ChaseBehaviorComponent.cpp" />
+    <ClCompile Include="Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Movement\Behavior\MovementBehaviorComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Movement\MovementComponent.cpp" />
@@ -549,6 +550,7 @@
     <ClInclude Include="Source\Gameplay\Components\Editor\StateMachineComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Model\ModelComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Movement\Behavior\ChaseBehaviorComponent.h" />
+    <ClInclude Include="Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Movement\Behavior\MovementBehaviorComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Movement\MovementComponent.h" />

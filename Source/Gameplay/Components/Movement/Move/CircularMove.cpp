@@ -76,8 +76,8 @@ DirectX::XMFLOAT3 CircularMove::UpdateCircular
 	//補正ベクトルを作成
 	//-------------------------
 	float dist_error = distance - base_distance;	//距離の差分
-	float correction_x = (diff.x / distance) * dist_error * correction_weight;	//Xベクトルの補正
-	float correction_z = (diff.z / distance) * dist_error * correction_weight;	//Zベクトルの補正
+	float correction_x = diff.x * dist_error * correction_weight;	//Xベクトルの補正
+	float correction_z = diff.z * dist_error * correction_weight;	//Zベクトルの補正
 
 	//-------------------------
 	//速度ベクトルを合成

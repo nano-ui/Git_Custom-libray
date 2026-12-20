@@ -37,13 +37,13 @@ void MovementBehaviorComponent::Update(float elapsed_time)
 	//ƒK[ƒhˆ—
 	if (!is_active)return;
 
-	OnBehaviorStart();
 
 	//ğŒ‚ªİ’è‚³‚ê‚Ä‚¢‚È‚¯‚ê‚Îí‚É“®‚­Bİ’è‚³‚ê‚Ä‚¢‚ê‚ÎğŒ‚ª‡‚¤‚Æ‚«‚¾‚¯“®‚­
 	bool is_running = !is_setting || IsSpecifiedValueEqual(hash_key, value);
 
 	if (is_running)
 	{
+		if (!was_running)OnBehaviorStart();
 		UpdateBehavior(elapsed_time);
 	}
 	else if (was_running)

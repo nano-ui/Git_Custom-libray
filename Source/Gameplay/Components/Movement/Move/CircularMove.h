@@ -22,7 +22,7 @@ public:
 		const Blackboard* blackboard
 	)override;
 
-private:
+public:
 	//円移動の更新処理
 	DirectX::XMFLOAT3 UpdateCircular(
 		const DirectX::XMFLOAT3& current_pos,	//自身の座標

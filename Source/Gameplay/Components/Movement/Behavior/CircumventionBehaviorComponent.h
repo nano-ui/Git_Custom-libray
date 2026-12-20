@@ -6,8 +6,8 @@
 class CircularMove;
 class JsonSerializer;
 
-//円移動の振る舞い
-class CircumventionBehaviorComponent : MovementBehaviorComponent
+//回り込みの振る舞い
+class CircumventionBehaviorComponent : public MovementBehaviorComponent
 {
 public:
 	//コンストラクタ
@@ -36,7 +36,7 @@ private:
 
 private:
 	int rotation_direction;		//回る向き
-	float distance_traveled;	//回る距離
+	float orbit_radius;			//回る距離
 	float correction_power;		//補正の強さ
 };
 

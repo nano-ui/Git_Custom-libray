@@ -609,6 +609,9 @@
     <ClCompile Include="Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent.cpp">
       <Filter>Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent.cpp">
+      <Filter>Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1207,6 +1210,9 @@
     </ClInclude>
     <ClInclude Include="Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent.h">
       <Filter>Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent.h">
+      <Filter>Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1973,6 +1979,9 @@
     </Filter>
     <Filter Include="Source\Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent">
       <UniqueIdentifier>{ee562878-2d7a-4b34-937f-2c9f2642f893}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent">
+      <UniqueIdentifier>{d605034d-6c33-43ec-a628-10eacc866376}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>
