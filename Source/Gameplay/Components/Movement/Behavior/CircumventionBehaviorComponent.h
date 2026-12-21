@@ -4,6 +4,7 @@
 #include <memory>
 
 class CircularMove;
+class LinearMove;
 class JsonSerializer;
 
 //‰ñ‚è‚İ‚ÌU‚é•‘‚¢
@@ -33,10 +34,11 @@ public:
 
 private:
 	std::unique_ptr<CircularMove> circular_move;	//‰~ˆÚ“®
+	std::unique_ptr<LinearMove> linear_move;		//’¼üˆÚ“®
 
 private:
-	int rotation_direction;		//‰ñ‚éŒü‚«
-	float orbit_radius;			//‰ñ‚é‹——£
+	float rotation_direction;	//‰ñ‚éŒü‚«
+	float orbit_radius;			//‰ñ‚é”¼Œa
 	float correction_power;		//•â³‚Ì‹­‚³
 };
 
