@@ -70,9 +70,9 @@ void MovementComponent::RenderGui()
 		ImGui::DragFloat(u8"摩擦力", &friction, DRAG_SPEED, MIN_LIMIT);
 		ImGui::DragFloat(u8"重力", &gravity, DRAG_SPEED, MIN_LIMIT);
 		ImGui::DragFloat(u8"空中制御力", &air_control, DRAG_SPEED, MIN_LIMIT);
-		ImGui::Text(u8"前後の方向:%.2f", &debug_forward_and_backwar);
-		ImGui::Text(u8"左右の方向:%.2f", &debug_left_and_right);
-		ImGui::Text("移動速度ベクトル: (%.2f, %.2f, %.2f)", velocity.x, velocity.y, velocity.z);
+		ImGui::Text(u8"前後の方向:%.2f", debug_forward_and_backwar);
+		ImGui::Text(u8"左右の方向:%.2f", debug_left_and_right);
+		ImGui::Text(u8"移動速度ベクトル: (%.2f, %.2f, %.2f)", velocity.x, velocity.y, velocity.z);
 		ImGui::Text(u8"現在の移動速度:%.2f", move_speed);
 		ImGui::Text(u8"接地フラグ:%s", (is_graund) ? "true" : "false");
 	}
@@ -302,7 +302,7 @@ float MovementComponent::GetForwardAndBackwardDirection()
 	std::shared_ptr<TransformComponent> transform = target_transform.lock();
 	if (!transform)return 0.0f;
 	DirectX::XMFLOAT3 forward = transform->GetForward();
-	float dot = (forward.x * velocity.x) - (forward.z * velocity.z);
+	float dot = (forward.x * velocity.x) + (forward.z * velocity.z);
 	constexpr float EPSILON = 1e-4f;
 	if (move_speed < EPSILON)return 0.0f;
 	return dot / move_speed;
