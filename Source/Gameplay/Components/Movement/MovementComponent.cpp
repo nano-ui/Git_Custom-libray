@@ -27,6 +27,8 @@ MovementComponent::MovementComponent()
 	, is_graund(false)
 	, is_fixed(false)
 {
+	debug_forward_and_backwar = 0.0f;
+	debug_left_and_right = 0.0f;
 	SetComponentName(u8"移動コンポーネント");
 }
 
@@ -50,12 +52,30 @@ void MovementComponent::Update(float elapsed_time)
 	if (!is_active)return;
 	UpdateVelocity(elapsed_time);
 	move_speed = std::sqrtf(velocity.x * velocity.x + velocity.z * velocity.z);
+	debug_forward_and_backwar = GetForwardAndBackwardDirection();
+	debug_left_and_right = GetLeftAndRightDirections();
 }
 
 //ImGuiデバッグ描画処理
 void MovementComponent::RenderGui()
 {
 	if (!is_active)return;
+	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DefaultOpen))
+	{
+		constexpr float DRAG_SPEED = 0.1f;
+		constexpr float MIN_LIMIT = 0.0f;
+		ImGui::DragFloat(u8"最高速度", &max_speed, DRAG_SPEED, MIN_LIMIT);
+		ImGui::DragFloat(u8"旋回速度", &turn_speed, DRAG_SPEED, MIN_LIMIT);
+		ImGui::DragFloat(u8"加速度", &acceleration, DRAG_SPEED, MIN_LIMIT);
+		ImGui::DragFloat(u8"摩擦力", &friction, DRAG_SPEED, MIN_LIMIT);
+		ImGui::DragFloat(u8"重力", &gravity, DRAG_SPEED, MIN_LIMIT);
+		ImGui::DragFloat(u8"空中制御力", &air_control, DRAG_SPEED, MIN_LIMIT);
+		ImGui::Text(u8"前後の方向:%.2f", &debug_forward_and_backwar);
+		ImGui::Text(u8"左右の方向:%.2f", &debug_left_and_right);
+		ImGui::Text("移動速度ベクトル: (%.2f, %.2f, %.2f)", velocity.x, velocity.y, velocity.z);
+		ImGui::Text(u8"現在の移動速度:%.2f", move_speed);
+		ImGui::Text(u8"接地フラグ:%s", (is_graund) ? "true" : "false");
+	}
 }
 
 //JSON保存変数登録
@@ -76,16 +96,6 @@ void MovementComponent::SetupInspector(GuiInspector* inspector)
 {
 	BS_PROFILE_FUNCTION();
 	if (!inspector)return;
-	inspector->RegisterVariable(u8"最高速度", &max_speed, GetComponentName());
-	inspector->RegisterVariable(u8"旋回速度", &turn_speed, GetComponentName());
-	inspector->RegisterVariable(u8"加速度", &acceleration, GetComponentName());
-	inspector->RegisterVariable(u8"摩擦力", &friction, GetComponentName());
-	inspector->RegisterVariable(u8"重力", &gravity, GetComponentName());
-	inspector->RegisterVariable(u8"空中制御力", &air_control, GetComponentName());
-
-	inspector->RegisterText(u8"移動速度ベクトル", &velocity.x, GetComponentName());
-	inspector->RegisterText(u8"現在の移動速度", &move_speed, GetComponentName());
-	inspector->RegisterText(u8"接地フラグ", &is_graund, GetComponentName());
 }
 
 //対象のTeansformComponentを指定
@@ -292,7 +302,10 @@ float MovementComponent::GetForwardAndBackwardDirection()
 	std::shared_ptr<TransformComponent> transform = target_transform.lock();
 	if (!transform)return 0.0f;
 	DirectX::XMFLOAT3 forward = transform->GetForward();
-	return (forward.x * velocity.x) - (forward.z * velocity.z);
+	float dot = (forward.x * velocity.x) - (forward.z * velocity.z);
+	constexpr float EPSILON = 1e-4f;
+	if (move_speed < EPSILON)return 0.0f;
+	return dot / move_speed;
 }
 
 //左右の方向を取得
@@ -301,7 +314,10 @@ float MovementComponent::GetLeftAndRightDirections()
 	std::shared_ptr<TransformComponent> transform = target_transform.lock();
 	if (!transform)return 0.0f;
 	DirectX::XMFLOAT3 forward = transform->GetForward();
-	return (forward.z * velocity.z) - (forward.x * velocity.z);
+	float cross = (forward.z * velocity.x) - (forward.x * velocity.z);
+	constexpr float EPSILON = 1e-4f;
+	if (move_speed < EPSILON)return 0.0f;
+	return cross / move_speed;
 }
 
 //速度・位置更新

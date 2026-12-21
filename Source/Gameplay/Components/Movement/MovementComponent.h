@@ -92,5 +92,9 @@ private:
 	float air_control = 0.3f;		//空中制御力
 	bool is_graund = false;			//接地フラグ
 	bool is_fixed = false;			//固定フラグ
+
+private:
+	float debug_forward_and_backwar;
+	float debug_left_and_right;
 };
 

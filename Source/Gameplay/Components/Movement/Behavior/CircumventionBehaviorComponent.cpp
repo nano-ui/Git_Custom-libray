@@ -86,7 +86,11 @@ void CircumventionBehaviorComponent::UpdateBehavior(float elapsed_time)
 	//対象の位置を調べる
 	DirectX::XMFLOAT3 target_position = { 0.0f,0.0f,0.0f };
 	float distance_sq = 0.0f;
-	if (!TryGetTargetLocation(target_position, distance_sq))StopMove();
+	if (!TryGetTargetLocation(target_position, distance_sq))
+	{
+		StopMove();
+		return;
+	}
 	//ポインタの取得
 	std::shared_ptr<MovementComponent> movement = GetMovementComponent();
 	if (!movement)return;

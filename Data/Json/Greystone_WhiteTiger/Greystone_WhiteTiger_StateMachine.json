@@ -426,7 +426,7 @@
                         {
                             "CompOp": 2,
                             "ParamSecond": 0.0,
-                            "RefValue": 0.0,
+                            "RefValue": 0.3799999952316284,
                             "SecondaryVariableName": "",
                             "Type": 0,
                             "VariableName": "前後の方向",
@@ -448,7 +448,7 @@
                         {
                             "CompOp": 3,
                             "ParamSecond": 0.0,
-                            "RefValue": 0.0,
+                            "RefValue": 0.3799999952316284,
                             "SecondaryVariableName": "",
                             "Type": 0,
                             "VariableName": "前後の方向",
@@ -468,9 +468,9 @@
                     "BlendTime": 0.20000000298023224,
                     "Conditions": [
                         {
-                            "CompOp": 2,
+                            "CompOp": 3,
                             "ParamSecond": 0.0,
-                            "RefValue": 0.0,
+                            "RefValue": 0.3799999952316284,
                             "SecondaryVariableName": "",
                             "Type": 0,
                             "VariableName": "左右の方向",
@@ -490,9 +490,9 @@
                     "BlendTime": 0.20000000298023224,
                     "Conditions": [
                         {
-                            "CompOp": 3,
+                            "CompOp": 2,
                             "ParamSecond": 0.0,
-                            "RefValue": 0.0,
+                            "RefValue": 0.3799999952316284,
                             "SecondaryVariableName": "",
                             "Type": 0,
                             "VariableName": "左右の方向",
@@ -506,146 +506,6 @@
                     "EndPinID": 225,
                     "ID": 226,
                     "Priority": 5,
-                    "StartPinID": 118
-                },
-                {
-                    "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
-                            "CompOp": 2,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "前後の方向",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        },
-                        {
-                            "CompOp": 2,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "左右の方向",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        }
-                    ],
-                    "EndPinID": 228,
-                    "ID": 229,
-                    "Priority": 0,
-                    "StartPinID": 118
-                },
-                {
-                    "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
-                            "CompOp": 2,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "前後の方向",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        },
-                        {
-                            "CompOp": 2,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "左右の方向",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        }
-                    ],
-                    "EndPinID": 231,
-                    "ID": 232,
-                    "Priority": 1,
-                    "StartPinID": 118
-                },
-                {
-                    "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
-                            "CompOp": 3,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "前後の方向",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        },
-                        {
-                            "CompOp": 3,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "左右の方向",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        }
-                    ],
-                    "EndPinID": 234,
-                    "ID": 235,
-                    "Priority": 2,
-                    "StartPinID": 118
-                },
-                {
-                    "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
-                            "CompOp": 3,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "前後の方向",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        },
-                        {
-                            "CompOp": 2,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "左右の方向",
-                            "VectorRefValue": [
-                                0.0,
-                                0.0,
-                                0.0
-                            ]
-                        }
-                    ],
-                    "EndPinID": 237,
-                    "ID": 238,
-                    "Priority": 3,
                     "StartPinID": 118
                 }
             ],
