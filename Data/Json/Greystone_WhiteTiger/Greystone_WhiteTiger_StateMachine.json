@@ -422,22 +422,36 @@
                 },
                 {
                     "BlendTime": 0.20000000298023224,
-                    "Conditions": [],
+                    "Conditions": [
+                        {
+                            "CompOp": 2,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "前後の方向",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
                     "EndPinID": 121,
                     "ID": 122,
-                    "Priority": 2,
+                    "Priority": 6,
                     "StartPinID": 118
                 },
                 {
                     "BlendTime": 0.20000000298023224,
                     "Conditions": [
                         {
-                            "CompOp": 0,
+                            "CompOp": 3,
                             "ParamSecond": 0.0,
-                            "RefValue": 1.0,
+                            "RefValue": 0.0,
                             "SecondaryVariableName": "",
                             "Type": 0,
-                            "VariableName": "逃げる思考",
+                            "VariableName": "前後の方向",
                             "VectorRefValue": [
                                 0.0,
                                 0.0,
@@ -447,19 +461,19 @@
                     ],
                     "EndPinID": 219,
                     "ID": 220,
-                    "Priority": 1,
+                    "Priority": 6,
                     "StartPinID": 118
                 },
                 {
                     "BlendTime": 0.20000000298023224,
                     "Conditions": [
                         {
-                            "CompOp": 0,
+                            "CompOp": 2,
                             "ParamSecond": 0.0,
-                            "RefValue": 3.0,
+                            "RefValue": 0.0,
                             "SecondaryVariableName": "",
                             "Type": 0,
-                            "VariableName": "現在の思考",
+                            "VariableName": "左右の方向",
                             "VectorRefValue": [
                                 0.0,
                                 0.0,
@@ -469,7 +483,169 @@
                     ],
                     "EndPinID": 222,
                     "ID": 223,
+                    "Priority": 4,
+                    "StartPinID": 118
+                },
+                {
+                    "BlendTime": 0.20000000298023224,
+                    "Conditions": [
+                        {
+                            "CompOp": 3,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "左右の方向",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
+                    "EndPinID": 225,
+                    "ID": 226,
+                    "Priority": 5,
+                    "StartPinID": 118
+                },
+                {
+                    "BlendTime": 0.20000000298023224,
+                    "Conditions": [
+                        {
+                            "CompOp": 2,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "前後の方向",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        },
+                        {
+                            "CompOp": 2,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "左右の方向",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
+                    "EndPinID": 228,
+                    "ID": 229,
                     "Priority": 0,
+                    "StartPinID": 118
+                },
+                {
+                    "BlendTime": 0.20000000298023224,
+                    "Conditions": [
+                        {
+                            "CompOp": 2,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "前後の方向",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        },
+                        {
+                            "CompOp": 2,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "左右の方向",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
+                    "EndPinID": 231,
+                    "ID": 232,
+                    "Priority": 1,
+                    "StartPinID": 118
+                },
+                {
+                    "BlendTime": 0.20000000298023224,
+                    "Conditions": [
+                        {
+                            "CompOp": 3,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "前後の方向",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        },
+                        {
+                            "CompOp": 3,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "左右の方向",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
+                    "EndPinID": 234,
+                    "ID": 235,
+                    "Priority": 2,
+                    "StartPinID": 118
+                },
+                {
+                    "BlendTime": 0.20000000298023224,
+                    "Conditions": [
+                        {
+                            "CompOp": 3,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "前後の方向",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        },
+                        {
+                            "CompOp": 2,
+                            "ParamSecond": 0.0,
+                            "RefValue": 0.0,
+                            "SecondaryVariableName": "",
+                            "Type": 0,
+                            "VariableName": "左右の方向",
+                            "VectorRefValue": [
+                                0.0,
+                                0.0,
+                                0.0
+                            ]
+                        }
+                    ],
+                    "EndPinID": 237,
+                    "ID": 238,
+                    "Priority": 3,
                     "StartPinID": 118
                 }
             ],
@@ -638,6 +814,166 @@
                     "Output": [],
                     "PosX": 467.9931335449219,
                     "PosY": -175.74595642089844,
+                    "SubGraphID": 0
+                },
+                {
+                    "ActionCategory": 1,
+                    "AnimationName": "Run_Right",
+                    "BehaviorData": {
+                        "ActionDuration": -1.0,
+                        "Category": 2,
+                        "CompositeType": 0,
+                        "CooldownRandomRange": 0.0,
+                        "CooldownTime": 0.0,
+                        "FinishResult": 0,
+                        "Weight": 1
+                    },
+                    "ID": 224,
+                    "Input": [
+                        {
+                            "ID": 225,
+                            "Kind": 0,
+                            "Name": ""
+                        }
+                    ],
+                    "IsLoop": true,
+                    "IsRootMotion": false,
+                    "IsSubGraph": false,
+                    "LinkColorB": 1.0,
+                    "LinkColorG": 1.0,
+                    "LinkColorR": 1.0,
+                    "Name": "Action",
+                    "Output": [],
+                    "PosX": 535.683837890625,
+                    "PosY": -232.5703125,
+                    "SubGraphID": 0
+                },
+                {
+                    "ActionCategory": 1,
+                    "AnimationName": "Run_Front_Left",
+                    "BehaviorData": {
+                        "ActionDuration": -1.0,
+                        "Category": 2,
+                        "CompositeType": 0,
+                        "CooldownRandomRange": 0.0,
+                        "CooldownTime": 0.0,
+                        "FinishResult": 0,
+                        "Weight": 1
+                    },
+                    "ID": 227,
+                    "Input": [
+                        {
+                            "ID": 228,
+                            "Kind": 0,
+                            "Name": ""
+                        }
+                    ],
+                    "IsLoop": true,
+                    "IsRootMotion": false,
+                    "IsSubGraph": false,
+                    "LinkColorB": 1.0,
+                    "LinkColorG": 1.0,
+                    "LinkColorR": 1.0,
+                    "Name": "Action",
+                    "Output": [],
+                    "PosX": 555.2870483398438,
+                    "PosY": -322.6953125,
+                    "SubGraphID": 0
+                },
+                {
+                    "ActionCategory": 1,
+                    "AnimationName": "Run_Front_Right",
+                    "BehaviorData": {
+                        "ActionDuration": -1.0,
+                        "Category": 2,
+                        "CompositeType": 0,
+                        "CooldownRandomRange": 0.0,
+                        "CooldownTime": 0.0,
+                        "FinishResult": 0,
+                        "Weight": 1
+                    },
+                    "ID": 230,
+                    "Input": [
+                        {
+                            "ID": 231,
+                            "Kind": 0,
+                            "Name": ""
+                        }
+                    ],
+                    "IsLoop": true,
+                    "IsRootMotion": false,
+                    "IsSubGraph": false,
+                    "LinkColorB": 1.0,
+                    "LinkColorG": 1.0,
+                    "LinkColorR": 1.0,
+                    "Name": "Action",
+                    "Output": [],
+                    "PosX": 616.2869873046875,
+                    "PosY": -298.02880859375,
+                    "SubGraphID": 0
+                },
+                {
+                    "ActionCategory": 1,
+                    "AnimationName": "Run_Back_Left",
+                    "BehaviorData": {
+                        "ActionDuration": -1.0,
+                        "Category": 2,
+                        "CompositeType": 0,
+                        "CooldownRandomRange": 0.0,
+                        "CooldownTime": 0.0,
+                        "FinishResult": 0,
+                        "Weight": 1
+                    },
+                    "ID": 233,
+                    "Input": [
+                        {
+                            "ID": 234,
+                            "Kind": 0,
+                            "Name": ""
+                        }
+                    ],
+                    "IsLoop": true,
+                    "IsRootMotion": false,
+                    "IsSubGraph": false,
+                    "LinkColorB": 1.0,
+                    "LinkColorG": 1.0,
+                    "LinkColorR": 1.0,
+                    "Name": "Action",
+                    "Output": [],
+                    "PosX": 686.4537353515625,
+                    "PosY": -301.02880859375,
+                    "SubGraphID": 0
+                },
+                {
+                    "ActionCategory": 1,
+                    "AnimationName": "Run_Back_Right",
+                    "BehaviorData": {
+                        "ActionDuration": -1.0,
+                        "Category": 2,
+                        "CompositeType": 0,
+                        "CooldownRandomRange": 0.0,
+                        "CooldownTime": 0.0,
+                        "FinishResult": 0,
+                        "Weight": 1
+                    },
+                    "ID": 236,
+                    "Input": [
+                        {
+                            "ID": 237,
+                            "Kind": 0,
+                            "Name": ""
+                        }
+                    ],
+                    "IsLoop": true,
+                    "IsRootMotion": false,
+                    "IsSubGraph": false,
+                    "LinkColorB": 1.0,
+                    "LinkColorG": 1.0,
+                    "LinkColorR": 1.0,
+                    "Name": "Action",
+                    "Output": [],
+                    "PosX": 597.787109375,
+                    "PosY": -240.020263671875,
                     "SubGraphID": 0
                 }
             ]
@@ -1085,6 +1421,6 @@
             ]
         }
     ],
-    "NextID": 224,
+    "NextID": 239,
     "TargetModelPath": "Data\\Model\\Character\\Player\\Greystone_WhiteTiger.gltf"
 }

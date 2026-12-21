@@ -51,6 +51,13 @@ public:
 	//動的オブジェクトとの衝突押し出し
 	void ResolveDynamicCollision(const CollisionResult& result, Collider* my_collider);
 
+	//前後の方向を取得(+ = 前・- = 後ろ)
+	float GetForwardAndBackwardDirection();
+
+	//左右の方向を取得
+	float GetLeftAndRightDirections();
+
+public:
 	//ゲッター群
 	bool IsGround()const { return is_graund; }
 	float GetMoveSpeed()const { return move_speed; }

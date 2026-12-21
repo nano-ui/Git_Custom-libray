@@ -1,6 +1,5 @@
 #include "CircumventionBehaviorComponent.h"
 #include "Serialization\JsonSerializer.h"
-#include "Gameplay\Components\Movement\Move\LinearMove.h"
 #include "Gameplay\Components\Movement\Move\CircularMove.h"
 #include "Gameplay\Components\Movement\MovementComponent.h"
 #include "Gameplay\Components\Transform\TransformComponent.h"
@@ -22,7 +21,6 @@ CircumventionBehaviorComponent::CircumventionBehaviorComponent()
 	SetComponentName(u8"回り込みの振る舞い");
 	Initialize();
 	circular_move = std::make_unique<CircularMove>();
-	linear_move = std::make_unique<LinearMove>();
 }
 
 //デストラクタ
@@ -46,6 +44,7 @@ void CircumventionBehaviorComponent::RenderGui()
 		ImGui::DragFloat(u8"回る半径", &orbit_radius, DRAG_SPPED, MIN_LIMIT);
 		ImGui::DragFloat(u8"補正の強さ", &correction_power, DRAG_SPPED, MIN_LIMIT);
 		ImGui::Text(u8"回る向き:%s", (rotation_direction == 1) ? u8"右回り" : u8"左回り");
+		ImGui::Text(u8"回る向き(数値):%.2f", rotation_direction);
 	}
 }
 
@@ -76,7 +75,7 @@ void CircumventionBehaviorComponent::OnBehaviorStart()
 	direction.x = target_position.x - my_position.x;
 	direction.z = target_position.z - my_position.z;
 	//外積のY成分を算出
-	float dot_y = target_forward.x * direction.x - target_forward.z * direction.z;
+	float dot_y = target_forward.z * direction.x - target_forward.x * direction.z;
 	//符号で回る方向を決定
 	rotation_direction = (dot_y > 0) ? ROTATION_DIRECTION_RIGHT : ROTATION_DIRECTION_LEFT;
 }
@@ -84,22 +83,19 @@ void CircumventionBehaviorComponent::OnBehaviorStart()
 //移動の振る舞いの更新処理
 void CircumventionBehaviorComponent::UpdateBehavior(float elapsed_time)
 {
+	//対象の位置を調べる
 	DirectX::XMFLOAT3 target_position = { 0.0f,0.0f,0.0f };
 	float distance_sq = 0.0f;
+	if (!TryGetTargetLocation(target_position, distance_sq))StopMove();
+	//ポインタの取得
 	std::shared_ptr<MovementComponent> movement = GetMovementComponent();
-	if (!TryGetTargetLocation(target_position, distance_sq))
-	{
-		if (movement)
-		{
-			constexpr float STOP_VELOCITY = 0.0f;
-			movement->Move(STOP_VELOCITY, STOP_VELOCITY);
-		}
-		return;
-	}
+	if (!movement)return;
 	std::shared_ptr<TransformComponent> my_transform = GetTransformComponent();
 	if (!my_transform)return;
+	//値の取得
 	DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
 	float max_speed = movement->GetMaxSpeed();
+	//円移動の内部処理
 	DirectX::XMFLOAT3 velocity = circular_move->UpdateCircular(
 		my_position,
 		target_position,
@@ -108,14 +104,16 @@ void CircumventionBehaviorComponent::UpdateBehavior(float elapsed_time)
 		orbit_radius,
 		correction_power
 	);
-	constexpr float REVARS = -1.0f;
-	DirectX::XMFLOAT3 turn_velocity = { 0.0f,0.0f,0.0f };
+	//ポインタの取得
 	std::shared_ptr<TargetSelectorComponent> target_selector = GetTargetSelectorComponent();
 	if (!target_selector)return;
 	std::shared_ptr<TransformComponent> target_transform = target_selector->GetTransformComponent();
 	if (!target_transform)return;
-	turn_velocity.x = target_position.x - my_position.x;
-	turn_velocity.y = target_position.y - my_position.y;
-	turn_velocity.z = target_position.z - my_position.z;
-	UpdateMove(elapsed_time, velocity, turn_velocity);
+	//対象に向き合う方向を算出
+	DirectX::XMFLOAT3 turn_direction = { 0.0f,0.0f,0.0f };
+	turn_direction.x = target_position.x - my_position.x;
+	turn_direction.y = target_position.y - my_position.y;
+	turn_direction.z = target_position.z - my_position.z;
+	//実際の移動処理
+	UpdateMove(elapsed_time, velocity, turn_direction);
 }

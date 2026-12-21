@@ -286,6 +286,24 @@ void MovementComponent::ResolveDynamicCollision(const CollisionResult& result, C
 	SyncColliderPosition(my_collider, current_pos, push_delta);
 }
 
+//前後の方向を取得(+ = 前・- = 後ろ)
+float MovementComponent::GetForwardAndBackwardDirection()
+{
+	std::shared_ptr<TransformComponent> transform = target_transform.lock();
+	if (!transform)return 0.0f;
+	DirectX::XMFLOAT3 forward = transform->GetForward();
+	return (forward.x * velocity.x) - (forward.z * velocity.z);
+}
+
+//左右の方向を取得
+float MovementComponent::GetLeftAndRightDirections()
+{
+	std::shared_ptr<TransformComponent> transform = target_transform.lock();
+	if (!transform)return 0.0f;
+	DirectX::XMFLOAT3 forward = transform->GetForward();
+	return (forward.z * velocity.z) - (forward.x * velocity.z);
+}
+
 //速度・位置更新
 void MovementComponent::UpdateVelocity(float elapsed_time)
 {

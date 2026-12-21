@@ -83,6 +83,9 @@ protected:
 	//死亡時イベント
 	virtual void OnDead() {}
 
+private:
+
+
 public:
 	//ブラックボードを取得
 	Blackboard* GetBlackboard()const;

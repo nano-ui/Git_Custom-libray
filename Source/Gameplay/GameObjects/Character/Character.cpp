@@ -380,6 +380,8 @@ void Character::SetupBlackboard()
 	blackboard->BindVariable(u8"座標", [this]() {return transform_component->GetPosition(); });
 	blackboard->BindVariable(u8"接地フラグ", [this]() {return movement_component->IsGround(); });
 	blackboard->BindVariable(u8"移動速度", [this]() {return movement_component->GetMoveSpeed(); });
+	blackboard->BindVariable(u8"前後の方向", [this]() {return movement_component->GetForwardAndBackwardDirection(); });
+	blackboard->BindVariable(u8"左右の方向", [this]() {return movement_component->GetLeftAndRightDirections(); });
 }
 
 //移動方向の設定
