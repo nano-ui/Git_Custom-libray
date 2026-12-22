@@ -48,10 +48,11 @@ void SituationBattleComponent::RenderGui()
 	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DefaultOpen))
 	{
 		constexpr float FLOAT_DRAG_SPEED = 0.1f;
-		constexpr int INT_DRAG_SPEED = 1;
+		constexpr float INT_DRAG_SPEED = 1.0f;
 		constexpr float MIN_LIMIT = 0.0f;
+		constexpr int MIN_MENBER_COUNT = 1;
 		ImGui::DragFloat(u8"味方を数える半径", &counting_allies_radius, FLOAT_DRAG_SPEED, MIN_LIMIT);
-		ImGui::DragInt(u8"満点の人数", &perfect_count, INT_DRAG_SPEED, static_cast<int>(MIN_LIMIT));
+		ImGui::DragInt(u8"満点の人数", &perfect_count, INT_DRAG_SPEED, MIN_MENBER_COUNT);
 	}
 }
 
@@ -199,7 +200,7 @@ float SituationBattleComponent::CalculatePercentageAlliesVicinity()
 	constexpr float MIN_SQUAD_COUNT = 1.0f;	//割合を計算できる最少人数
 	float max_squad_count = static_cast<float>(squad_objects.size()) - MY_SELF;
 	if (max_squad_count < MIN_SQUAD_COUNT)return 0.0f;
-	float max_count = max_squad_count / perfect_count;
+	float max_count = within_range_count / perfect_count;
 	max_count = std::clamp(max_count, MIN_COUNT, MAX_COUNT);
 	return ConvertUtility::ConvertNormalized(static_cast<float>(within_range_count), MIN_COUNT, max_count);
 }
