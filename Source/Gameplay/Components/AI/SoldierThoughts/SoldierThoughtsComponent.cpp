@@ -117,7 +117,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return 1.0f - situation->CalculateTargetHelthRatio();
 		}
 	);
-	utility_ai->AddBonus(id, u8"–¡•û‚Ì”", [this]()
+	utility_ai->AddBonus(id, u8"üˆÍ‚Ì–¡•û‚ÌŠ„‡", [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;

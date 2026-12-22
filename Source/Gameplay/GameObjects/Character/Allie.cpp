@@ -38,7 +38,6 @@ Allie::Allie()
 {
 	SetClassName("Allie");
 	SetTag(GameObjectTag::Allies);
-	SquadManager::Instance().RegisterToSquad(ALLY_SQUAD_ID, this);
 	linear_move = std::make_unique<LinearMove>();
 	weight = 10.0f;
 }

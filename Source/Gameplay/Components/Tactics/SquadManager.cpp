@@ -61,8 +61,8 @@ void SquadManager::RegisterToSquad(uint32_t squad_id, GameObject* member)
 				return;
 			}
 		}
-		squad_groups[squad_id].push_back(member);
 	}
+	squad_groups[squad_id].push_back(member);
 }
 
 //•”‘à‰ğœ

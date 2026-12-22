@@ -82,6 +82,7 @@ private:
 private:
 	uint32_t object_id;				//オブジェクトID
 	uint32_t squad_id;				//部隊ID
+	int perfect_count;				//満点の人数
 	float counting_allies_radius;	//味方を数える半径
 };
 

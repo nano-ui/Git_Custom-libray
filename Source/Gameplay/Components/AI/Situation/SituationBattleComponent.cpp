@@ -14,7 +14,8 @@
 
 namespace
 {
-	constexpr float DEFALUT_COUNTING_ALLIES_RADIUS = 10.0f;
+	constexpr float DEFAULT_COUNTING_ALLIES_RADIUS = 10.0f;
+	constexpr int DEFAULT_PERFECT_COUNT = 5;
 }
 
 //コンストラクタ
@@ -22,7 +23,8 @@ SituationBattleComponent::SituationBattleComponent()
 {
 	object_id = UINT32_MAX;
 	squad_id = UINT32_MAX;
-	counting_allies_radius = DEFALUT_COUNTING_ALLIES_RADIUS;
+	counting_allies_radius = DEFAULT_COUNTING_ALLIES_RADIUS;
+	perfect_count = DEFAULT_PERFECT_COUNT;
 }
 
 //デストラクタ
@@ -45,9 +47,11 @@ void SituationBattleComponent::RenderGui()
 {
 	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DefaultOpen))
 	{
-		constexpr float DRAG_SPEED = 0.1f;
+		constexpr float FLOAT_DRAG_SPEED = 0.1f;
+		constexpr int INT_DRAG_SPEED = 1;
 		constexpr float MIN_LIMIT = 0.0f;
-		ImGui::DragFloat(u8"味方を数える半径", &counting_allies_radius, DRAG_SPEED, MIN_LIMIT);
+		ImGui::DragFloat(u8"味方を数える半径", &counting_allies_radius, FLOAT_DRAG_SPEED, MIN_LIMIT);
+		ImGui::DragInt(u8"満点の人数", &perfect_count, INT_DRAG_SPEED, static_cast<int>(MIN_LIMIT));
 	}
 }
 
@@ -69,6 +73,7 @@ void SituationBattleComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
 	serializer->RegisterVariable(u8"味方を数える半径", &counting_allies_radius, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"満点の人数", &perfect_count, SerializeTarget::Detail);
 }
 
 //背面度の算出
@@ -150,7 +155,7 @@ float SituationBattleComponent::IsTarget()
 float SituationBattleComponent::IsPresenceAllies()
 {
 	//味方メンバーから自身のID以外を探す
-	std::vector<GameObject*> squad_objects = SquadManager::Instance().GetSquadMembers(squad_id);
+	const std::vector<GameObject*>& squad_objects = SquadManager::Instance().GetSquadMembers(squad_id);
 	for (size_t obj = 0; obj < squad_objects.size(); ++obj)
 	{
 		if (object_id != squad_objects[obj]->GetObjectId())
@@ -174,10 +179,11 @@ float SituationBattleComponent::CalculatePercentageAlliesVicinity()
 	//部隊員数内で巡回
 	for (size_t obj = 0; obj < squad_objects.size(); ++obj)
 	{
-		//距離の算出
+		//ガード処理
 		if (object_id == squad_objects[obj]->GetObjectId())continue;
 		std::shared_ptr<TransformComponent> allie_transform = squad_objects[obj]->GetComponent<TransformComponent>();
 		if (!allie_transform)continue;
+		//距離の算出
 		DirectX::XMFLOAT3 allie_position = allie_transform->GetPosition();
 		DirectX::XMFLOAT3 distance = { 0.0f,0.0f,0.0f };
 		distance.x = allie_position.x - my_position.x;
@@ -187,12 +193,15 @@ float SituationBattleComponent::CalculatePercentageAlliesVicinity()
 		if (radius_distance >= allie_distance)within_range_count++;
 	}
 	//スコアの算出
-	constexpr float MIN_COUNT = 0.0f;
-	constexpr float MY_SELF = 1.0f;
-	constexpr float MIN_SQUAD_COUNT = 1.0f;
+	constexpr float MIN_COUNT = 0.0f;		//最小スコア
+	constexpr float MAX_COUNT = 1.0f;		//最大スコア
+	constexpr float MY_SELF = 1.0f;			//自分の分
+	constexpr float MIN_SQUAD_COUNT = 1.0f;	//割合を計算できる最少人数
 	float max_squad_count = static_cast<float>(squad_objects.size()) - MY_SELF;
-	if (max_squad_count <= MIN_SQUAD_COUNT)return 0.0f;
-	return ConvertUtility::ConvertNormalized(static_cast<float>(within_range_count), MIN_COUNT, max_squad_count);
+	if (max_squad_count < MIN_SQUAD_COUNT)return 0.0f;
+	float max_count = max_squad_count / perfect_count;
+	max_count = std::clamp(max_count, MIN_COUNT, MAX_COUNT);
+	return ConvertUtility::ConvertNormalized(static_cast<float>(within_range_count), MIN_COUNT, max_count);
 }
 
 //自身の行列を設定
