@@ -204,6 +204,8 @@ void Allie::SetupComponent()
 	battle_situation->SetMyTransform(transform_component);
 	battle_situation->SetTargetSelector(target_selector);
 	battle_situation->SetHealthComponent(health_component);
+	battle_situation->SetObjectId(GetObjectId());
+	battle_situation->SetSquadId(ALLY_SQUAD_ID);
 
 	//•ºm‚Ìvl•”•i‚ğİ’è
 	solder_thoughts = GetComponent<SoldierThoughtsComponent>();

@@ -15,7 +15,7 @@ static constexpr float PENETRATION_LIMIT = 5.0f;			//1フレームあたりの最大押し出
 
 //コンストラクタ
 MovementComponent::MovementComponent()
-	:velocity({ 0.0f,0.0f,0.0f })
+	: velocity({ 0.0f,0.0f,0.0f })
 	, move_input({ 0.0f,0.0f })
 	, turn_speed(3.0f)
 	, move_speed(0.0f)
