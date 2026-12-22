@@ -1,6 +1,5 @@
 #include "SituationBattleComponent.h"
 #include "Gameplay\GameObjects\GameObject.h"
-#include "Gameplay\GameObjects\ObjectManager.h"
 #include "Serialization\JsonSerializer.h"
 #include "Engine\Graphics\Renderers\ShapeRenderer.h"
 #include "Gameplay\Components\Transform\TransformComponent.h"
@@ -13,12 +12,17 @@
 #include <cmath>
 #include <DirectXMath.h>
 
+namespace
+{
+	constexpr float DEFALUT_COUNTING_ALLIES_RADIUS = 10.0f;
+}
+
 //コンストラクタ
 SituationBattleComponent::SituationBattleComponent()
 {
 	object_id = UINT32_MAX;
 	squad_id = UINT32_MAX;
-	radius = 10.0f;
+	counting_allies_radius = DEFALUT_COUNTING_ALLIES_RADIUS;
 }
 
 //デストラクタ
@@ -43,7 +47,7 @@ void SituationBattleComponent::RenderGui()
 	{
 		constexpr float DRAG_SPEED = 0.1f;
 		constexpr float MIN_LIMIT = 0.0f;
-		ImGui::DragFloat(u8"半径", &radius, DRAG_SPEED, MIN_LIMIT);
+		ImGui::DragFloat(u8"味方を数える半径", &counting_allies_radius, DRAG_SPEED, MIN_LIMIT);
 	}
 }
 
@@ -57,14 +61,14 @@ void SituationBattleComponent::RenderDebug(ShapeRenderer* renderer)
 	DirectX::XMFLOAT4 rotation = transform->GetQuaternion();
 	DirectX::XMFLOAT4 color = { 0.3f,0.6f,0.8f,1.0f };
 	float height = 1.0f;
-	renderer->DrawCylinder(position, rotation, radius, height, color, ShapeDrawMode::Wireframe);
+	renderer->DrawCylinder(position, rotation, counting_allies_radius, height, color, ShapeDrawMode::Wireframe);
 }
 
 //JSON保存
 void SituationBattleComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
-	serializer->RegisterVariable(u8"半径", &radius, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"味方を数える半径", &counting_allies_radius, SerializeTarget::Detail);
 }
 
 //背面度の算出
@@ -157,34 +161,37 @@ float SituationBattleComponent::IsPresenceAllies()
 	return 0.0f;
 }
 
-//周囲の味方の割合
-float SituationBattleComponent::PercentageAlliesVicinity()
+//周囲の味方の割合の算出
+float SituationBattleComponent::CalculatePercentageAlliesVicinity()
 {
 	//変数の用意
 	int within_range_count = 0;
-	float radius_distance = radius * radius;
-	std::vector<GameObject*> squad_objects = SquadManager::Instance().GetSquadMembers(squad_id);
+	float radius_distance = counting_allies_radius * counting_allies_radius;
+	const std::vector<GameObject*>& squad_objects = SquadManager::Instance().GetSquadMembers(squad_id);
+	std::shared_ptr<TransformComponent> my_transform = my_transform_component.lock();
+	if (!my_transform)return 0.0f;
+	DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
 	//部隊員数内で巡回
-	for (size_t obj = 0; squad_objects.size(); ++obj)
+	for (size_t obj = 0; obj < squad_objects.size(); ++obj)
 	{
 		//距離の算出
 		if (object_id == squad_objects[obj]->GetObjectId())continue;
 		std::shared_ptr<TransformComponent> allie_transform = squad_objects[obj]->GetComponent<TransformComponent>();
 		if (!allie_transform)continue;
-		std::shared_ptr<TransformComponent> my_transform = my_transform_component.lock();
-		if (!my_transform)continue;
 		DirectX::XMFLOAT3 allie_position = allie_transform->GetPosition();
-		DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
 		DirectX::XMFLOAT3 distance = { 0.0f,0.0f,0.0f };
 		distance.x = allie_position.x - my_position.x;
 		distance.z = allie_position.z - my_position.z;
 		float allie_distance = (distance.x * distance.x) + (distance.z * distance.z);
 		//範囲内にいるか確認
-		if (radius_distance <= allie_distance)within_range_count++;
+		if (radius_distance >= allie_distance)within_range_count++;
 	}
 	//スコアの算出
 	constexpr float MIN_COUNT = 0.0f;
-	float max_squad_count = static_cast<float>(squad_objects.size());
+	constexpr float MY_SELF = 1.0f;
+	constexpr float MIN_SQUAD_COUNT = 1.0f;
+	float max_squad_count = static_cast<float>(squad_objects.size()) - MY_SELF;
+	if (max_squad_count <= MIN_SQUAD_COUNT)return 0.0f;
 	return ConvertUtility::ConvertNormalized(static_cast<float>(within_range_count), MIN_COUNT, max_squad_count);
 }
 

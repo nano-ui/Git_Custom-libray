@@ -117,6 +117,13 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return 1.0f - situation->CalculateTargetHelthRatio();
 		}
 	);
+	utility_ai->AddBonus(id, u8"–¡•û‚Ì”", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return situation->CalculatePercentageAlliesVicinity();
+		}
+	);
 
 	thougths_map[id] = SoldierThougths::Attack;
 
@@ -135,6 +142,13 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return situation->IsTarget();
 		}
 	);
+	utility_ai->AddRequirements(id, u8"–¡•û‚Ì‘¶İ", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return situation->IsPresenceAllies();
+		}
+	);
 	utility_ai->AddBonus(id, u8"‘ÎÛ‚Ì‘Ì—Í", [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
@@ -151,6 +165,13 @@ void SoldierThoughtsComponent::SetupThoughts()
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
 			return situation->IsTarget();
+		}
+	);
+	utility_ai->AddRequirements(id, u8"–¡•û‚Ì‘¶İ", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return situation->IsPresenceAllies();
 		}
 	);
 	utility_ai->AddBonus(id, u8"‘Ì—Í", [this]()

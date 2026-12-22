@@ -52,8 +52,8 @@ public:
 	//味方が存在するか
 	float IsPresenceAllies();
 
-	//周囲の味方の割合
-	float PercentageAlliesVicinity();
+	//周囲の味方の割合の算出
+	float CalculatePercentageAlliesVicinity();
 
 public:
 	//自身の行列を設定
@@ -80,8 +80,8 @@ private:
 	std::weak_ptr<HealthComponent> health_component;					//体力
 
 private:
-	uint32_t object_id;		//オブジェクトID
-	uint32_t squad_id;		//部隊ID
-	float radius;			//半径
+	uint32_t object_id;				//オブジェクトID
+	uint32_t squad_id;				//部隊ID
+	float counting_allies_radius;	//味方を数える半径
 };
 
