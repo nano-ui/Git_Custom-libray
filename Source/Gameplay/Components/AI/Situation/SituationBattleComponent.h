@@ -11,7 +11,7 @@ class TransformComponent;
 class TargetSelectorComponent;
 class HealthComponent;
 
-//戦闘シチュエーション
+//戦闘の各状態をスコア化
 class SituationBattleComponent : public Component
 {
 public:
@@ -54,6 +54,9 @@ public:
 
 	//周囲の味方の割合の算出
 	float CalculatePercentageAlliesVicinity();
+
+	//合流先の算出
+	bool CalculateMeetingPoint(DirectX::XMFLOAT3& meting_point);
 
 public:
 	//自身の行列を設定
