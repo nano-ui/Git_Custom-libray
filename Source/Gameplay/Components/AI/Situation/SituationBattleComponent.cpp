@@ -194,15 +194,14 @@ float SituationBattleComponent::CalculatePercentageAlliesVicinity()
 		if (radius_distance >= allie_distance)within_range_count++;
 	}
 	//スコアの算出
-	constexpr float MIN_COUNT = 0.0f;		//最小人数
+	constexpr float MIN_SCORE = 0.0f;		//最小スコア
 	constexpr float MAX_SCORE = 1.0f;		//最大スコア
 	constexpr float MY_SELF = 1.0f;			//自分の分
 	constexpr float MIN_SQUAD_COUNT = 1.0f;	//割合を計算できる最少人数
 	float max_squad_count = static_cast<float>(squad_objects.size()) - MY_SELF;
 	if (max_squad_count < MIN_SQUAD_COUNT)return 0.0f;
-	float max_count = within_range_count / perfect_count;
-	max_count = std::clamp(max_count, MIN_COUNT, MAX_SCORE);
-	return ConvertUtility::ConvertNormalized(static_cast<float>(within_range_count), MIN_COUNT, max_count);
+	float max_count = static_cast<float>(within_range_count) /  perfect_count;
+	return std::clamp(max_count, MIN_SCORE, MAX_SCORE);
 }
 
 //自身の行列を設定

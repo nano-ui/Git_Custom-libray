@@ -147,7 +147,7 @@ void Allie::RenderDebug(ShapeRenderer* renderer)
 {
 	Character::RenderDebug(renderer);
 	vision_sensor->RenderDebug(renderer);
-
+	battle_situation->RenderDebug(renderer);
 }
 
 // シリアライズ登録
