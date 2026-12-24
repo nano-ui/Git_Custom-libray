@@ -10,9 +10,6 @@ class ShapeRenderer;
 class JsonSerializer;
 class TransformComponent;
 
-inline std::string has_metting_point_key = u8"‡—¬æ";
-inline std::string metting_point_position_key = u8"‡—¬æ‚ÌÀ•W";
-
 class SquadSensorComponent : public Component
 {
 public:

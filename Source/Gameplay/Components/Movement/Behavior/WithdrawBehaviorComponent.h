@@ -37,7 +37,7 @@ public:
 	void SetHasmeetingPoint(const std::string& key_name);
 
 	//合流先の座標のキーを設定
-	void SetmeetingPointPosition(const std::string& key_name);
+	void SetMeetingPointPosition(const std::string& key_name);
 
 private:
 	std::unique_ptr<LinearMove> linear_move;	//直進移動

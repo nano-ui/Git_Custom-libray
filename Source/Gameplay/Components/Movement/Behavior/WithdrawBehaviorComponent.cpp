@@ -110,7 +110,6 @@ void WithdrawBehaviorComponent::UpdateBehavior(float elapsed_time)
 		travel_direction.x = move_velocity.x * (1.0f - meeting_point_ratio) + allie_directoion.x * meeting_point_ratio;
 		travel_direction.y = move_velocity.y * (1.0f - meeting_point_ratio) + allie_directoion.y * meeting_point_ratio;
 		travel_direction.z = move_velocity.z * (1.0f - meeting_point_ratio) + allie_directoion.z * meeting_point_ratio;
-		turn_velocity = travel_direction;
 	}
 	//向き方の判定
 	if (is_face_target && IsSpecifiedValueEqual(face_target_hash, face_target_value))
@@ -118,6 +117,10 @@ void WithdrawBehaviorComponent::UpdateBehavior(float elapsed_time)
 		turn_velocity.x *= REVERSE;
 		turn_velocity.y *= REVERSE;
 		turn_velocity.z *= REVERSE;
+	}
+	else
+	{
+		turn_velocity = travel_direction;
 	}
 	UpdateMove(elapsed_time, travel_direction, turn_velocity);
 }
@@ -133,11 +136,11 @@ void WithdrawBehaviorComponent::SetFaceTargetCondition(const std::string& key_na
 //合流先の存在フラグのキーを設定
 void WithdrawBehaviorComponent ::SetHasmeetingPoint (const std::string& key_name)
 {
-	has_meeting_point = Blackboard::GetKeyId(key_name);
+	has_meeting_point_hash = Blackboard::GetKeyId(key_name);
 }
 
 //合流先の座標のキーを設定
-void WithdrawBehaviorComponent::SetmeetingPointPosition(const std::string& key_name)
+void WithdrawBehaviorComponent::SetMeetingPointPosition(const std::string& key_name)
 {
 	meeting_point_position_hash = Blackboard::GetKeyId(key_name);
 }
