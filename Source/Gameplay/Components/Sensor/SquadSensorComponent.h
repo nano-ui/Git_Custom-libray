@@ -46,6 +46,9 @@ public:
 	//一番近いメンバーの座標の取得
 	DirectX::XMFLOAT3 GetClosestMemberPosition()const;
 
+	//半径内のメンバーの重心を取得
+	DirectX::XMFLOAT3 GetCenterMassMembersRadius()const;
+
 	//オブジェクトIDの設定
 	void SetObjectId(uint32_t id);
 

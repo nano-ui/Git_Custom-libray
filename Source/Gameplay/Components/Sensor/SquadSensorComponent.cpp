@@ -6,10 +6,13 @@
 #include "Gameplay\Components\Tactics\SquadManager.h"
 
 #include <imgui.h>
+#include <cfloat>
+#include <vector>
 
 namespace
 {
 	constexpr float DEFAULT_COUNTING_RADIUS = 10.0f;
+	constexpr int MIN_MEMBERS = 0;	//最低メンバー数
 }
 
 //コンストラクタ
@@ -46,32 +49,38 @@ void SquadSensorComponent::Update(float elapsed_time)
 	std::shared_ptr<TransformComponent> my_transform = my_transform_component.lock();
 	if (!my_transform)return;
 	//部隊の一覧をループ
+	DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
+	float radius_sq = counting_radius * counting_radius;
 	const std::vector<GameObject*>& squad_list = SquadManager::Instance().GetSquadMembers(squad_id);
 	for (size_t member = 0; member < squad_list.size(); ++member)
 	{
+		//自身を飛ばす
 		if (object_id == squad_list[member]->GetObjectId())continue;
+		//距離の2乗を算出
 		std::shared_ptr<TransformComponent> member_transform = squad_list[member]->GetComponent<TransformComponent>();
 		if (!member_transform)continue;
 		has_member = true;
-		DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
 		DirectX::XMFLOAT3 member_position = member_transform->GetPosition();
+		member_position.y = my_position.y;
 		float distance_x = member_position.x - my_position.x;
 		float distance_z = member_position.z - my_position.z;
 		float distance_sq = (distance_x * distance_x) + (distance_z * distance_z);
-		float radius_sq = counting_radius * counting_radius;
+		//半径内なら数える
 		if (distance_sq <= radius_sq)
 		{
 			within_radius_member_count++;
 			add_position.x += member_position.x;
 			add_position.z += member_position.z;
 		}
+		//一番近いメンバーを更新
 		if (closest_distance > distance_sq)
 		{
 			closest_distance = distance_sq;
+			closest_member_position = member_position;
 		}
 	}
 	//重心の算出
-	if (has_member)
+	if (within_radius_member_count > MIN_MEMBERS)
 	{
 		center_mass_members_radius.x = add_position.x / within_radius_member_count;
 		center_mass_members_radius.z = add_position.z / within_radius_member_count;
@@ -87,15 +96,24 @@ void SquadSensorComponent::RenderGui()
 		constexpr float LIMIT_MIN = 0.0f;
 		ImGui::DragFloat(u8"調べる半径", &counting_radius, DRAG_SPEED, LIMIT_MIN);
 		ImGui::Text(u8"半径内のメンバーの数:%d", within_radius_member_count);
-		ImGui::Text(u8"半径内のメンバーの重心:%.2f,%.2f,%,2f", center_mass_members_radius);
-		ImGui::Text(u8"メンバーの存在:%s:", (has_member) ? "true" : "false");
+		ImGui::Text(u8"半径内のメンバーの重心:%.2f,%.2f,%.2f", center_mass_members_radius.x, center_mass_members_radius.y, center_mass_members_radius.z);
+		ImGui::Text(u8"メンバーの存在:%s", (has_member) ? "true" : "false");
 	}
 }
 
 //デバッグ描画
 void SquadSensorComponent::RenderDebug(ShapeRenderer* renderer)
 {
-
+	constexpr DirectX::XMFLOAT4 color = { 0.7f,0.9f,0.3f,1.0f };
+	constexpr float radius = 1.0f;
+	if (within_radius_member_count > MIN_MEMBERS)
+	{
+		renderer->DrawSphere(center_mass_members_radius, radius, color);
+	}
+	else if(has_member)
+	{
+		renderer->DrawSphere(closest_member_position, radius, color);
+	}
 }
 
 //JSON保存
@@ -127,6 +145,12 @@ int SquadSensorComponent::GetWithinRadiusMemberCount() const
 DirectX::XMFLOAT3 SquadSensorComponent::GetClosestMemberPosition() const
 {
 	return closest_member_position;
+}
+
+//半径内のメンバーの重心を取得
+DirectX::XMFLOAT3 SquadSensorComponent::GetCenterMassMembersRadius() const
+{
+	return center_mass_members_radius;
 }
 
 //オブジェクトIDの設定
