@@ -80,6 +80,9 @@ protected:
 	//MovementComponent‚ÌŽæ“¾
 	std::shared_ptr<MovementComponent> GetMovementComponent()const;
 
+	//Blackboard‚ÌŽæ“¾
+	std::shared_ptr<Blackboard> GetBlackboard()const;
+
 private:
 	MovementBehaviorContext movement_behavior_context;					//ˆÚ“®‚Ì•”•i” 
 

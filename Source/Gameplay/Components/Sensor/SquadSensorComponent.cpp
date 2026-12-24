@@ -23,7 +23,7 @@ SquadSensorComponent::SquadSensorComponent()
 	has_member = false;
 	within_radius_member_count = 0;
 	closest_member_position = { 0.0f,0.0f,0.0f };
-	center_mass_members_gravity = { 0.0f,0.0f,0.0f };
+	members_center = { 0.0f,0.0f,0.0f };
 	object_id = UINT32_MAX;
 	squad_id = UINT32_MAX;
 }
@@ -85,9 +85,9 @@ void SquadSensorComponent::Update(float elapsed_time)
 	//重心の算出
 	if (within_radius_member_count > MIN_MEMBERS)
 	{
-		center_mass_members_gravity.x = add_position.x / within_radius_member_count;
-		center_mass_members_gravity.y = add_position.y / within_radius_member_count;
-		center_mass_members_gravity.z = add_position.z / within_radius_member_count;
+		members_center.x = add_position.x / within_radius_member_count;
+		members_center.y = add_position.y / within_radius_member_count;
+		members_center.z = add_position.z / within_radius_member_count;
 	}
 }
 
@@ -100,7 +100,7 @@ void SquadSensorComponent::RenderGui()
 		constexpr float LIMIT_MIN = 0.0f;
 		ImGui::DragFloat(u8"調べる半径", &counting_radius, DRAG_SPEED, LIMIT_MIN);
 		ImGui::Text(u8"半径内のメンバーの数:%d", within_radius_member_count);
-		ImGui::Text(u8"半径内のメンバーの重心:%.2f,%.2f,%.2f", center_mass_members_gravity.x, center_mass_members_gravity.y, center_mass_members_gravity.z);
+		ImGui::Text(u8"半径内のメンバーの重心:%.2f,%.2f,%.2f", members_center.x, members_center.y, members_center.z);
 		ImGui::Text(u8"メンバーの存在:%s", (has_member) ? "true" : "false");
 	}
 }
@@ -113,12 +113,18 @@ void SquadSensorComponent::RenderDebug(ShapeRenderer* renderer)
 	constexpr float sphere_radius = 1.0f;
 	if (within_radius_member_count > MIN_MEMBERS)
 	{
-		renderer->DrawSphere(center_mass_members_gravity, sphere_radius, color);
+		renderer->DrawSphere(members_center, sphere_radius, color);
 	}
 	else if(has_member)
 	{
 		renderer->DrawSphere(closest_member_position, sphere_radius, color);
 	}
+	constexpr float height = 2.0f;
+	std::shared_ptr<TransformComponent> my_transfomrm = my_transform_component.lock();
+	if (!my_transfomrm)return;
+	DirectX::XMFLOAT4 rotation = my_transfomrm->GetQuaternion();
+	DirectX::XMFLOAT3 my_position = my_transfomrm->GetPosition();
+	renderer->DrawCylinder(my_position, rotation, counting_radius, height, color);
 }
 
 //JSON保存
@@ -153,9 +159,9 @@ DirectX::XMFLOAT3 SquadSensorComponent::GetClosestMemberPosition() const
 }
 
 //半径内のメンバーの重心を取得
-DirectX::XMFLOAT3 SquadSensorComponent::GetCenterMassMembersGravity() const
+DirectX::XMFLOAT3 SquadSensorComponent::GetCenterMassMembers() const
 {
-	return center_mass_members_gravity;
+	return members_center;
 }
 
 //オブジェクトIDの取得
@@ -164,10 +170,16 @@ uint32_t SquadSensorComponent::GetObjectId()const
 	return object_id;
 }
 
-//部隊IDの設定
+//部隊IDの取得
 uint32_t SquadSensorComponent::GetSquadId() const
 {
 	return squad_id;
+}
+
+//部隊の隊員数を取得
+size_t SquadSensorComponent::GetMemberCount() const
+{
+	return SquadManager::Instance().GetSquadMembers(squad_id).size();
 }
 
 //オブジェクトIDの設定

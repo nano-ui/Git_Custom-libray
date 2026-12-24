@@ -5,6 +5,7 @@
 #include "Gameplay\Components\Movement\MovementComponent.h"
 #include "Gameplay\Components\Movement\Move\LinearMove.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
+#include "Gameplay\Components\Sensor\SquadSensorComponent.h"
 
 #include "imgui.h"
 
@@ -26,6 +27,10 @@ void WithdrawBehaviorComponent::Initialize()
 	face_target_hash = UINT32_MAX;
 	face_target_value = MISMATCHED_VALUES;
 	is_face_target = false;
+	has_metting_point_hash = Blackboard::GetKeyId(has_metting_point_key);
+	metting_point_position_hash = Blackboard::GetKeyId(metting_point_position_key);
+	has_metting_point = false;
+	metting_point_ratio = 1.0f;
 }
 
 //Gui処理
@@ -35,7 +40,9 @@ void WithdrawBehaviorComponent::RenderGui()
 	{
 		constexpr float DRAG_SPEED = 0.1f;
 		constexpr float MIN_LIMIT = 0.0f;
+		constexpr float MAX_LIMIT_RATIO = 1.0f;
 		ImGui::DragFloat(u8"制限距離", &limit_distance, DRAG_SPEED, MIN_LIMIT);
+		ImGui::DragFloat(u8"合流の割合", &metting_point_ratio, DRAG_SPEED, MIN_LIMIT, MAX_LIMIT_RATIO);
 	}
 }
 
@@ -44,13 +51,17 @@ void WithdrawBehaviorComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
 	serializer->RegisterVariable(u8"制限距離", &limit_distance, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"合流の割合", &metting_point_ratio, SerializeTarget::Detail);
 }
 
 //移動の振る舞いの更新処理
 void WithdrawBehaviorComponent::UpdateBehavior(float elapsed_time)
 {
+	std::shared_ptr<Blackboard> blackboard = GetBlackboard();
+	if (!blackboard)return;
 	std::shared_ptr<TransformComponent> my_transform = GetTransformComponent();
 	if (!my_transform)return;
+	has_metting_point = blackboard->GetValue(has_metting_point_hash, has_metting_point);
 	DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
 	DirectX::XMFLOAT3 move_velocity = { 0.0f,0.0f,0.0f };
 	DirectX::XMFLOAT3 target_position = { 0.0f,0.0f,0.0f };
@@ -71,19 +82,41 @@ void WithdrawBehaviorComponent::UpdateBehavior(float elapsed_time)
 	}
 	//移動速度を算出
 	move_velocity = linear_move->UpdateLiner(my_position, target_position, movement->GetMaxSpeed());
-	constexpr float REVERSE = -1.0f;
-	move_velocity.x *= REVERSE;
-	move_velocity.y *= REVERSE;
-	move_velocity.z *= REVERSE;
+	DirectX::XMVECTOR move_vec = DirectX::XMLoadFloat3(&move_velocity);
+	move_vec = DirectX::XMVector3Normalize(move_vec);
+	DirectX::XMStoreFloat3(&move_velocity, move_vec);
 	DirectX::XMFLOAT3 turn_velocity = move_velocity;
-	//移動処理
-	if (is_face_target && IsSpecifiedValueEqual(face_target_hash, face_target_value))
+	DirectX::XMFLOAT3 travel_direction = { 0.0f,0.0f,0.0f };
+	has_metting_point = blackboard->GetValue(has_metting_point_key, has_metting_point);
+	DirectX::XMFLOAT3 metting_point_position = { 0.0f,0.0f,0.0f };
+	if (has_metting_point && blackboard->TryGetValue(metting_point_position_hash, has_metting_point))
 	{
-		turn_velocity.x *= REVERSE;
-		turn_velocity.y *= REVERSE;
-		turn_velocity.z *= REVERSE;
+		DirectX::XMVECTOR my_vec = DirectX::XMLoadFloat3(&my_position);
+		DirectX::XMVECTOR metting_vec = DirectX::XMLoadFloat3(&metting_point_position);
+		DirectX::XMVECTOR vector = DirectX::XMVectorSubtract(metting_vec, my_vec);
+		vector = DirectX::XMVector3Normalize(vector);
+		DirectX::XMFLOAT3 allie_directoion = { 0.0f,0.0f,0.0f };
+		DirectX::XMStoreFloat3(&allie_directoion, vector);
+		travel_direction.x = move_velocity.x * (1 - metting_point_ratio) + allie_directoion.x * metting_point_ratio;
+		travel_direction.y = move_velocity.y * (1 - metting_point_ratio) + allie_directoion.y * metting_point_ratio;
+		travel_direction.z = move_velocity.z * (1 - metting_point_ratio) + allie_directoion.z * metting_point_ratio;
 	}
-	UpdateMove(elapsed_time, move_velocity, turn_velocity);
+	else
+	{
+		constexpr float REVERSE = -1.0f;
+		travel_direction.x *= REVERSE;
+		travel_direction.y *= REVERSE;
+		travel_direction.z *= REVERSE;
+		turn_velocity = travel_direction;
+		//移動処理
+		if (is_face_target && IsSpecifiedValueEqual(face_target_hash, face_target_value))
+		{
+			turn_velocity.x *= REVERSE;
+			turn_velocity.y *= REVERSE;
+			turn_velocity.z *= REVERSE;
+		}
+	}
+	UpdateMove(elapsed_time, travel_direction, turn_velocity);
 }
 
 //向く方向の設定

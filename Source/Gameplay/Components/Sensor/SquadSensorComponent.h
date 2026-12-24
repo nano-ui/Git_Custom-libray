@@ -4,10 +4,14 @@
 #include <DirectXMath.h>
 #include <memory>
 #include <cstdint>
+#include <string>
 
 class ShapeRenderer;
 class JsonSerializer;
 class TransformComponent;
+
+inline std::string has_metting_point_key = u8"合流先";
+inline std::string metting_point_position_key = u8"合流先の座標";
 
 class SquadSensorComponent : public Component
 {
@@ -47,13 +51,16 @@ public:
 	DirectX::XMFLOAT3 GetClosestMemberPosition()const;
 
 	//半径内のメンバーの重心を取得
-	DirectX::XMFLOAT3 GetCenterMassMembersGravity()const;
+	DirectX::XMFLOAT3 GetCenterMassMembers()const;
 
 	//オブジェクトIDの取得
 	uint32_t GetObjectId()const;
 
-	//部隊IDの設定
+	//部隊IDの取得
 	uint32_t GetSquadId()const;
+
+	//部隊の隊員数を取得
+	size_t GetMemberCount()const;
 
 	//オブジェクトIDの設定
 	void SetObjectId(uint32_t id);
@@ -74,6 +81,6 @@ private:
 	bool has_member;								//メンバーの存在
 	int within_radius_member_count;					//半径内のメンバーの数
 	DirectX::XMFLOAT3 closest_member_position;		//一番近いメンバーの座標
-	DirectX::XMFLOAT3 center_mass_members_gravity;	//半径内のメンバーの重心
+	DirectX::XMFLOAT3 members_center;				//半径内のメンバーの重心
 };
 

@@ -80,6 +80,5 @@ private:
 
 private:
 	int perfect_count;				//–“_‚Ìl”
-	float counting_allies_radius;	//–¡•û‚ğ”‚¦‚é”¼Œa
 };
 

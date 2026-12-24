@@ -267,6 +267,16 @@ void Allie::SetupBlackboard()
 			return solder_thoughts->GetWithdrawThoughts();
 		}
 	);
+	blackboard->BindVariable(has_metting_point_key, [this]()
+		{
+			return squad_sensor->HasMember();
+		}
+	);
+	blackboard->BindVariable(metting_point_position_key, [this]()
+		{
+			return (squad_sensor->GetWithinRadiusMemberCount() > 0) ? squad_sensor->GetCenterMassMembers() : squad_sensor->GetClosestMemberPosition();
+		}
+	);
 }
 
 //アニメーション終了イベント

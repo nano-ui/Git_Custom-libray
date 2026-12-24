@@ -34,6 +34,9 @@ public:
 	void SetFaceTargetCondition(const std::string& key_name, const int condition_value);
 
 private:
+
+
+private:
 	std::unique_ptr<LinearMove> linear_move;	//直進移動
 
 private:
@@ -41,5 +44,9 @@ private:
 	uint32_t face_target_hash;	//向く方向のハッシュ値
 	int face_target_value;		//向く方向の値
 	bool is_face_target;		//向く方向のフラグ
+	uint32_t has_metting_point_hash;		//合流先の存在フラグのハッシュ値
+	uint32_t metting_point_position_hash;	//合流先の座標のハッシュ値
+	bool has_metting_point;					//合流先フラグ
+	float metting_point_ratio;				//合流先の割合
 };
 

@@ -5,7 +5,6 @@
 #include "Gameplay\Components\Transform\TransformComponent.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
 #include "Gameplay\Components\Status\HealthComponent.h"
-#include "Gameplay\Components\Tactics\SquadManager.h"
 #include "Gameplay\Components\Sensor\SquadSensorComponent.h"
 #include "Utility\ConvertUtility.h"
 
@@ -15,14 +14,12 @@
 
 namespace
 {
-	constexpr float DEFAULT_COUNTING_ALLIES_RADIUS = 10.0f;
 	constexpr int DEFAULT_PERFECT_COUNT = 5;
 }
 
 //コンストラクタ
 SituationBattleComponent::SituationBattleComponent()
 {
-	counting_allies_radius = DEFAULT_COUNTING_ALLIES_RADIUS;
 	perfect_count = DEFAULT_PERFECT_COUNT;
 }
 
@@ -50,7 +47,6 @@ void SituationBattleComponent::RenderGui()
 		constexpr float INT_DRAG_SPEED = 1.0f;
 		constexpr float MIN_LIMIT = 0.0f;
 		constexpr int MIN_MENBER_COUNT = 1;
-		ImGui::DragFloat(u8"味方を数える半径", &counting_allies_radius, FLOAT_DRAG_SPEED, MIN_LIMIT);
 		ImGui::DragInt(u8"満点の人数", &perfect_count, INT_DRAG_SPEED, MIN_MENBER_COUNT);
 	}
 }
@@ -58,21 +54,13 @@ void SituationBattleComponent::RenderGui()
 //デバッグ描画
 void SituationBattleComponent::RenderDebug(ShapeRenderer* renderer)
 {
-	if (!renderer)return;
-	std::shared_ptr<TransformComponent> transform = my_transform_component.lock();
-	if (!transform)return;
-	DirectX::XMFLOAT3 position = transform->GetPosition();
-	DirectX::XMFLOAT4 rotation = transform->GetQuaternion();
-	DirectX::XMFLOAT4 color = { 0.3f,0.6f,0.8f,1.0f };
-	float height = 1.0f;
-	renderer->DrawCylinder(position, rotation, counting_allies_radius, height, color, ShapeDrawMode::Wireframe);
+
 }
 
 //JSON保存
 void SituationBattleComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
-	serializer->RegisterVariable(u8"味方を数える半径", &counting_allies_radius, SerializeTarget::Detail);
 	serializer->RegisterVariable(u8"満点の人数", &perfect_count, SerializeTarget::Detail);
 }
 
@@ -163,21 +151,19 @@ float SituationBattleComponent::IsPresenceAllies()
 //周囲の味方の割合の算出
 float SituationBattleComponent::CalculatePercentageAlliesVicinity()
 {
-	//変数の用意
-	float radius_distance = counting_allies_radius * counting_allies_radius;
 	//味方メンバーから自身のID以外を探す
 	std::shared_ptr<SquadSensorComponent> squad_sensor = squad_sensor_component.lock();
 	if (!squad_sensor)return 0.0f;
 	uint32_t squad_id = squad_sensor->GetSquadId();
 	uint32_t object_id = squad_sensor->GetObjectId();
 	int within_range_count = squad_sensor->GetWithinRadiusMemberCount();
-	const std::vector<GameObject*>& squad_objects = SquadManager::Instance().GetSquadMembers(squad_id);
+	size_t squad_members = squad_sensor->GetMemberCount();
 	//スコアの算出
 	constexpr float MIN_SCORE = 0.0f;		//最小スコア
 	constexpr float MAX_SCORE = 1.0f;		//最大スコア
 	constexpr float MY_SELF = 1.0f;			//自分の分
 	constexpr float MIN_SQUAD_COUNT = 1.0f;	//自分以外の最少人数
-	float max_squad_count = static_cast<float>(squad_objects.size()) - MY_SELF;
+	float max_squad_count = static_cast<float>(squad_members) - MY_SELF;
 	if (max_squad_count < MIN_SQUAD_COUNT)return 0.0f;
 	float max_ratio = static_cast<float>(within_range_count) /  perfect_count;
 	return std::clamp(max_ratio, MIN_SCORE, MAX_SCORE);
@@ -198,7 +184,6 @@ void SituationBattleComponent::SetTargetSelector(std::shared_ptr<TargetSelectorC
 //対象の取得
 std::shared_ptr<TargetSelectorComponent> SituationBattleComponent::GetTargetSelector()
 {
-	if (!target_selector_component.lock())return nullptr;
 	return target_selector_component.lock();
 }
 

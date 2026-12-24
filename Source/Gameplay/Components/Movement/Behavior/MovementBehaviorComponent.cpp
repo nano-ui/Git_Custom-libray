@@ -168,3 +168,9 @@ std::shared_ptr<MovementComponent> MovementBehaviorComponent::GetMovementCompone
 {
 	return movement_behavior_context.movement_component.lock();
 }
+
+//Blackboard�̎擾
+std::shared_ptr<Blackboard> MovementBehaviorComponent::GetBlackboard()const
+{
+	return movement_behavior_context.blackboard.lock();
+}
