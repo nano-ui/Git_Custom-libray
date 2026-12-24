@@ -3,6 +3,7 @@
 
 #include <DirectXMath.h>
 #include <memory>
+#include <cstdint>
 
 class ShapeRenderer;
 class JsonSerializer;
@@ -36,8 +37,8 @@ public:
 	//調べる半径を取得
 	float GetCountingRadius()const;
 
-	//メンバーの存在フラグの取得
-	bool GetMemberFlag()const;
+	//メンバーの存在を取得
+	bool HasMember()const;
 
 	//半径内のメンバーの数を取得
 	int GetWithinRadiusMemberCount()const;
@@ -45,16 +46,25 @@ public:
 	//一番近いメンバーの座標の取得
 	DirectX::XMFLOAT3 GetClosestMemberPosition()const;
 
+	//オブジェクトIDの設定
+	void SetObjectId(uint32_t id);
+
+	//部隊IDの設定
+	void SetSquadId(uint32_t id);
+
 	//TransformComponentの設定
 	void SetMyTransform(std::shared_ptr<TransformComponent> transform);
 
 private:
-	std::weak_ptr<TransformComponent> my_transform_component;	//自身の座標
+	std::weak_ptr<TransformComponent> my_transform_component;	//自身の行列
 
 private:
-	float counting_radius;						//調べる半径
-	bool member_flag;							//メンバーの存在
-	int within_radius_member_count;				//半径内のメンバーの数
-	DirectX::XMFLOAT3 closest_member_position;	//一番近いメンバーの座標
+	uint32_t object_id;								//オブジェクトID
+	uint32_t squad_id;								//部隊ID
+	float counting_radius;							//調べる半径
+	bool has_member;								//メンバーの存在
+	int within_radius_member_count;					//半径内のメンバーの数
+	DirectX::XMFLOAT3 closest_member_position;		//一番近いメンバーの座標
+	DirectX::XMFLOAT3 center_mass_members_radius;	//半径内のメンバーの重心
 };
 

@@ -1,23 +1,28 @@
 #include "SquadSensorComponent.h"
 #include "Serialization\JsonSerializer.h"
 #include "Engine\Graphics\Renderers\ShapeRenderer.h"
+#include "Gameplay\GameObjects\GameObject.h"
+#include "Gameplay\Components\Transform\TransformComponent.h"
 #include "Gameplay\Components\Tactics\SquadManager.h"
 
 #include <imgui.h>
 
 namespace
 {
-	constexpr float DEFALUT_COUNTING_RADIUS = 10.0f;
+	constexpr float DEFAULT_COUNTING_RADIUS = 10.0f;
 }
 
 //コンストラクタ
 SquadSensorComponent::SquadSensorComponent()
 {
 	SetComponentName(u8"部隊の感覚器");
-	counting_radius = DEFALUT_COUNTING_RADIUS;
-	member_flag = false;
+	counting_radius = DEFAULT_COUNTING_RADIUS;
+	has_member = false;
 	within_radius_member_count = 0;
 	closest_member_position = { 0.0f,0.0f,0.0f };
+	center_mass_members_radius = { 0.0f,0.0f,0.0f };
+	object_id = UINT32_MAX;
+	squad_id = UINT32_MAX;
 }
 
 //デストラクタ
@@ -32,7 +37,45 @@ void SquadSensorComponent::Initialize()
 //更新
 void SquadSensorComponent::Update(float elapsed_time)
 {
-
+	//リセット
+	within_radius_member_count = 0;
+	has_member = false;
+	float closest_distance = FLT_MAX;
+	DirectX::XMFLOAT3 add_position = { 0.0f,0.0f,0.0f };
+	//ガード処理
+	std::shared_ptr<TransformComponent> my_transform = my_transform_component.lock();
+	if (!my_transform)return;
+	//部隊の一覧をループ
+	const std::vector<GameObject*>& squad_list = SquadManager::Instance().GetSquadMembers(squad_id);
+	for (size_t member = 0; member < squad_list.size(); ++member)
+	{
+		if (object_id == squad_list[member]->GetObjectId())continue;
+		std::shared_ptr<TransformComponent> member_transform = squad_list[member]->GetComponent<TransformComponent>();
+		if (!member_transform)continue;
+		has_member = true;
+		DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
+		DirectX::XMFLOAT3 member_position = member_transform->GetPosition();
+		float distance_x = member_position.x - my_position.x;
+		float distance_z = member_position.z - my_position.z;
+		float distance_sq = (distance_x * distance_x) + (distance_z * distance_z);
+		float radius_sq = counting_radius * counting_radius;
+		if (distance_sq <= radius_sq)
+		{
+			within_radius_member_count++;
+			add_position.x += member_position.x;
+			add_position.z += member_position.z;
+		}
+		if (closest_distance > distance_sq)
+		{
+			closest_distance = distance_sq;
+		}
+	}
+	//重心の算出
+	if (has_member)
+	{
+		center_mass_members_radius.x = add_position.x / within_radius_member_count;
+		center_mass_members_radius.z = add_position.z / within_radius_member_count;
+	}
 }
 
 //Gui表示
@@ -44,7 +87,8 @@ void SquadSensorComponent::RenderGui()
 		constexpr float LIMIT_MIN = 0.0f;
 		ImGui::DragFloat(u8"調べる半径", &counting_radius, DRAG_SPEED, LIMIT_MIN);
 		ImGui::Text(u8"半径内のメンバーの数:%d", within_radius_member_count);
-		ImGui::Text(u8"メンバーの存在:", (member_flag) ? "true" : "false");
+		ImGui::Text(u8"半径内のメンバーの重心:%.2f,%.2f,%,2f", center_mass_members_radius);
+		ImGui::Text(u8"メンバーの存在:%s:", (has_member) ? "true" : "false");
 	}
 }
 
@@ -67,10 +111,10 @@ float SquadSensorComponent::GetCountingRadius() const
 	return counting_radius;
 }
 
-//メンバーの存在フラグの取得
-bool SquadSensorComponent::GetMemberFlag() const
+//メンバーの存在を取得
+bool SquadSensorComponent::HasMember() const
 {
-	return member_flag;
+	return has_member;
 }
 
 //半径内のメンバーの数を取得
@@ -83,6 +127,18 @@ int SquadSensorComponent::GetWithinRadiusMemberCount() const
 DirectX::XMFLOAT3 SquadSensorComponent::GetClosestMemberPosition() const
 {
 	return closest_member_position;
+}
+
+//オブジェクトIDの設定
+void SquadSensorComponent::SetObjectId(uint32_t id)
+{
+	object_id = id;
+}
+
+//部隊IDの設定
+void SquadSensorComponent::SetSquadId(uint32_t id)
+{
+	squad_id = id;
 }
 
 //TransformComponentの設定

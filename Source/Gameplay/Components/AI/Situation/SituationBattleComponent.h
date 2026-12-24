@@ -55,9 +55,6 @@ public:
 	//周囲の味方の割合の算出
 	float CalculatePercentageAlliesVicinity();
 
-	//合流先の算出
-	bool CalculateMeetingPoint(DirectX::XMFLOAT3& meting_point);
-
 public:
 	//自身の行列を設定
 	void SetMyTransform(std::shared_ptr<TransformComponent> transform);
