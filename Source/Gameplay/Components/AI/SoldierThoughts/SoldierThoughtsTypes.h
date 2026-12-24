@@ -3,8 +3,6 @@
 
 inline const std::string soldier_thouger = u8"現在の思考";	//兵士の思考
 inline const std::string withdraw_thouger = u8"逃げる思考";	//逃げる思考
-inline std::string has_metting_point_key = u8"合流先";
-inline std::string metting_point_position_key = u8"合流先の座標";
 
 //兵士の思考種別
 enum class SoldierThougths

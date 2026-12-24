@@ -5,7 +5,6 @@
 #include "Gameplay\Components\Movement\MovementComponent.h"
 #include "Gameplay\Components\Movement\Move\LinearMove.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
-#include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsTypes.h"
 
 #include "imgui.h"
 
@@ -15,6 +14,8 @@ WithdrawBehaviorComponent::WithdrawBehaviorComponent()
 	SetComponentName(u8"退避の振る舞い");
 	Initialize();
 	linear_move = std::make_unique<LinearMove>();
+	has_meeting_point_hash = UINT32_MAX;
+	meeting_point_position_hash = UINT32_MAX;
 }
 
 //デストラクタ
@@ -27,10 +28,8 @@ void WithdrawBehaviorComponent::Initialize()
 	face_target_hash = UINT32_MAX;
 	face_target_value = MISMATCHED_VALUES;
 	is_face_target = false;
-	has_metting_point_hash = Blackboard::GetKeyId(has_metting_point_key);
-	metting_point_position_hash = Blackboard::GetKeyId(metting_point_position_key);
-	has_metting_point = false;
-	metting_point_ratio = 1.0f;
+	has_meeting_point = false;
+	meeting_point_ratio = 0.5f;
 }
 
 //Gui処理
@@ -42,7 +41,7 @@ void WithdrawBehaviorComponent::RenderGui()
 		constexpr float MIN_LIMIT = 0.0f;
 		constexpr float MAX_LIMIT_RATIO = 1.0f;
 		ImGui::DragFloat(u8"制限距離", &limit_distance, DRAG_SPEED, MIN_LIMIT);
-		ImGui::DragFloat(u8"合流の割合", &metting_point_ratio, DRAG_SPEED, MIN_LIMIT, MAX_LIMIT_RATIO);
+		ImGui::DragFloat(u8"合流の割合", &meeting_point_ratio, DRAG_SPEED, MIN_LIMIT, MAX_LIMIT_RATIO);
 	}
 }
 
@@ -51,7 +50,7 @@ void WithdrawBehaviorComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
 	serializer->RegisterVariable(u8"制限距離", &limit_distance, SerializeTarget::Detail);
-	serializer->RegisterVariable(u8"合流の割合", &metting_point_ratio, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"合流の割合", &meeting_point_ratio, SerializeTarget::Detail);
 }
 
 //移動の振る舞いの更新処理
@@ -65,7 +64,7 @@ void WithdrawBehaviorComponent::UpdateBehavior(float elapsed_time)
 	std::shared_ptr<MovementComponent> movement = GetMovementComponent();
 	if (!movement)return;
 	//変数の設定
-	has_metting_point = blackboard->GetValue(has_metting_point_hash, has_metting_point);
+	has_meeting_point = blackboard->GetValue(has_meeting_point_hash, has_meeting_point);
 	DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
 	DirectX::XMFLOAT3 move_velocity = { 0.0f,0.0f,0.0f };
 	DirectX::XMFLOAT3 target_position = { 0.0f,0.0f,0.0f };
@@ -97,24 +96,23 @@ void WithdrawBehaviorComponent::UpdateBehavior(float elapsed_time)
 	//値の代入
 	DirectX::XMFLOAT3 turn_velocity = move_velocity;
 	DirectX::XMFLOAT3 travel_direction = move_velocity;
-	has_metting_point = blackboard->GetValue(has_metting_point_key, has_metting_point);
-	DirectX::XMFLOAT3 metting_point_position = { 0.0f,0.0f,0.0f };
-	//メンバーがいるか確認
-	if (has_metting_point && blackboard->TryGetValue(metting_point_position_hash, metting_point_position))
+	DirectX::XMFLOAT3 meeting_point_position = { 0.0f,0.0f,0.0f };
+	//合流先があれば、味方への向きを混ぜる
+	if (has_meeting_point && blackboard->TryGetValue(meeting_point_position_hash, meeting_point_position))
 	{
-
+		//自身とメンバーの距離を算出
 		DirectX::XMVECTOR my_vec = DirectX::XMLoadFloat3(&my_position);
-		DirectX::XMVECTOR metting_vec = DirectX::XMLoadFloat3(&metting_point_position);
-		DirectX::XMVECTOR vector = DirectX::XMVectorSubtract(metting_vec, my_vec);
+		DirectX::XMVECTOR meeting_vec = DirectX::XMLoadFloat3(&meeting_point_position);
+		DirectX::XMVECTOR vector = DirectX::XMVectorSubtract(meeting_vec, my_vec);
 		vector = DirectX::XMVector3Normalize(vector);
 		DirectX::XMFLOAT3 allie_directoion = { 0.0f,0.0f,0.0f };
 		DirectX::XMStoreFloat3(&allie_directoion, vector);
-		travel_direction.x = move_velocity.x * (1.0f - metting_point_ratio) + allie_directoion.x * metting_point_ratio;
-		travel_direction.y = move_velocity.y * (1.0f - metting_point_ratio) + allie_directoion.y * metting_point_ratio;
-		travel_direction.z = move_velocity.z * (1.0f - metting_point_ratio) + allie_directoion.z * metting_point_ratio;
+		travel_direction.x = move_velocity.x * (1.0f - meeting_point_ratio) + allie_directoion.x * meeting_point_ratio;
+		travel_direction.y = move_velocity.y * (1.0f - meeting_point_ratio) + allie_directoion.y * meeting_point_ratio;
+		travel_direction.z = move_velocity.z * (1.0f - meeting_point_ratio) + allie_directoion.z * meeting_point_ratio;
+		turn_velocity = travel_direction;
 	}
-	turn_velocity = travel_direction;
-	//移動処理
+	//向き方の判定
 	if (is_face_target && IsSpecifiedValueEqual(face_target_hash, face_target_value))
 	{
 		turn_velocity.x *= REVERSE;
@@ -130,4 +128,16 @@ void WithdrawBehaviorComponent::SetFaceTargetCondition(const std::string& key_na
 	face_target_hash = Blackboard::GetKeyId(key_name);
 	face_target_value = condition_value;
 	is_face_target = true;
+}
+
+//合流先の存在フラグのキーを設定
+void WithdrawBehaviorComponent ::SetHasmeetingPoint (const std::string& key_name)
+{
+	has_meeting_point = Blackboard::GetKeyId(key_name);
+}
+
+//合流先の座標のキーを設定
+void WithdrawBehaviorComponent::SetmeetingPointPosition(const std::string& key_name)
+{
+	meeting_point_position_hash = Blackboard::GetKeyId(key_name);
 }
