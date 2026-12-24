@@ -612,6 +612,9 @@
     <ClCompile Include="Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent.cpp">
       <Filter>Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Gameplay\Components\Sensor\SquadSensorComponent.cpp">
+      <Filter>Source\Gameplay\Components\Sensor\SquadSensorComponent</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1213,6 +1216,9 @@
     </ClInclude>
     <ClInclude Include="Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent.h">
       <Filter>Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Gameplay\Components\Sensor\SquadSensorComponent.h">
+      <Filter>Source\Gameplay\Components\Sensor\SquadSensorComponent</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -1982,6 +1988,9 @@
     </Filter>
     <Filter Include="Source\Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent">
       <UniqueIdentifier>{d605034d-6c33-43ec-a628-10eacc866376}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\Sensor\SquadSensorComponent">
+      <UniqueIdentifier>{074662bb-3e97-41b6-a7cc-d468f149bc5c}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

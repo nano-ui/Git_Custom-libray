@@ -365,6 +365,7 @@
     <ClCompile Include="Source\Gameplay\Components\Movement\Move\WanderMove.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Movement\Rotation\LockAtRotation.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Movement\Rotation\RotationFactory.cpp" />
+    <ClCompile Include="Source\Gameplay\Components\Sensor\SquadSensorComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Sensor\VisionSensorComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Status\HealthComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Tactics\Formation\CircleFormation.cpp" />
@@ -563,6 +564,7 @@
     <ClInclude Include="Source\Gameplay\Components\Movement\Rotation\LockAtRotation.h" />
     <ClInclude Include="Source\Gameplay\Components\Movement\Rotation\RotationBase.h" />
     <ClInclude Include="Source\Gameplay\Components\Movement\Rotation\RotationFactory.h" />
+    <ClInclude Include="Source\Gameplay\Components\Sensor\SquadSensorComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Sensor\VisionSensorComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Status\HealthComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Tactics\Formation\CircleFormation.h" />

@@ -12,6 +12,7 @@
 #include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.h"
 #include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsTypes.h"
 #include "Gameplay\Components\Sensor\VisionSensorComponent.h"
+#include "Gameplay\Components\Sensor\SquadSensorComponent.h"
 #include "Gameplay\Components\Movement\Move\LinearMove.h"
 #include "Gameplay\Components\Movement\MovementComponent.h"
 #include "Gameplay\Components\Movement\Behavior\MovementBehaviorComponent.h"
@@ -148,6 +149,7 @@ void Allie::RenderDebug(ShapeRenderer* renderer)
 	Character::RenderDebug(renderer);
 	vision_sensor->RenderDebug(renderer);
 	battle_situation->RenderDebug(renderer);
+	squad_sensor->RenderDebug(renderer);
 }
 
 // シリアライズ登録
@@ -198,14 +200,20 @@ void Allie::SetupComponent()
 	if (!utility_ai_debug)utility_ai_debug = AddComponent<UtilityAIDebugComponent>();
 	utility_ai_debug->SetUtilityAiComponent(utility_ai);
 #endif
+	//部隊の感覚器を設定
+	squad_sensor = GetComponent<SquadSensorComponent>();
+	if (!squad_sensor)squad_sensor = AddComponent<SquadSensorComponent>();
+	squad_sensor->SetMyTransform(transform_component);
+	squad_sensor->SetObjectId(object_id);
+	squad_sensor->SetSquadId(ALLY_SQUAD_ID);
+
 	//戦闘場面部品を設定
 	battle_situation = GetComponent<SituationBattleComponent>();
 	if (!battle_situation) battle_situation = AddComponent<SituationBattleComponent>();
 	battle_situation->SetMyTransform(transform_component);
 	battle_situation->SetTargetSelector(target_selector);
 	battle_situation->SetHealthComponent(health_component);
-	battle_situation->SetObjectId(GetObjectId());
-	battle_situation->SetSquadId(ALLY_SQUAD_ID);
+	battle_situation->SetSquadSensorComponent(squad_sensor);
 
 	//兵士の思考部品を設定
 	solder_thoughts = GetComponent<SoldierThoughtsComponent>();

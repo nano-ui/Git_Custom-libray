@@ -6,6 +6,7 @@
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
 #include "Gameplay\Components\Status\HealthComponent.h"
 #include "Gameplay\Components\Tactics\SquadManager.h"
+#include "Gameplay\Components\Sensor\SquadSensorComponent.h"
 #include "Utility\ConvertUtility.h"
 
 #include <imgui.h>
@@ -21,8 +22,6 @@ namespace
 //コンストラクタ
 SituationBattleComponent::SituationBattleComponent()
 {
-	object_id = UINT32_MAX;
-	squad_id = UINT32_MAX;
 	counting_allies_radius = DEFAULT_COUNTING_ALLIES_RADIUS;
 	perfect_count = DEFAULT_PERFECT_COUNT;
 }
@@ -155,44 +154,24 @@ float SituationBattleComponent::IsTarget()
 //味方が存在するか
 float SituationBattleComponent::IsPresenceAllies()
 {
-	//味方メンバーから自身のID以外を探す
-	const std::vector<GameObject*>& squad_objects = SquadManager::Instance().GetSquadMembers(squad_id);
-	for (size_t obj = 0; obj < squad_objects.size(); ++obj)
-	{
-		if (object_id != squad_objects[obj]->GetObjectId())
-		{
-			return 1.0f;
-		}
-	}
-	return 0.0f;
+	std::shared_ptr<SquadSensorComponent> squad_sensor = squad_sensor_component.lock();
+	if (!squad_sensor)return 0.0f;
+	bool has_member = squad_sensor->HasMember();
+	return (has_member) ? 1.0f : 0.0f;
 }
 
 //周囲の味方の割合の算出
 float SituationBattleComponent::CalculatePercentageAlliesVicinity()
 {
 	//変数の用意
-	int within_range_count = 0;
 	float radius_distance = counting_allies_radius * counting_allies_radius;
+	//味方メンバーから自身のID以外を探す
+	std::shared_ptr<SquadSensorComponent> squad_sensor = squad_sensor_component.lock();
+	if (!squad_sensor)return 0.0f;
+	uint32_t squad_id = squad_sensor->GetSquadId();
+	uint32_t object_id = squad_sensor->GetObjectId();
+	int within_range_count = squad_sensor->GetWithinRadiusMemberCount();
 	const std::vector<GameObject*>& squad_objects = SquadManager::Instance().GetSquadMembers(squad_id);
-	std::shared_ptr<TransformComponent> my_transform = my_transform_component.lock();
-	if (!my_transform)return 0.0f;
-	DirectX::XMFLOAT3 my_position = my_transform->GetPosition();
-	//部隊員数内で巡回
-	for (size_t obj = 0; obj < squad_objects.size(); ++obj)
-	{
-		//ガード処理
-		if (object_id == squad_objects[obj]->GetObjectId())continue;
-		std::shared_ptr<TransformComponent> allie_transform = squad_objects[obj]->GetComponent<TransformComponent>();
-		if (!allie_transform)continue;
-		//距離の算出
-		DirectX::XMFLOAT3 allie_position = allie_transform->GetPosition();
-		DirectX::XMFLOAT3 distance = { 0.0f,0.0f,0.0f };
-		distance.x = allie_position.x - my_position.x;
-		distance.z = allie_position.z - my_position.z;
-		float allie_distance = (distance.x * distance.x) + (distance.z * distance.z);
-		//範囲内にいるか確認
-		if (radius_distance >= allie_distance)within_range_count++;
-	}
 	//スコアの算出
 	constexpr float MIN_SCORE = 0.0f;		//最小スコア
 	constexpr float MAX_SCORE = 1.0f;		//最大スコア
@@ -229,14 +208,8 @@ void SituationBattleComponent::SetHealthComponent(std::shared_ptr<HealthComponen
 	health_component = health;
 }
 
-//オブジェクトIDを設定
-void SituationBattleComponent::SetObjectId(uint32_t id)
+//SquadSensorComponentの設定
+void SituationBattleComponent::SetSquadSensorComponent(std::shared_ptr<SquadSensorComponent> squad_sensor)
 {
-	object_id = id;
-}
-
-//部隊IDを設定
-void SituationBattleComponent::SetSquadId(uint32_t id)
-{
-	squad_id = id;
+	squad_sensor_component = squad_sensor;
 }

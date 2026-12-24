@@ -10,6 +10,7 @@ class ShapeRenderer;
 class TransformComponent;
 class TargetSelectorComponent;
 class HealthComponent;
+class SquadSensorComponent;
 
 //戦闘の各状態をスコア化
 class SituationBattleComponent : public Component
@@ -68,20 +69,16 @@ public:
 	//HealthComponentの設定
 	void SetHealthComponent(std::shared_ptr<HealthComponent> health);
 
-	//オブジェクトIDを設定
-	void SetObjectId(uint32_t id);
-
-	//部隊IDを設定
-	void SetSquadId(uint32_t id);
+	//SquadSensorComponentの設定
+	void SetSquadSensorComponent(std::shared_ptr<SquadSensorComponent> squad_sensor);
 
 private:
 	std::weak_ptr<TransformComponent> my_transform_component;			//自身の行列
 	std::weak_ptr<TargetSelectorComponent> target_selector_component;	//対象の選択
 	std::weak_ptr<HealthComponent> health_component;					//体力
+	std::weak_ptr<SquadSensorComponent> squad_sensor_component;			//部隊の感覚器
 
 private:
-	uint32_t object_id;				//オブジェクトID
-	uint32_t squad_id;				//部隊ID
 	int perfect_count;				//満点の人数
 	float counting_allies_radius;	//味方を数える半径
 };

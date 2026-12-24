@@ -47,7 +47,13 @@ public:
 	DirectX::XMFLOAT3 GetClosestMemberPosition()const;
 
 	//半径内のメンバーの重心を取得
-	DirectX::XMFLOAT3 GetCenterMassMembersRadius()const;
+	DirectX::XMFLOAT3 GetCenterMassMembersGravity()const;
+
+	//オブジェクトIDの取得
+	uint32_t GetObjectId()const;
+
+	//部隊IDの設定
+	uint32_t GetSquadId()const;
 
 	//オブジェクトIDの設定
 	void SetObjectId(uint32_t id);
@@ -68,6 +74,6 @@ private:
 	bool has_member;								//メンバーの存在
 	int within_radius_member_count;					//半径内のメンバーの数
 	DirectX::XMFLOAT3 closest_member_position;		//一番近いメンバーの座標
-	DirectX::XMFLOAT3 center_mass_members_radius;	//半径内のメンバーの重心
+	DirectX::XMFLOAT3 center_mass_members_gravity;	//半径内のメンバーの重心
 };
 
