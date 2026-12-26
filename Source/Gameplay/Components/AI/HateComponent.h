@@ -52,6 +52,9 @@ public:
 	//ヘイト対象が存在するか判定
 	bool HasTarget()const;
 
+	//ヘイトテーブルの取得
+	std::unordered_map<uint32_t, float>GetHateTable()const;
+
 	//指定IDのヘイト取得
 	float GetFindHate(uint32_t id);
 

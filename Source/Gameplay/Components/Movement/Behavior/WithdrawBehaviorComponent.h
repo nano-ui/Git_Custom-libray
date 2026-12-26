@@ -34,7 +34,7 @@ public:
 	void SetFaceTargetCondition(const std::string& key_name, const int condition_value);
 
 	//合流先の存在フラグのキーを設定
-	void SetHasmeetingPoint(const std::string& key_name);
+	void SetHasMeetingPoint(const std::string& key_name);
 
 	//合流先の座標のキーを設定
 	void SetMeetingPointPosition(const std::string& key_name);

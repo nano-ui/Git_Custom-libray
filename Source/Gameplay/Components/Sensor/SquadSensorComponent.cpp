@@ -3,6 +3,8 @@
 #include "Engine\Graphics\Renderers\ShapeRenderer.h"
 #include "Gameplay\GameObjects\GameObject.h"
 #include "Gameplay\Components\Transform\TransformComponent.h"
+#include "Gameplay\Components\AI\HateComponent.h"
+#include "Gameplay\Components\AI\TargetSelectorComponent.h"
 #include "Gameplay\Components\Tactics\SquadManager.h"
 
 #include <imgui.h>
@@ -26,6 +28,7 @@ SquadSensorComponent::SquadSensorComponent()
 	members_center = { 0.0f,0.0f,0.0f };
 	object_id = UINT32_MAX;
 	squad_id = UINT32_MAX;
+	target_same_count = 0;
 }
 
 //デストラクタ
@@ -43,6 +46,7 @@ void SquadSensorComponent::Update(float elapsed_time)
 	//リセット
 	within_radius_member_count = 0;
 	has_member = false;
+	target_list.clear();
 	float closest_distance = FLT_MAX;
 	DirectX::XMFLOAT3 add_position = { 0.0f,0.0f,0.0f };
 	//ガード処理
@@ -57,6 +61,21 @@ void SquadSensorComponent::Update(float elapsed_time)
 	{
 		//自身を飛ばす
 		if (object_id == squad_list[member]->GetObjectId())continue;
+		std::shared_ptr<TargetSelectorComponent> target_selector = target_selector_component.lock();
+		if (target_selector)
+		{
+			//ガード処理
+			std::shared_ptr<TargetSelectorComponent> member_target_selector = squad_list[member]->GetComponent<TargetSelectorComponent>();
+			if (member_target_selector)
+			{
+				uint32_t target_id = member_target_selector->GetTargetId();
+				if (target_id != NOT_TARGET_ID)
+				{
+					constexpr int ADD_TARGET = 1;
+					target_list[target_id] += ADD_TARGET;
+				}
+			}
+		}
 		//TransformComponentの取得
 		std::shared_ptr<TransformComponent> member_transform = squad_list[member]->GetComponent<TransformComponent>();
 		if (!member_transform)continue;
@@ -102,6 +121,13 @@ void SquadSensorComponent::RenderGui()
 		ImGui::Text(u8"半径内のメンバーの数:%d", within_radius_member_count);
 		ImGui::Text(u8"半径内のメンバーの重心:%.2f,%.2f,%.2f", members_center.x, members_center.y, members_center.z);
 		ImGui::Text(u8"メンバーの存在:%s", (has_member) ? "true" : "false");
+		if (ImGui::TreeNode(u8"狙う人数"))
+		{
+			for (const auto [id, number] : target_list)
+			{
+				ImGui::Text(u8"敵ID %zu:%d人", id, number);
+			}
+		}
 	}
 }
 
@@ -132,6 +158,12 @@ void SquadSensorComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
 	serializer->RegisterVariable(u8"調べる半径", &counting_radius, SerializeTarget::Detail);
+}
+
+//敵IDごとの狙う人数を算出
+void SquadSensorComponent::CalculateTargetSameCount(uint32_t target_id)
+{
+
 }
 
 //調べる半径を取得
@@ -182,6 +214,12 @@ size_t SquadSensorComponent::GetMemberCount() const
 	return SquadManager::Instance().GetSquadMembers(squad_id).size();
 }
 
+//同じ対象を狙っている数を取得
+int SquadSensorComponent::GetTargetSameCount() const
+{
+	return target_same_count;
+}
+
 //オブジェクトIDの設定
 void SquadSensorComponent::SetObjectId(uint32_t id)
 {
@@ -198,4 +236,16 @@ void SquadSensorComponent::SetSquadId(uint32_t id)
 void SquadSensorComponent::SetMyTransform(std::shared_ptr<TransformComponent> transform)
 {
 	my_transform_component = transform;
+}
+
+//HateComponentの設定
+void SquadSensorComponent::SetHateComponent(std::shared_ptr<HateComponent> hate)
+{
+	hate_component = hate;
+}
+
+//TargetSelectorComponentの設定s
+void SquadSensorComponent::SetTargetSelectorComponent(std::shared_ptr<TargetSelectorComponent> target_selector)
+{
+	target_selector_component = target_selector;
 }

@@ -23,7 +23,7 @@ TargetSelectorComponent::~TargetSelectorComponent() = default;
 void TargetSelectorComponent::Initialize()
 {
 	Reset();
-	target_id = UINT32_MAX;
+	target_id = NOT_TARGET_ID;
 }
 
 //XVˆ—
@@ -135,4 +135,10 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(ui
 		return transform;
 	}
 	return nullptr;
+}
+
+//‘ÎÛ‚ÌID‚ğæ“¾
+uint32_t TargetSelectorComponent::GetTargetId() const
+{
+	return target_id;
 }

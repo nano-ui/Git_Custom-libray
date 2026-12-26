@@ -206,6 +206,12 @@ bool HateComponent::HasTarget() const
 	return (!hate_table.empty());
 }
 
+//ヘイトテーブルの取得
+std::unordered_map<uint32_t, float> HateComponent::GetHateTable()const
+{
+	return hate_table;
+}
+
 //指定IDのヘイト取得
 float HateComponent::GetFindHate(uint32_t id)
 {

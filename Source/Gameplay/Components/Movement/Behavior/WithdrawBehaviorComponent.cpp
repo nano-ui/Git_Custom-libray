@@ -83,7 +83,7 @@ void WithdrawBehaviorComponent::UpdateBehavior(float elapsed_time)
 		movement->Move(STOP_VELOCITY, STOP_VELOCITY);
 		return;
 	}
-	//移動速度を算出
+	//相手への向きを算出
 	move_velocity = linear_move->UpdateLiner(my_position, target_position, movement->GetMaxSpeed());
 	DirectX::XMVECTOR move_vec = DirectX::XMLoadFloat3(&move_velocity);
 	move_vec = DirectX::XMVector3Normalize(move_vec);
@@ -100,16 +100,16 @@ void WithdrawBehaviorComponent::UpdateBehavior(float elapsed_time)
 	//合流先があれば、味方への向きを混ぜる
 	if (has_meeting_point && blackboard->TryGetValue(meeting_point_position_hash, meeting_point_position))
 	{
-		//自身とメンバーの距離を算出
+		//合流先への向きを算出
 		DirectX::XMVECTOR my_vec = DirectX::XMLoadFloat3(&my_position);
 		DirectX::XMVECTOR meeting_vec = DirectX::XMLoadFloat3(&meeting_point_position);
 		DirectX::XMVECTOR vector = DirectX::XMVectorSubtract(meeting_vec, my_vec);
 		vector = DirectX::XMVector3Normalize(vector);
-		DirectX::XMFLOAT3 allie_directoion = { 0.0f,0.0f,0.0f };
-		DirectX::XMStoreFloat3(&allie_directoion, vector);
-		travel_direction.x = move_velocity.x * (1.0f - meeting_point_ratio) + allie_directoion.x * meeting_point_ratio;
-		travel_direction.y = move_velocity.y * (1.0f - meeting_point_ratio) + allie_directoion.y * meeting_point_ratio;
-		travel_direction.z = move_velocity.z * (1.0f - meeting_point_ratio) + allie_directoion.z * meeting_point_ratio;
+		DirectX::XMFLOAT3 ally_direction = { 0.0f,0.0f,0.0f };
+		DirectX::XMStoreFloat3(&ally_direction, vector);
+		travel_direction.x = move_velocity.x * (1.0f - meeting_point_ratio) + ally_direction.x * meeting_point_ratio;
+		travel_direction.y = move_velocity.y * (1.0f - meeting_point_ratio) + ally_direction.y * meeting_point_ratio;
+		travel_direction.z = move_velocity.z * (1.0f - meeting_point_ratio) + ally_direction.z * meeting_point_ratio;
 	}
 	//向き方の判定
 	if (is_face_target && IsSpecifiedValueEqual(face_target_hash, face_target_value))
@@ -134,7 +134,7 @@ void WithdrawBehaviorComponent::SetFaceTargetCondition(const std::string& key_na
 }
 
 //合流先の存在フラグのキーを設定
-void WithdrawBehaviorComponent ::SetHasmeetingPoint (const std::string& key_name)
+void WithdrawBehaviorComponent::SetHasMeetingPoint(const std::string& key_name)
 {
 	has_meeting_point_hash = Blackboard::GetKeyId(key_name);
 }

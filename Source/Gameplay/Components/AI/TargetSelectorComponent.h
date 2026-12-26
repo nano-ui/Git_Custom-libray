@@ -50,6 +50,9 @@ public:
 	//行列コンポーネントの取得
 	std::shared_ptr<TransformComponent> GetTransformComponent()const;
 
+	//対象のIDを取得
+	uint32_t GetTargetId()const;
+
 private:
 	//ヘイト対象を検索して座標コンポーネントを取得
 	std::shared_ptr<TransformComponent> SearchHateTarget(uint32_t search_id);

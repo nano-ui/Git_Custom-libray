@@ -238,7 +238,7 @@ void Allie::SetupComponent()
 	withdraw_behavior->SetMovementBehaviorContext(new_movement_behavior_context);
 	withdraw_behavior->SetActivationCondition(soldier_thouger, static_cast<int>(SoldierThougths::Withdraw));
 	withdraw_behavior->SetFaceTargetCondition(withdraw_thouger, static_cast<int>(SoldierWithdrawThoughts::WaitAndSee));
-	withdraw_behavior->SetHasmeetingPoint(has_metting_point_key);
+	withdraw_behavior->SetHasMeetingPoint(has_metting_point_key);
 	withdraw_behavior->SetMeetingPointPosition(metting_point_position_key);
 	//‰ñ‚è‚İ‚ÌU‚é•‘‚¢
 	std::shared_ptr<CircumventionBehaviorComponent> circumvention_behavior = GetComponent<CircumventionBehaviorComponent>();
