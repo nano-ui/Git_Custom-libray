@@ -4,7 +4,6 @@
 #include "Gameplay\GameObjects\GameObject.h"
 #include "Gameplay\Components\Transform\TransformComponent.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
-#include "Gameplay\Components\AI\HateComponent.h"
 #include "Gameplay\Components\Tactics\SquadManager.h"
 
 #include <imgui.h>
@@ -158,12 +157,6 @@ void SquadSensorComponent::SetupSerialization(JsonSerializer* serializer)
 	serializer->RegisterVariable(u8"’²‚×‚é”¼Œa", &counting_radius, SerializeTarget::Detail);
 }
 
-//“GID‚²‚Æ‚Ì‘_‚¤l”‚ğZo
-void SquadSensorComponent::CalculateTargetSameCount(uint32_t target_id)
-{
-
-}
-
 //’²‚×‚é”¼Œa‚ğæ“¾
 float SquadSensorComponent::GetCountingRadius() const
 {
@@ -204,6 +197,14 @@ uint32_t SquadSensorComponent::GetObjectId()const
 uint32_t SquadSensorComponent::GetSquadId() const
 {
 	return squad_id;
+}
+
+//‘ÎÛ‚ğ‘_‚Á‚Ä‚¢‚él”‚ğæ“¾
+int SquadSensorComponent::GetTargetCount(uint32_t id) const
+{
+	auto found = target_list.find(id);
+	if (found == target_list.end())return -1;
+	return found->second;
 }
 
 //•”‘à‚Ì‘àˆõ”‚ğæ“¾

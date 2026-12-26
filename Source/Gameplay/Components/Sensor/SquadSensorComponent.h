@@ -37,10 +37,6 @@ public:
 	//JSON•Û‘¶
 	void SetupSerialization(JsonSerializer* serializer)override;
 
-private:
-	//“GID‚²‚Æ‚Ì‘_‚¤l”‚ğZo
-	void CalculateTargetSameCount(uint32_t target_id);
-
 public:
 	//’²‚×‚é”¼Œa‚ğæ“¾
 	float GetCountingRadius()const;
@@ -62,6 +58,9 @@ public:
 
 	//•”‘àID‚Ìæ“¾
 	uint32_t GetSquadId()const;
+
+	//‘ÎÛ‚ğ‘_‚Á‚Ä‚¢‚él”‚ğæ“¾
+	int GetTargetCount(uint32_t id)const;
 
 	//•”‘à‚Ì‘àˆõ”‚ğæ“¾
 	size_t GetMemberCount()const;

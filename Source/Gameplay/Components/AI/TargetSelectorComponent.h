@@ -50,7 +50,7 @@ public:
 	//行列コンポーネントの取得
 	std::shared_ptr<TransformComponent> GetTransformComponent()const;
 
-	//対象のIDを取得
+	//IDを入れて、相手がいるかを返す
 	bool GetTargetId(uint32_t& id)const;
 
 private:

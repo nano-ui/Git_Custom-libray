@@ -112,7 +112,7 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::GetTransformCompone
 	return target_transform.lock();
 }
 
-//‘ÎÛ‚ÌID‚ğæ“¾
+//ID‚ğ“ü‚ê‚ÄA‘Šè‚ª‚¢‚é‚©‚ğ•Ô‚·
 bool TargetSelectorComponent::GetTargetId(uint32_t& id) const
 {
 	id = target_id;
