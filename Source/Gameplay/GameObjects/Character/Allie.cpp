@@ -184,12 +184,6 @@ void Allie::SetupComponent()
 	perception->SetHate(hate_component);
 	perception->SetVisionSensor(vision_sensor);
 
-	//対象選択部品を設定
-	target_selector = GetComponent<TargetSelectorComponent>();
-	if (!target_selector)target_selector = AddComponent<TargetSelectorComponent>();
-	target_selector->SetTargetTransform(target_transform.lock());
-	target_selector->SetHateComponent(hate_component);
-
 	//ユーティリティAI部品を設定
 	utility_ai = GetComponent<UtilityAIComponent>();
 	if (!utility_ai)utility_ai = AddComponent<UtilityAIComponent>();
@@ -206,6 +200,13 @@ void Allie::SetupComponent()
 	squad_sensor->SetMyTransform(transform_component);
 	squad_sensor->SetObjectId(object_id);
 	squad_sensor->SetSquadId(ALLY_SQUAD_ID);
+
+	//対象選択部品を設定
+	target_selector = GetComponent<TargetSelectorComponent>();
+	if (!target_selector)target_selector = AddComponent<TargetSelectorComponent>();
+	target_selector->SetTargetTransform(target_transform.lock());
+	target_selector->SetHateComponent(hate_component);
+	target_selector->SetSquadSensorComponent(squad_sensor);
 
 	//戦闘場面部品を設定
 	battle_situation = GetComponent<SituationBattleComponent>();

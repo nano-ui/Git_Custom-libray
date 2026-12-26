@@ -27,7 +27,7 @@ SquadSensorComponent::SquadSensorComponent()
 	members_center = { 0.0f,0.0f,0.0f };
 	object_id = UINT32_MAX;
 	squad_id = UINT32_MAX;
-	target_same_count = 0;
+	target_list = {};
 }
 
 //デストラクタ
@@ -203,7 +203,7 @@ uint32_t SquadSensorComponent::GetSquadId() const
 int SquadSensorComponent::GetTargetCount(uint32_t id) const
 {
 	auto found = target_list.find(id);
-	if (found == target_list.end())return -1;
+	if (found == target_list.end())return 0;
 	return found->second;
 }
 
@@ -211,12 +211,6 @@ int SquadSensorComponent::GetTargetCount(uint32_t id) const
 size_t SquadSensorComponent::GetMemberCount() const
 {
 	return SquadManager::Instance().GetSquadMembers(squad_id).size();
-}
-
-//同じ対象を狙っている数を取得
-int SquadSensorComponent::GetTargetSameCount() const
-{
-	return target_same_count;
 }
 
 //オブジェクトIDの設定

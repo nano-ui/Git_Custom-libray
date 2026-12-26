@@ -9,7 +9,9 @@ class TransformComponent;
 class JsonSerializer;
 class GuiInspector;
 class HealthComponent;
+class SquadSensorComponent;
 
+//対象選択
 class TargetSelectorComponent : public Component
 {
 public:
@@ -47,6 +49,9 @@ public:
 	//行列コンポーネントを設定
 	void SetTargetTransform(std::shared_ptr<TransformComponent> transform);
 
+	//SquadSensorComponentを設定
+	void SetSquadSensorComponent(std::shared_ptr<SquadSensorComponent> squad_sensor);
+
 	//行列コンポーネントの取得
 	std::shared_ptr<TransformComponent> GetTransformComponent()const;
 
@@ -57,10 +62,17 @@ private:
 	//ヘイト対象を検索して座標コンポーネントを取得
 	std::shared_ptr<TransformComponent> SearchHateTarget(uint32_t search_id);
 
+	//対象選択
+	uint32_t SelectorTarget();
+
 private:
-	std::weak_ptr<HateComponent> hate_component;			//ヘイトコンポーネント
-	std::weak_ptr<TransformComponent> target_transform;		//対象の座標
-	std::weak_ptr<HealthComponent> health_component;		//対象の体力
-	uint32_t target_id;										//対象のID
+	std::weak_ptr<HateComponent> hate_component;				//ヘイトコンポーネント
+	std::weak_ptr<TransformComponent> target_transform;			//対象の座標
+	std::weak_ptr<HealthComponent> health_component;			//対象の体力
+	std::weak_ptr<SquadSensorComponent> squad_sendor_component;	//部隊の感覚器
+
+private:
+	uint32_t target_id;			//対象のID
+	float concentration_ratio;	//集中の割合							
 };
 

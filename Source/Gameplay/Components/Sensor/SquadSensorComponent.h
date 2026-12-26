@@ -65,9 +65,6 @@ public:
 	//部隊の隊員数を取得
 	size_t GetMemberCount()const;
 
-	//同じ対象を狙っている数を取得
-	int GetTargetSameCount()const;
-
 	//オブジェクトIDの設定
 	void SetObjectId(uint32_t id);
 
@@ -90,7 +87,6 @@ private:
 	DirectX::XMFLOAT3 members_center;				//半径内のメンバーの重心
 
 private:
-	int target_same_count;							//同じ対象を狙っている数
 	std::unordered_map<uint32_t, int> target_list;	//対象のリスト
 };
 

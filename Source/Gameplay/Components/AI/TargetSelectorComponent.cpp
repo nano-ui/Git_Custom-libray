@@ -5,6 +5,7 @@
 #include "Gameplay\Components\Transform\TransformComponent.h"
 #include "Gameplay\Components\Status\HealthComponent.h"
 #include "Gameplay\Components\AI\HateComponent.h"
+#include "Gameplay\Components\Sensor\SquadSensorComponent.h"
 #include "Serialization\JsonSerializer.h"
 #include "Editor\Inspector\GuiInspector.h"
 #include "Engine\Core\Log\Log.h"
@@ -24,6 +25,7 @@ void TargetSelectorComponent::Initialize()
 {
 	Reset();
 	target_id = NOT_TARGET_ID;
+	concentration_ratio = 0.0f;
 }
 
 //更新処理
@@ -42,14 +44,15 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	}
 
 	//ヘイト対象の検索と座標・キャラクターの更新
-	transform = SearchHateTarget(hate->GetTopHateTargetId());
+	uint32_t selector_id = SelectorTarget();
+	transform = SearchHateTarget(selector_id);
 	if (!transform)
 	{
 		Reset();
 		return;
 	}
 	target_transform = transform;
-	target_id = hate->GetTopHateTargetId();
+	target_id = selector_id;
 }
 
 //JSON保存用変数登録
@@ -102,6 +105,12 @@ void TargetSelectorComponent::SetTargetTransform(std::shared_ptr<TransformCompon
 	target_transform = transform;
 }
 
+//SquadSensorComponentを設定
+void TargetSelectorComponent::SetSquadSensorComponent(std::shared_ptr<SquadSensorComponent> squad_sensor)
+{
+	squad_sendor_component = squad_sensor;
+}
+
 //行列コンポーネントの取得
 std::shared_ptr<TransformComponent> TargetSelectorComponent::GetTransformComponent() const
 {
@@ -142,4 +151,29 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(ui
 		return transform;
 	}
 	return nullptr;
+}
+
+//対象選択
+uint32_t TargetSelectorComponent::SelectorTarget()
+{
+	//ガード処理
+	std::shared_ptr<HateComponent> hate = hate_component.lock();
+	if (!hate)return NOT_TARGET_ID;
+	std::shared_ptr<SquadSensorComponent> squad_sensor = squad_sendor_component.lock();
+	if (!squad_sensor)return NOT_TARGET_ID;
+	//変数の準備
+	uint32_t top_id = NOT_TARGET_ID;
+	float top_point = -1.0f;
+	//ヘイト表を参考に狙う対象IDを決める
+	for (const auto& [id, hate_point] : hate->GetHateTable())
+	{
+		int aim_count = squad_sensor->GetTargetCount(id);
+		float point = hate_point * (1 + aim_count * concentration_ratio);
+		if (point > top_point)
+		{
+			top_id = id;
+			top_point = point;
+		}
+	}
+	return top_id;
 }
