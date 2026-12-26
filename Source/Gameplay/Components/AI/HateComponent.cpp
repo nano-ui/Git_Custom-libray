@@ -207,7 +207,7 @@ bool HateComponent::HasTarget() const
 }
 
 //ヘイトテーブルの取得
-std::unordered_map<uint32_t, float> HateComponent::GetHateTable()const
+const std::unordered_map<uint32_t, float>& HateComponent::GetHateTable()const
 {
 	return hate_table;
 }

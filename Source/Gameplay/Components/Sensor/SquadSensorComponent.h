@@ -10,7 +10,6 @@
 class ShapeRenderer;
 class JsonSerializer;
 class TransformComponent;
-class HateComponent;
 class TargetSelectorComponent;
 
 //部隊の感覚器
@@ -79,16 +78,8 @@ public:
 	//TransformComponentの設定
 	void SetMyTransform(std::shared_ptr<TransformComponent> transform);
 
-	//HateComponentの設定
-	void SetHateComponent(std::shared_ptr<HateComponent> hate);
-
-	//TargetSelectorComponentの設定s
-	void SetTargetSelectorComponent(std::shared_ptr<TargetSelectorComponent> target_selector);
-
 private:
 	std::weak_ptr<TransformComponent> my_transform_component;			//自身の行列
-	std::weak_ptr<HateComponent> hate_component;						//ヘイト部品
-	std::weak_ptr<TargetSelectorComponent> target_selector_component;	//対象選択部品
 
 private:
 	uint32_t object_id;								//オブジェクトID

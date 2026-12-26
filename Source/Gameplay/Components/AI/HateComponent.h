@@ -53,7 +53,7 @@ public:
 	bool HasTarget()const;
 
 	//ヘイトテーブルの取得
-	std::unordered_map<uint32_t, float>GetHateTable()const;
+	const std::unordered_map<uint32_t, float>& GetHateTable()const;
 
 	//指定IDのヘイト取得
 	float GetFindHate(uint32_t id);

@@ -3,8 +3,8 @@
 #include "Engine\Graphics\Renderers\ShapeRenderer.h"
 #include "Gameplay\GameObjects\GameObject.h"
 #include "Gameplay\Components\Transform\TransformComponent.h"
-#include "Gameplay\Components\AI\HateComponent.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
+#include "Gameplay\Components\AI\HateComponent.h"
 #include "Gameplay\Components\Tactics\SquadManager.h"
 
 #include <imgui.h>
@@ -61,19 +61,16 @@ void SquadSensorComponent::Update(float elapsed_time)
 	{
 		//自身を飛ばす
 		if (object_id == squad_list[member]->GetObjectId())continue;
-		std::shared_ptr<TargetSelectorComponent> target_selector = target_selector_component.lock();
-		if (target_selector)
+		//メンバーの対象選択を取得
+		std::shared_ptr<TargetSelectorComponent> member_target_selector = squad_list[member]->GetComponent<TargetSelectorComponent>();
+		//メンバーが狙っている敵を数える
+		if (member_target_selector)
 		{
-			//ガード処理
-			std::shared_ptr<TargetSelectorComponent> member_target_selector = squad_list[member]->GetComponent<TargetSelectorComponent>();
-			if (member_target_selector)
+			uint32_t target_id = UINT32_MAX;
+			if (member_target_selector->GetTargetId(target_id))
 			{
-				uint32_t target_id = member_target_selector->GetTargetId();
-				if (target_id != NOT_TARGET_ID)
-				{
-					constexpr int ADD_TARGET = 1;
-					target_list[target_id] += ADD_TARGET;
-				}
+				constexpr int ADD_TARGET = 1;
+				target_list[target_id] += ADD_TARGET;
 			}
 		}
 		//TransformComponentの取得
@@ -127,6 +124,7 @@ void SquadSensorComponent::RenderGui()
 			{
 				ImGui::Text(u8"敵ID %zu:%d人", id, number);
 			}
+			ImGui::TreePop();
 		}
 	}
 }
@@ -236,16 +234,4 @@ void SquadSensorComponent::SetSquadId(uint32_t id)
 void SquadSensorComponent::SetMyTransform(std::shared_ptr<TransformComponent> transform)
 {
 	my_transform_component = transform;
-}
-
-//HateComponentの設定
-void SquadSensorComponent::SetHateComponent(std::shared_ptr<HateComponent> hate)
-{
-	hate_component = hate;
-}
-
-//TargetSelectorComponentの設定s
-void SquadSensorComponent::SetTargetSelectorComponent(std::shared_ptr<TargetSelectorComponent> target_selector)
-{
-	target_selector_component = target_selector;
 }

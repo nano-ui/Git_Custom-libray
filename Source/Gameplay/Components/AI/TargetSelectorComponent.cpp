@@ -112,6 +112,13 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::GetTransformCompone
 	return target_transform.lock();
 }
 
+//対象のIDを取得
+bool TargetSelectorComponent::GetTargetId(uint32_t& id) const
+{
+	id = target_id;
+	return(id != NOT_TARGET_ID);
+}
+
 //ヘイト対象を検索して座標コンポーネントを取得
 std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(uint32_t search_id)
 {
@@ -135,10 +142,4 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(ui
 		return transform;
 	}
 	return nullptr;
-}
-
-//対象のIDを取得
-uint32_t TargetSelectorComponent::GetTargetId() const
-{
-	return target_id;
 }

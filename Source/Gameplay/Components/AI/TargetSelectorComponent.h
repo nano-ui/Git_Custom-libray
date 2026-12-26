@@ -51,7 +51,7 @@ public:
 	std::shared_ptr<TransformComponent> GetTransformComponent()const;
 
 	//対象のIDを取得
-	uint32_t GetTargetId()const;
+	bool GetTargetId(uint32_t& id)const;
 
 private:
 	//ヘイト対象を検索して座標コンポーネントを取得
