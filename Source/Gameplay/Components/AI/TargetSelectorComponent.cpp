@@ -175,16 +175,15 @@ uint32_t TargetSelectorComponent::SelectTarget()
 	std::shared_ptr<HateComponent> hate = hate_component.lock();
 	if (!hate)return NOT_TARGET_ID;
 	//SquadSensorComponentがあれば使用する
-	int aim_count = 1;
 	std::shared_ptr<SquadSensorComponent> squad_sensor = squad_sensor_component.lock();
-	if (!squad_sensor)aim_count = 0;
+	bool is_sensor = (squad_sensor) ? true : false;
 	//変数の準備
 	uint32_t top_id = NOT_TARGET_ID;
 	float top_point = 0.0f;
 	//ヘイト表を参考に狙う対象IDを決める
 	for (const auto& [id, hate_point] : hate->GetHateTable())
 	{
-		if (aim_count > 0)aim_count = squad_sensor->GetTargetCount(id);
+		int aim_count = (is_sensor) ? squad_sensor->GetTargetCount(id) : 0;
 		float point = hate_point * (1 + static_cast<float>(aim_count) * concentration_ratio);
 		if (point > top_point)
 		{
