@@ -87,6 +87,6 @@ private:
 	DirectX::XMFLOAT3 members_center;				//半径内のメンバーの重心
 
 private:
-	std::unordered_map<uint32_t, int> target_list;	//対象のリスト
+	std::unordered_map<uint32_t, int> target_list;	//敵IDごとの狙う人数
 };
 

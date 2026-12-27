@@ -27,7 +27,6 @@ SquadSensorComponent::SquadSensorComponent()
 	members_center = { 0.0f,0.0f,0.0f };
 	object_id = UINT32_MAX;
 	squad_id = UINT32_MAX;
-	target_list = {};
 }
 
 //デストラクタ

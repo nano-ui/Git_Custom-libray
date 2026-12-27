@@ -27,6 +27,9 @@ public:
 	//更新処理
 	void Update(float elapsed_time)override;
 
+	//Gui処理
+	void RenderGui()override;
+
 	//JSON保存用変数登録
 	void SetupSerialization(JsonSerializer* serializer)override;
 
@@ -63,13 +66,13 @@ private:
 	std::shared_ptr<TransformComponent> SearchHateTarget(uint32_t search_id);
 
 	//対象選択
-	uint32_t SelectorTarget();
+	uint32_t SelectTarget();
 
 private:
 	std::weak_ptr<HateComponent> hate_component;				//ヘイトコンポーネント
 	std::weak_ptr<TransformComponent> target_transform;			//対象の座標
 	std::weak_ptr<HealthComponent> health_component;			//対象の体力
-	std::weak_ptr<SquadSensorComponent> squad_sendor_component;	//部隊の感覚器
+	std::weak_ptr<SquadSensorComponent> squad_sensor_component;	//部隊の感覚器
 
 private:
 	uint32_t target_id;			//対象のID

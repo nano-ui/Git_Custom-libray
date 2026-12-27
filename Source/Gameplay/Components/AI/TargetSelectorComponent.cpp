@@ -10,6 +10,8 @@
 #include "Editor\Inspector\GuiInspector.h"
 #include "Engine\Core\Log\Log.h"
 
+#include <imgui.h>
+
 //コンストラクタ
 TargetSelectorComponent::TargetSelectorComponent()
 {
@@ -25,7 +27,7 @@ void TargetSelectorComponent::Initialize()
 {
 	Reset();
 	target_id = NOT_TARGET_ID;
-	concentration_ratio = 0.0f;
+	concentration_ratio = 0.5f;
 }
 
 //更新処理
@@ -43,8 +45,8 @@ void TargetSelectorComponent::Update(float elapsed_time)
 		return;
 	}
 
-	//ヘイト対象の検索と座標・キャラクターの更新
-	uint32_t selector_id = SelectorTarget();
+	//狙う相手を選び、座標を更新
+	uint32_t selector_id = SelectTarget();
 	transform = SearchHateTarget(selector_id);
 	if (!transform)
 	{
@@ -53,6 +55,19 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	}
 	target_transform = transform;
 	target_id = selector_id;
+}
+
+//Gui処理
+void TargetSelectorComponent::RenderGui()
+{
+	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DefaultOpen))
+	{
+		constexpr float DRAG_SPEED = 0.1f;
+		constexpr float LIMIT_MIN = 0.0f;
+		constexpr float LIMIT_MAX = 1.0f;
+		ImGui::Text(u8"ヘイト対象のID:%zu", target_id);
+		ImGui::DragFloat(u8"集中の割合", &concentration_ratio, DRAG_SPEED, LIMIT_MIN, LIMIT_MAX);
+	}
 }
 
 //JSON保存用変数登録
@@ -108,7 +123,7 @@ void TargetSelectorComponent::SetTargetTransform(std::shared_ptr<TransformCompon
 //SquadSensorComponentを設定
 void TargetSelectorComponent::SetSquadSensorComponent(std::shared_ptr<SquadSensorComponent> squad_sensor)
 {
-	squad_sendor_component = squad_sensor;
+	squad_sensor_component = squad_sensor;
 }
 
 //行列コンポーネントの取得
@@ -154,21 +169,23 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(ui
 }
 
 //対象選択
-uint32_t TargetSelectorComponent::SelectorTarget()
+uint32_t TargetSelectorComponent::SelectTarget()
 {
 	//ガード処理
 	std::shared_ptr<HateComponent> hate = hate_component.lock();
 	if (!hate)return NOT_TARGET_ID;
-	std::shared_ptr<SquadSensorComponent> squad_sensor = squad_sendor_component.lock();
-	if (!squad_sensor)return NOT_TARGET_ID;
+	//SquadSensorComponentがあれば使用する
+	int aim_count = 1;
+	std::shared_ptr<SquadSensorComponent> squad_sensor = squad_sensor_component.lock();
+	if (!squad_sensor)aim_count = 0;
 	//変数の準備
 	uint32_t top_id = NOT_TARGET_ID;
-	float top_point = -1.0f;
+	float top_point = 0.0f;
 	//ヘイト表を参考に狙う対象IDを決める
 	for (const auto& [id, hate_point] : hate->GetHateTable())
 	{
-		int aim_count = squad_sensor->GetTargetCount(id);
-		float point = hate_point * (1 + aim_count * concentration_ratio);
+		if (aim_count > 0)aim_count = squad_sensor->GetTargetCount(id);
+		float point = hate_point * (1 + static_cast<float>(aim_count) * concentration_ratio);
 		if (point > top_point)
 		{
 			top_id = id;
