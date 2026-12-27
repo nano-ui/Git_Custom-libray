@@ -9,8 +9,15 @@
 #include "Serialization\JsonSerializer.h"
 #include "Editor\Inspector\GuiInspector.h"
 #include "Engine\Core\Log\Log.h"
+#include "Utility\RandomUtility.h"
 
 #include <imgui.h>
+
+namespace
+{
+	constexpr float MIN_RANDOM = 0.0f;
+	constexpr float MAX_RANDOM = 1.0f;
+}
 
 //コンストラクタ
 TargetSelectorComponent::TargetSelectorComponent()
@@ -28,6 +35,7 @@ void TargetSelectorComponent::Initialize()
 	Reset();
 	target_id = NOT_TARGET_ID;
 	concentration_ratio = 0.5f;
+	selection_interval = 0.0f;
 }
 
 //更新処理
@@ -38,6 +46,18 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	std::shared_ptr<HateComponent> hate = hate_component.lock();
 	if (!hate)return;
 
+	uint32_t selector_id = UINT32_MAX;
+	if (selection_interval > 0.0f)
+	{
+		selection_interval -= elapsed_time;
+	}
+	else
+	{
+		selection_interval = SelectTarget();
+		selection_interval = RandomUtility::RandomFloat(MIN_RANDOM, MAX_RANDOM);
+	}
+	
+
 	//ヘイト対象が存在しない場合のリセット処理
 	if (!hate->HasTarget())
 	{
@@ -46,7 +66,6 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	}
 
 	//狙う相手を選び、座標を更新
-	uint32_t selector_id = SelectTarget();
 	transform = SearchHateTarget(selector_id);
 	if (!transform)
 	{
@@ -66,6 +85,7 @@ void TargetSelectorComponent::RenderGui()
 		constexpr float LIMIT_MIN = 0.0f;
 		constexpr float LIMIT_MAX = 1.0f;
 		ImGui::Text(u8"ヘイト対象のID:%zu", target_id);
+		ImGui::Text(u8"選び直す間隔:%.2f", selection_interval);
 		ImGui::DragFloat(u8"集中の割合", &concentration_ratio, DRAG_SPEED, LIMIT_MIN, LIMIT_MAX);
 	}
 }
@@ -171,6 +191,7 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(ui
 //対象選択
 uint32_t TargetSelectorComponent::SelectTarget()
 {
+
 	//ガード処理
 	std::shared_ptr<HateComponent> hate = hate_component.lock();
 	if (!hate)return NOT_TARGET_ID;

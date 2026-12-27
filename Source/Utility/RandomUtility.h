@@ -11,5 +11,5 @@ namespace RandomUtility
 
 	//í‚Ìİ’è
 	void SetSeed(uint32_t seed);
-};
+}
 
