@@ -36,6 +36,8 @@ void TargetSelectorComponent::Initialize()
 	target_id = NOT_TARGET_ID;
 	concentration_ratio = 0.5f;
 	selection_interval = 0.0f;
+	min_random_interval = MIN_RANDOM;
+	max_random_interval = MAX_RANDOM;
 }
 
 //更新処理
@@ -45,21 +47,19 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	std::shared_ptr<TransformComponent> transform = target_transform.lock();
 	std::shared_ptr<HateComponent> hate = hate_component.lock();
 	if (!hate)return;
-
-	if (selection_interval > 0.0f)
+	bool has_target = hate->HasTarget();
+	if (selection_interval <= 0.0f || target_id == NOT_TARGET_ID)
 	{
-		selection_interval -= elapsed_time;
+		target_id = SelectTarget();
+		selection_interval = RandomUtility::RandomFloat(min_random_interval, max_random_interval);
 	}
 	else
 	{
-		target_id = SelectTarget();
-		selection_interval = RandomUtility::RandomFloat(MIN_RANDOM, MAX_RANDOM);
+		selection_interval -= elapsed_time;
 	}
 	
-
-
 	//ヘイト対象が存在しない場合のリセット処理
-	if (!hate->HasTarget())
+	if (has_target)
 	{
 		Reset();
 		return;
@@ -83,23 +83,27 @@ void TargetSelectorComponent::RenderGui()
 		constexpr float DRAG_SPEED = 0.1f;
 		constexpr float LIMIT_MIN = 0.0f;
 		constexpr float LIMIT_MAX = 1.0f;
-		ImGui::Text(u8"ヘイト対象のID:%zu", target_id);
+		ImGui::Text(u8"ヘイト対象のID:%u", target_id);
 		ImGui::Text(u8"選び直す間隔:%.2f", selection_interval);
-		ImGui::DragFloat(u8"集中の割合", &concentration_ratio, DRAG_SPEED, LIMIT_MIN, LIMIT_MAX);
+		ImGui::DragFloat(u8"集中の割合:%.2f", &concentration_ratio, DRAG_SPEED, LIMIT_MIN, LIMIT_MAX);
+		ImGui::DragFloat(u8"最小ランダム間隔:%.2f", &min_random_interval, DRAG_SPEED, LIMIT_MIN);
+		ImGui::DragFloat(u8"最大ランダム間隔:%.2f", &max_random_interval, DRAG_SPEED, LIMIT_MIN);
 	}
 }
 
 //JSON保存用変数登録
 void TargetSelectorComponent::SetupSerialization(JsonSerializer* serializer)
 {
-
+	Component::SetupSerialization(serializer);
+	serializer->RegisterVariable(u8"集中の割合", &concentration_ratio, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"最小ランダム間隔", &min_random_interval, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"最大ランダム間隔", &max_random_interval, SerializeTarget::Detail);
 }
 
 //GuiInspector専用のインスペクター項目登録
 void TargetSelectorComponent::SetupInspector(GuiInspector* inspector)
 {
 	Component::SetupInspector(inspector);
-	inspector->RegisterText(u8"ヘイト対象のID", &target_id, GetComponentName());
 }
 
 //リセット

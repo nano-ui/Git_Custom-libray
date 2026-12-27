@@ -32,6 +32,7 @@ void UtilityAIComponent::Initialize()
 	Component::Initialize();
 
 	time_spent_thinking = 0.0f;
+	spent_random_thinking = RandomUtility::RandomFloat(MIN_THINKING, MAX_THINKING);
 	current_action_id = NO_ACTION_ID;
 	hash_id_list = {};
 	select_action_function = {};
@@ -51,7 +52,7 @@ void UtilityAIComponent::Update(float elapsed_time)
 		time_spent_thinking -= elapsed_time;
 		return;
 	}
-	else time_spent_thinking = utility_settings.evaluate_interval + RandomUtility::RandomFloat(MIN_THINKING, MAX_THINKING);
+	else time_spent_thinking = utility_settings.evaluate_interval + spent_random_thinking;
 
 	//状況の数値化
 	float highest_score = SELECT_SCORE_THRESHOLD;
