@@ -184,7 +184,7 @@ uint32_t TargetSelectorComponent::SelectTarget()
 	for (const auto& [id, hate_point] : hate->GetHateTable())
 	{
 		int aim_count = (is_sensor) ? squad_sensor->GetTargetCount(id) : 0;
-		float point = hate_point * (1 + static_cast<float>(aim_count) * concentration_ratio);
+		float point = hate_point * (1.0f + static_cast<float>(aim_count) * concentration_ratio);
 		if (point > top_point)
 		{
 			top_id = id;

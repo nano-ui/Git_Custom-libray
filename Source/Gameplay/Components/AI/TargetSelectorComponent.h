@@ -76,6 +76,7 @@ private:
 
 private:
 	uint32_t target_id;			//‘ÎÛ‚ÌID
-	float concentration_ratio;	//W’†‚ÌŠ„‡							
+	float concentration_ratio;	//W’†‚ÌŠ„‡
+	float selection_interval;	//‘I‚Ñ’¼‚·ŠÔŠu
 };
 

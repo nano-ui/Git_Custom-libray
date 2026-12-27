@@ -14,7 +14,7 @@
 
 namespace
 {
-	constexpr int DEFAULT_PERFECT_COUNT = 5;
+	constexpr int DEFAULT_PERFECT_COUNT = 2;
 }
 
 //コンストラクタ

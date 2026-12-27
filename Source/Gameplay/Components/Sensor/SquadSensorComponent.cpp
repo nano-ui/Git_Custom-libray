@@ -120,7 +120,7 @@ void SquadSensorComponent::RenderGui()
 		{
 			for (const auto [id, number] : target_list)
 			{
-				ImGui::Text(u8"“GID %zu:%dl", id, number);
+				ImGui::Text(u8"“GID %u:%dl", id, number);
 			}
 			ImGui::TreePop();
 		}
