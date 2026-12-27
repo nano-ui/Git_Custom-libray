@@ -46,17 +46,17 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	std::shared_ptr<HateComponent> hate = hate_component.lock();
 	if (!hate)return;
 
-	uint32_t selector_id = UINT32_MAX;
 	if (selection_interval > 0.0f)
 	{
 		selection_interval -= elapsed_time;
 	}
 	else
 	{
-		selection_interval = SelectTarget();
+		target_id = SelectTarget();
 		selection_interval = RandomUtility::RandomFloat(MIN_RANDOM, MAX_RANDOM);
 	}
 	
+
 
 	//ヘイト対象が存在しない場合のリセット処理
 	if (!hate->HasTarget())
@@ -65,15 +65,14 @@ void TargetSelectorComponent::Update(float elapsed_time)
 		return;
 	}
 
-	//狙う相手を選び、座標を更新
-	transform = SearchHateTarget(selector_id);
+	//座標を更新
+	transform = SearchHateTarget(target_id);
 	if (!transform)
 	{
 		Reset();
 		return;
 	}
 	target_transform = transform;
-	target_id = selector_id;
 }
 
 //Gui処理

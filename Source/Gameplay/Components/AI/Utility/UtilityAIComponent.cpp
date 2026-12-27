@@ -1,6 +1,7 @@
 ﻿#include "UtilityAIComponent.h"
 #include "Serialization\JsonSerializer.h"
 #include "Engine\Core\Log\Log.h"
+#include "Utility\RandomUtility.h"
 
 #include <imgui.h>
 #include <algorithm>
@@ -9,6 +10,11 @@
 #include <vector>
 #include <Engine\Core\MacroTracy.h>
 
+namespace
+{
+	constexpr float MIN_THINKING = 0.0f;
+	constexpr float MAX_THINKING = 1.0f;
+}
 
 //コンストラクタ
 UtilityAIComponent::UtilityAIComponent()
@@ -25,7 +31,7 @@ void UtilityAIComponent::Initialize()
 {
 	Component::Initialize();
 
-	time_spent_thinking = 5.0f;
+	time_spent_thinking = 0.0f;
 	current_action_id = NO_ACTION_ID;
 	hash_id_list = {};
 	select_action_function = {};
@@ -45,7 +51,7 @@ void UtilityAIComponent::Update(float elapsed_time)
 		time_spent_thinking -= elapsed_time;
 		return;
 	}
-	else time_spent_thinking = utility_settings.evaluate_interval;
+	else time_spent_thinking = utility_settings.evaluate_interval + RandomUtility::RandomFloat(MIN_THINKING, MAX_THINKING);
 
 	//状況の数値化
 	float highest_score = SELECT_SCORE_THRESHOLD;
@@ -102,8 +108,8 @@ void UtilityAIComponent::RenderGui()
 		ImGui::Indent();
 
 		ImGui::Text(u8"現在の行動:%s (ID:%zu)",GetCurrentActionName().c_str(), current_action_id);
-		ImGui::Text(u8"思考タイマー:");
-		ImGui::SameLine();
+		ImGui::Text(u8"思考タイマー:%.2f", time_spent_thinking);
+		ImGui::Spacing();
 		float ratio = (utility_settings.evaluate_interval > 0.0f) ? 1.0f - (time_spent_thinking / utility_settings.evaluate_interval) : 1.0f;
 		ImGui::ProgressBar(ratio, ImVec2(150.0f, 0.0f));
 		ImGui::SameLine();
