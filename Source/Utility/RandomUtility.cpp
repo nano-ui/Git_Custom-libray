@@ -31,6 +31,5 @@ int RandomUtility::RandomInt(int min_limit, int max_limit)
 //í‚Ìİ’è
 void RandomUtility::SetSeed(uint32_t seed)
 {
-	std::mt19937* engin = GetEngin();
-	engin(seed);
+	GetEngin()->seed(seed);
 }
