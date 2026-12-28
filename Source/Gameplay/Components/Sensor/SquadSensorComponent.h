@@ -65,7 +65,8 @@ public:
 	//部隊の隊員数を取得
 	size_t GetMemberCount()const;
 
-
+	//敵IDごとの狙う人数を取得
+	const std::unordered_map<uint32_t, int>& GetTargetList()const;
 
 public:
 	//オブジェクトIDの設定

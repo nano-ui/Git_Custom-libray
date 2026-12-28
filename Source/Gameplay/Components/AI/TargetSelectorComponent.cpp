@@ -12,6 +12,7 @@
 #include "Utility\RandomUtility.h"
 
 #include <imgui.h>
+#include "HearsayComponent.h"
 
 namespace
 {

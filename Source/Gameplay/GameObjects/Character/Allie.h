@@ -13,6 +13,7 @@ class SoldierThoughtsComponent;
 class SituationBattleComponent;
 class MovementBehaviorComponent;
 class SquadSensorComponent;
+class HearsayComponent;
 
 class LinearMove;
 
@@ -103,6 +104,7 @@ private:
 	std::shared_ptr<SquadSensorComponent> squad_sensor;				//部隊の感覚器
 	std::shared_ptr<HateComponent> hate_component;					//ヘイト
 	std::shared_ptr<MovementBehaviorComponent> movement_behavior;	//移動の振る舞い
+	std::shared_ptr<HearsayComponent> hearsay_component;			//情報伝達部品
 	std::unique_ptr<LinearMove> linear_move;						//直線移動
 
 private:

@@ -7,6 +7,7 @@
 #include "Gameplay\Components\AI\HateComponent.h"
 #include "Gameplay\Components\AI\PerceptionComponent.h"
 #include "Gameplay\Components\AI\TargetSelectorComponent.h"
+#include "Gameplay\Components\AI\HearsayComponent.h"
 #include "Gameplay\Components\AI\Utility\UtilityAIComponent.h"
 #include "Gameplay\Components\AI\Utility\UtilityAIDebugComponent.h"
 #include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.h"
@@ -200,6 +201,12 @@ void Allie::SetupComponent()
 	squad_sensor->SetMyTransform(transform_component);
 	squad_sensor->SetObjectId(object_id);
 	squad_sensor->SetSquadId(ALLY_SQUAD_ID);
+
+	//情報伝達部品を設定
+	hearsay_component = GetComponent<HearsayComponent>();
+	if (!hearsay_component)hearsay_component = AddComponent<HearsayComponent>();
+	hearsay_component->SetHateComponent(hate_component);
+	hearsay_component->SetSquadSensorComponent(squad_sensor);
 
 	//対象選択部品を設定
 	target_selector = GetComponent<TargetSelectorComponent>();

@@ -5,6 +5,7 @@
 
 class JsonSerializer;
 class HateComponent;
+class SquadSensorComponent;
 
 //情報伝達
 class HearsayComponent : public Component
@@ -14,7 +15,7 @@ public:
 	HearsayComponent();
 
 	//デストラクタ
-	~HearsayComponent();
+	~HearsayComponent()override;
 
 	//初期化
 	void Initialize()override;
@@ -27,6 +28,17 @@ public:
 
 	//JSON保存
 	void SetupSerialization(JsonSerializer* serializer)override;
+
+public:
+	//HateComponentの設定
+	void SetHateComponent(std::shared_ptr<HateComponent> component);
+
+	//SquadSensorComponentの設定
+	void SetSquadSensorComponent(std::shared_ptr<SquadSensorComponent> component);
+
+private:
+	std::weak_ptr<HateComponent> hate_component;					//ヘイト部品
+	std::weak_ptr<SquadSensorComponent> squad_sensor_component;		//部隊の感覚器の部品
 
 private:
 

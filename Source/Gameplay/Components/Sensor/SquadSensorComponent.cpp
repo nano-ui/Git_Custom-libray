@@ -212,6 +212,12 @@ size_t SquadSensorComponent::GetMemberCount() const
 	return SquadManager::Instance().GetSquadMembers(squad_id).size();
 }
 
+//敵IDごとの狙う人数を取得
+const std::unordered_map<uint32_t, int>& SquadSensorComponent::GetTargetList() const
+{
+	return target_list;
+}
+
 //オブジェクトIDの設定
 void SquadSensorComponent::SetObjectId(uint32_t id)
 {
