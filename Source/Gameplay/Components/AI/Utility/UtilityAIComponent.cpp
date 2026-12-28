@@ -39,6 +39,7 @@ void UtilityAIComponent::Initialize()
 	utility_settings = {};
 	utility_action_map = {};
 	evaluation_count = 0;
+	is_ones = true;
 }
 
 //更新処理
@@ -52,7 +53,11 @@ void UtilityAIComponent::Update(float elapsed_time)
 		time_spent_thinking -= elapsed_time;
 		return;
 	}
-	else time_spent_thinking = utility_settings.evaluate_interval + spent_random_thinking;
+	else
+	{
+		time_spent_thinking = (is_ones) ? utility_settings.evaluate_interval + spent_random_thinking : utility_settings.evaluate_interval;
+		is_ones = false;
+	}
 
 	//状況の数値化
 	float highest_score = SELECT_SCORE_THRESHOLD;

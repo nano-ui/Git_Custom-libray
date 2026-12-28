@@ -48,6 +48,7 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	std::shared_ptr<HateComponent> hate = hate_component.lock();
 	if (!hate)return;
 	bool has_target = hate->HasTarget();
+	//相手がいない、または待ち時間が終わったら選び直す
 	if (selection_interval <= 0.0f || target_id == NOT_TARGET_ID)
 	{
 		target_id = SelectTarget();
@@ -59,7 +60,7 @@ void TargetSelectorComponent::Update(float elapsed_time)
 	}
 	
 	//ヘイト対象が存在しない場合のリセット処理
-	if (has_target)
+	if (!has_target)
 	{
 		Reset();
 		return;
@@ -194,7 +195,6 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(ui
 //対象選択
 uint32_t TargetSelectorComponent::SelectTarget()
 {
-
 	//ガード処理
 	std::shared_ptr<HateComponent> hate = hate_component.lock();
 	if (!hate)return NOT_TARGET_ID;

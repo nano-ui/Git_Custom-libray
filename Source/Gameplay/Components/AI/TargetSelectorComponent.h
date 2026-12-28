@@ -77,7 +77,7 @@ private:
 private:
 	uint32_t target_id;			//対象のID
 	float concentration_ratio;	//集中の割合
-	float selection_interval;	//選び直す間隔
+	float selection_interval;	//次に選び直すまでの残り時間
 	float min_random_interval;	//最小ランダム間隔
 	float max_random_interval;	//最大ランダム間隔
 };
