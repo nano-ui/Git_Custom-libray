@@ -190,6 +190,24 @@ void HateComponent::AddCappedHate(uint32_t target_id, float elapsed_time)
 	else target_hate = hate;
 }
 
+//上限調整付きヘイト加算
+void HateComponent::AddCappedHate(uint32_t target_id, float elapsed_time, float limit)
+{
+	//ガード処理
+	if (target_id == NOT_TARGET_ID || limit < 0)return;
+	//登録済みか確認
+	float& target_hate = hate_table[target_id];
+	//上限に達しているか確認
+	if (target_hate >= limit_hate)return;
+	//加算量を計算
+	float second_increase = CalculateSecondRate(limit_hate, reach_limit_time) + decay_rate;
+	float add_hate = second_increase * elapsed_time;
+	float hate = target_hate + add_hate;
+	//上限の小さい方を設定
+	if (hate > limit)target_hate = limit;
+	else target_hate = hate;
+}
+
 //最大ヘイト値ID取得
 uint32_t HateComponent::GetTopHateTargetId()
 {

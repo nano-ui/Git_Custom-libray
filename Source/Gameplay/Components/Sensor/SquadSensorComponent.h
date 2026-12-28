@@ -65,6 +65,9 @@ public:
 	//部隊の隊員数を取得
 	size_t GetMemberCount()const;
 
+
+
+public:
 	//オブジェクトIDの設定
 	void SetObjectId(uint32_t id);
 
