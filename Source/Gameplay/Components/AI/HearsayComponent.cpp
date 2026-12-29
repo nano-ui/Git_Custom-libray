@@ -35,11 +35,19 @@ void HearsayComponent::Update(float elapsed_time)
 	
 	if (!squad_sensor || !hate)return;
 
-	float hate_point = hate->GetFindHate(hate->GetTopHateTargetId());
-
+	float hate_point = 0.0f;
+	if (hate->HasTarget())
+	{
+		hate_point = hate->GetFindHate(hate->GetTopHateTargetId());
+	}
+	else
+	{
+		hate_point = hate->GetLimitHate();
+	}
+	float limit = hate_point * limit_ratio;
+	//¡‚Ì‘Šè‚ÌƒwƒCƒg‚ğŠî€‚ÉA•·‚¢‚½“G‚ÌãŒÀ‚ğŒˆ‚ß‚é
 	for (const auto& [target_id, number] : squad_sensor->GetTargetList())
 	{
-		float limit = hate_point * limit_ratio;
 		hate->AddCappedHate(target_id, elapsed_time, limit);
 	}
 }
@@ -59,7 +67,8 @@ void HearsayComponent::RenderGui()
 //JSON•Û‘¶
 void HearsayComponent::SetupSerialization(JsonSerializer* serializer)
 {
-
+	Component::SetupSerialization(serializer);
+	serializer->RegisterVariable(u8"§ŒÀ‚ÌŠ„‡", &limit_ratio, SerializeTarget::Detail);
 }
 
 //HateComponent‚Ìİ’è

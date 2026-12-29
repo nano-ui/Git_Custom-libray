@@ -56,6 +56,9 @@ public:
 	//周囲の味方の割合の算出
 	float CalculatePercentageAlliesVicinity();
 
+	//対象に狙われているか
+	float IsBeginTargeted();
+
 public:
 	//自身の行列を設定
 	void SetMyTransform(std::shared_ptr<TransformComponent> transform);
@@ -63,14 +66,18 @@ public:
 	//対象の設定
 	void SetTargetSelector(std::shared_ptr<TargetSelectorComponent> selector);
 
-	//対象の取得
-	std::shared_ptr<TargetSelectorComponent> GetTargetSelector();
-
 	//HealthComponentの設定
 	void SetHealthComponent(std::shared_ptr<HealthComponent> health);
 
 	//SquadSensorComponentの設定
 	void SetSquadSensorComponent(std::shared_ptr<SquadSensorComponent> squad_sensor);
+
+	//自身のIDを設定
+	void SetMyId(uint32_t id);
+
+public:
+	//対象の取得
+	std::shared_ptr<TargetSelectorComponent> GetTargetSelector();
 
 private:
 	std::weak_ptr<TransformComponent> my_transform_component;			//自身の行列
@@ -79,6 +86,7 @@ private:
 	std::weak_ptr<SquadSensorComponent> squad_sensor_component;			//部隊の感覚器
 
 private:
-	int perfect_count;				//満点の人数
+	uint32_t my_id;		//自身のID
+	int perfect_count;	//満点の人数
 };
 

@@ -59,7 +59,13 @@ public:
 	std::shared_ptr<TransformComponent> GetTransformComponent()const;
 
 	//IDを入れて、相手がいるかを返す
-	bool GetTargetId(uint32_t& id)const;
+	bool IsTargetId(uint32_t& id)const;
+
+	//狙っている相手を取得
+	uint32_t GetTargetId()const;
+
+	//対象が狙っている相手を取得
+	std::shared_ptr<TargetSelectorComponent> GetPersonSubjectTargeting()const;
 
 private:
 	//ヘイト対象を検索して座標コンポーネントを取得

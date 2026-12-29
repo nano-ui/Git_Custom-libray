@@ -195,6 +195,13 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return situation->CalculateTargetHelthRatio();
 		}
 	);
+	utility_ai->AddBonus(id, u8"‘ÎÛ‚É‘_‚í‚ê‚Ä‚¢‚é‚©", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return situation->IsBeginTargeted();
+		}
+	);
 	utility_ai->SetWeight(id, circumvention_weight);
 	thougths_map[id] = SoldierThougths::Circumvention;
 

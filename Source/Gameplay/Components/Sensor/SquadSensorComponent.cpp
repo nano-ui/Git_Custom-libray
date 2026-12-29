@@ -65,7 +65,7 @@ void SquadSensorComponent::Update(float elapsed_time)
 		if (member_target_selector)
 		{
 			uint32_t target_id = UINT32_MAX;
-			if (member_target_selector->GetTargetId(target_id))
+			if (member_target_selector->IsTargetId(target_id))
 			{
 				constexpr int ADD_TARGET = 1;
 				target_list[target_id] += ADD_TARGET;

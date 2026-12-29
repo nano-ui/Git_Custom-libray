@@ -161,10 +161,16 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::GetTransformCompone
 }
 
 //IDを入れて、相手がいるかを返す
-bool TargetSelectorComponent::GetTargetId(uint32_t& id) const
+bool TargetSelectorComponent::IsTargetId(uint32_t& id) const
 {
 	id = target_id;
 	return(id != NOT_TARGET_ID);
+}
+
+//狙っている相手を取得
+uint32_t TargetSelectorComponent::GetTargetId() const
+{
+	return target_id;
 }
 
 //ヘイト対象を検索して座標コンポーネントを取得
@@ -188,6 +194,21 @@ std::shared_ptr<TransformComponent> TargetSelectorComponent::SearchHateTarget(ui
 		std::shared_ptr<TransformComponent> transform = obj->GetComponent<TransformComponent>();
 		if (!transform)return nullptr;
 		return transform;
+	}
+	return nullptr;
+}
+
+//対象が狙っている相手を取得
+std::shared_ptr<TargetSelectorComponent> TargetSelectorComponent::GetPersonSubjectTargeting()const
+{
+	//オブジェクト一覧の走査
+	for (const auto& obj : ObjectManager::Instance().GetGameObjects())
+	{
+		//有効性とIDの一致判定
+		if (!obj || !obj->IsActive())continue;
+		if (obj->GetObjectId() != target_id)continue;
+		std::shared_ptr<TargetSelectorComponent> target_selector = obj->GetComponent<TargetSelectorComponent>();
+		return target_selector;
 	}
 	return nullptr;
 }

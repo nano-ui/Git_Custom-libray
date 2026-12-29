@@ -21,6 +21,7 @@ namespace
 SituationBattleComponent::SituationBattleComponent()
 {
 	perfect_count = DEFAULT_PERFECT_COUNT;
+	my_id = UINT32_MAX;
 }
 
 //デストラクタ
@@ -169,6 +170,17 @@ float SituationBattleComponent::CalculatePercentageAlliesVicinity()
 	return std::clamp(max_ratio, MIN_SCORE, MAX_SCORE);
 }
 
+//対象に狙われているか
+float SituationBattleComponent::IsBeginTargeted()
+{
+	std::shared_ptr<TargetSelectorComponent> my_selector = target_selector_component.lock();
+	if (!my_selector)return 0.0f;
+	std::shared_ptr<TargetSelectorComponent> target_selector = my_selector->GetPersonSubjectTargeting();
+	if (!target_selector)return 0.0f;
+	uint32_t target_id = target_selector->GetTargetId();
+	return (my_id == target_id) ? 1.0f : 0.0f;
+}
+
 //自身の行列を設定
 void SituationBattleComponent::SetMyTransform(std::shared_ptr<TransformComponent> transform)
 {
@@ -197,4 +209,10 @@ void SituationBattleComponent::SetHealthComponent(std::shared_ptr<HealthComponen
 void SituationBattleComponent::SetSquadSensorComponent(std::shared_ptr<SquadSensorComponent> squad_sensor)
 {
 	squad_sensor_component = squad_sensor;
+}
+
+//自身のIDを設定
+void SituationBattleComponent::SetMyId(uint32_t id)
+{
+	my_id = id;
 }

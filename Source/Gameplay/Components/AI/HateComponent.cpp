@@ -104,7 +104,7 @@ void HateComponent::RenderGui()
 
 	Component::RenderGui();
 
-	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DrawLinesFull))
+	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DefaultOpen))
 	{
 		ImGui::Text(u8"減衰量:%.2f", decay_rate);
 		ImGui::DragFloat(u8"ヘイト上限", &limit_hate);
