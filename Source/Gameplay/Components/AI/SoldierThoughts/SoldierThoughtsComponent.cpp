@@ -102,7 +102,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return situation->IsTarget();
 		}
 	);
-	utility_ai->AddBonus(id, u8"³–Ê", [this]()
+	utility_ai->AddBonus(id, u8"”w–Ê“x", [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
@@ -147,6 +147,13 @@ void SoldierThoughtsComponent::SetupThoughts()
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
 			return situation->IsPresenceAllies();
+		}
+	);
+	utility_ai->AddRequirements(id, u8"üˆÍ‚Ì–¡•û", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return 1.0f - situation->CalculatePercentageAlliesVicinity();
 		}
 	);
 	utility_ai->AddBonus(id, u8"‘ÎÛ‚Ì‘Ì—Í", [this]()
