@@ -97,5 +97,5 @@ private:
 	UtilitySettings utility_settings;								//設計情報
 	std::unordered_map<size_t, UtilityAction> utility_action_map;	//行動候補の辞書
 	size_t evaluation_count;	//評価回数（評価のたびに1増える）
-	bool is_ones;				//最初の判断が終わったか
+	bool is_ones;				//最初の判断がまだか
 };

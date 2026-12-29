@@ -7,7 +7,7 @@ class JsonSerializer;
 class HateComponent;
 class SquadSensorComponent;
 
-//情報伝達
+//情報伝聞
 class HearsayComponent : public Component
 {
 public:
@@ -37,10 +37,10 @@ public:
 	void SetSquadSensorComponent(std::shared_ptr<SquadSensorComponent> component);
 
 private:
-	std::weak_ptr<HateComponent> hate_component;					//ヘイト部品
-	std::weak_ptr<SquadSensorComponent> squad_sensor_component;		//部隊の感覚器の部品
+	std::weak_ptr<HateComponent> hate_component;						//ヘイト部品
+	std::weak_ptr<SquadSensorComponent> squad_sensor_component;			//部隊の感覚器の部品
 
 private:
-
+	float limit_ratio;	//制限の割合
 };
 

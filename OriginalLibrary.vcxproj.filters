@@ -618,6 +618,9 @@
     <ClCompile Include="Source\Utility\RandomUtility.cpp">
       <Filter>Source\Utility\RandomUtility</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Gameplay\Components\AI\HearsayComponent.cpp">
+      <Filter>Source\Gameplay\Components\AI\HearsayComponent</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1225,6 +1228,9 @@
     </ClInclude>
     <ClInclude Include="Source\Utility\RandomUtility.h">
       <Filter>Source\Utility\RandomUtility</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Gameplay\Components\AI\HearsayComponent.h">
+      <Filter>Source\Gameplay\Components\AI\HearsayComponent</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -2000,6 +2006,9 @@
     </Filter>
     <Filter Include="Source\Utility\RandomUtility">
       <UniqueIdentifier>{e7a74199-2585-40e0-9789-42adccf9b7db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\AI\HearsayComponent">
+      <UniqueIdentifier>{adb08ba4-a6c2-4fab-a310-2aec4a7a64af}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

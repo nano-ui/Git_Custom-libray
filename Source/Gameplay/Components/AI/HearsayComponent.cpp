@@ -6,10 +6,16 @@
 #include <imgui.h>
 #include <cstdint>
 
+namespace
+{
+	constexpr float DEFAULT_LIMIT_RATIO = 0.5f;
+}
+
 //コンストラクタ
 HearsayComponent::HearsayComponent()
 {
-
+	SetComponentName(u8"情報伝聞");
+	limit_ratio = DEFAULT_LIMIT_RATIO;
 }
 
 //デストラクタ
@@ -27,19 +33,26 @@ void HearsayComponent::Update(float elapsed_time)
 	//ガード処理
 	std::shared_ptr<SquadSensorComponent> squad_sensor = squad_sensor_component.lock();
 	std::shared_ptr<HateComponent> hate = hate_component.lock();
+	
 	if (!squad_sensor || !hate)return;
 
 	for (const auto& [target_id, number] : squad_sensor->GetTargetList())
 	{
-
+		float limit = hate->GetFindHate(target_id) * limit_ratio;
+		hate->AddCappedHate(target_id, elapsed_time, limit);
 	}
-
 }
 
 //Gui表示
 void HearsayComponent::RenderGui()
 {
-
+	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DefaultOpen))
+	{
+		constexpr float DRAG_SPEED = 0.1f;
+		constexpr float MIN_RATIO = 0.0f;
+		constexpr float MAX_RATIO = 1.0f;
+		ImGui::DragFloat(u8"制限の割合", &limit_ratio, DRAG_SPEED, MIN_RATIO, MAX_RATIO);
+	}
 }
 
 //JSON保存

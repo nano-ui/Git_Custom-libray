@@ -104,7 +104,7 @@ private:
 	std::shared_ptr<SquadSensorComponent> squad_sensor;				//•”‘à‚ÌŠ´ŠoŠí
 	std::shared_ptr<HateComponent> hate_component;					//ƒwƒCƒg
 	std::shared_ptr<MovementBehaviorComponent> movement_behavior;	//ˆÚ“®‚ÌU‚é•‘‚¢
-	std::shared_ptr<HearsayComponent> hearsay_component;			//î•ñ“`’B•”•i
+	std::shared_ptr<HearsayComponent> hearsay_component;			//î•ñ“`•·•”•i
 	std::unique_ptr<LinearMove> linear_move;						//’¼üˆÚ“®
 
 private:

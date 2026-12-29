@@ -46,7 +46,7 @@ public:
 	//上限付きヘイト加算
 	void AddCappedHate(uint32_t target_id, float elapsed_time);
 
-	//上限調整付きヘイト加算
+	//指定した上限までヘイトを加算（上限以上なら何もしない）
 	void AddCappedHate(uint32_t target_id, float elapsed_time, float limit);
 
 	//最大ヘイト値ID取得
