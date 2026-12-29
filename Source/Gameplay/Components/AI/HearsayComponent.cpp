@@ -4,7 +4,6 @@
 #include "Gameplay\Components\Sensor\SquadSensorComponent.h"
 
 #include <imgui.h>
-#include <cstdint>
 
 namespace
 {

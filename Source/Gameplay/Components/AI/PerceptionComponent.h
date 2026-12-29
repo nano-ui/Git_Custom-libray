@@ -23,11 +23,11 @@ public:
 	//更新処理
 	void Update(float elapsed_time) override;
 
+	//Gui処理
+	void RenderGui()override;
+
 	//JSON保存用変数登録
 	void SetupSerialization(JsonSerializer* serializer)override;
-
-	//GuiInspector専用のインスペクター項目登録
-	void SetupInspector(GuiInspector* inspector)override;
 
 public:
 	//タグの設定
@@ -43,8 +43,11 @@ public:
 	void SetHate(const std::shared_ptr<HateComponent>& my_hate)noexcept { hate = my_hate; }
 
 private:
-	GameObjectTag target_tag;							//検知対象のタグ
 	std::weak_ptr<VisionSensorComponent> vision_sensor;	//持ち主の視界
 	std::weak_ptr<HateComponent> hate;					//持ち主のヘイト
+
+private:
+	GameObjectTag target_tag;	//検知対象のタグ
+	float perception_limit;		//知覚制限
 };
 

@@ -43,9 +43,6 @@ public:
 	//ヘイト加算
 	void AddHate(uint32_t target_id, float hate);
 
-	//上限付きヘイト加算
-	void AddCappedHate(uint32_t target_id, float elapsed_time);
-
 	//指定した上限までヘイトを加算（上限以上なら何もしない）
 	void AddCappedHate(uint32_t target_id, float elapsed_time, float limit);
 
@@ -63,6 +60,9 @@ public:
 
 	//指定IDのヘイトを削除
 	void RemoveHate(uint32_t target_id);
+
+	//ヘイト上限を取得
+	float GetLimitHate()const;
 
 private:
 	std::unordered_map<uint32_t, float> hate_table;		//ヘイトコンテナ

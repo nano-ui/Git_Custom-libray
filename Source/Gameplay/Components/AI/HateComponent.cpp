@@ -172,40 +172,21 @@ void HateComponent::AddHate(uint32_t target_id, float hate)
 	hate_table[target_id] += hate;
 }
 
-//上限付きヘイト加算
-void HateComponent::AddCappedHate(uint32_t target_id, float elapsed_time)
-{
-	//ガード処理
-	if (target_id == NOT_TARGET_ID)return;
-	//登録済みか確認
-	float& target_hate = hate_table[target_id];
-	//上限に達しているか確認
-	if (target_hate >= limit_hate)return;
-	//加算量を計算
-	float second_increase = CalculateSecondRate(limit_hate, reach_limit_time) + decay_rate;
-	float add_hate = second_increase * elapsed_time;
-	float hate = target_hate + add_hate;
-	//上限の小さい方を設定
-	if (hate > limit_hate)target_hate = limit_hate;
-	else target_hate = hate;
-}
-
 //指定した上限までヘイトを加算（上限以上なら何もしない）
 void HateComponent::AddCappedHate(uint32_t target_id, float elapsed_time, float limit)
 {
 	//ガード処理
-	if (target_id == NOT_TARGET_ID || limit < 0)return;
+	if (target_id == NOT_TARGET_ID || limit <= 0)return;
 	//登録済みか確認
 	float& target_hate = hate_table[target_id];
 	//上限に達しているか確認
-	limit_hate = limit;
-	if (target_hate >= limit_hate)return;
+	if (target_hate >= limit)return;
 	//加算量を計算
-	float second_increase = CalculateSecondRate(limit_hate, reach_limit_time) + decay_rate;
+	float second_increase = CalculateSecondRate(limit, reach_limit_time) + decay_rate;
 	float add_hate = second_increase * elapsed_time;
 	float hate = target_hate + add_hate;
 	//上限の小さい方を設定
-	if (hate > limit_hate)target_hate = limit_hate;
+	if (hate > limit)target_hate = limit;
 	else target_hate = hate;
 }
 
@@ -259,4 +240,10 @@ void HateComponent::RemoveHate(uint32_t target_id)
 	cached_top_hate_id = top_id;
 	debug_top_hate_id = top_id;
 	debug_top_hate_value = max_hate;
+}
+
+//ヘイト上限を取得
+float HateComponent::GetLimitHate() const
+{
+	return limit_hate;
 }

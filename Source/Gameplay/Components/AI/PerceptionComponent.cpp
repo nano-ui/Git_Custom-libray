@@ -5,15 +5,22 @@
 #include "Gameplay\Components\Sensor\VisionSensorComponent.h"
 #include "Gameplay\Components\AI\HateComponent.h"
 #include "Gameplay\Components\Transform\TransformComponent.h"
-#include "Editor\Inspector\GuiInspector.h"
 #include "Serialization\JsonSerializer.h"
 #include "Engine\Core\Log\Log.h"
+
+#include <imgui.h>
+
+namespace
+{
+	constexpr float DEFAULT_PERECPTION_LIMIT = 1.0f;
+}
 
 //コンストラクタ
 PerceptionComponent::PerceptionComponent()
 {
-	Initialize();
 	SetComponentName(u8"知覚コンポーネント");
+	perception_limit = DEFAULT_PERECPTION_LIMIT;
+	Initialize();
 }
 
 //デストラクタ
@@ -61,9 +68,20 @@ void PerceptionComponent::Update(float elapsed_time)
 
 			if (sensor->IsTargetInSight(pos))
 			{
-				my_hate->AddCappedHate(target_id, elapsed_time);
+				my_hate->AddCappedHate(target_id, elapsed_time, perception_limit);
 			}
 		}
+	}
+}
+
+//Gui処理
+void PerceptionComponent::RenderGui()
+{
+	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DefaultOpen))
+	{
+		constexpr float DRAG_SPEED = 0.1f;
+		constexpr float LIMIT_MIN = 0.0f;
+		ImGui::DragFloat(u8"知覚制限", &perception_limit, DRAG_SPEED, LIMIT_MIN);
 	}
 }
 
@@ -71,10 +89,5 @@ void PerceptionComponent::Update(float elapsed_time)
 void PerceptionComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
-}
-
-//GuiInspector専用のインスペクター項目登録
-void PerceptionComponent::SetupInspector(GuiInspector* inspector)
-{
-	Component::SetupInspector(inspector);
+	serializer->RegisterVariable(u8"知覚制限", &perception_limit, SerializeTarget::Detail);
 }
