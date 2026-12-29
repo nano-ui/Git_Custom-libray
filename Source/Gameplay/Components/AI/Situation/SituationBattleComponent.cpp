@@ -178,6 +178,7 @@ float SituationBattleComponent::IsBeginTargeted()
 	std::shared_ptr<TargetSelectorComponent> target_selector = my_selector->GetPersonSubjectTargeting();
 	if (!target_selector)return 0.0f;
 	uint32_t target_id = target_selector->GetTargetId();
+	//©g‚ª‘_‚í‚ê‚Ä‚¢‚é‚©?
 	return (my_id == target_id) ? 1.0f : 0.0f;
 }
 

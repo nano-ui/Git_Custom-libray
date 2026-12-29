@@ -174,18 +174,18 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return situation->IsPresenceAllies();
 		}
 	);
+	utility_ai->AddRequirements(id, u8"³–Ê", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return 1.0f - situation->CalculateBehindRatio();
+		}
+	);
 	utility_ai->AddBonus(id, u8"‘Ì—Í", [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
 			return 1.0f - situation->CalculateHelthRatio();
-		}
-	);
-	utility_ai->AddBonus(id, u8"”w–Ê“x", [this]()
-		{
-			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
-			if (!situation)return 0.0f;
-			return 1.0f - situation->CalculateBehindRatio();
 		}
 	);
 	utility_ai->AddBonus(id, u8"‘ÎÛ‚Ì‘Ì—Í", [this]()
@@ -195,11 +195,11 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return situation->CalculateTargetHelthRatio();
 		}
 	);
-	utility_ai->AddBonus(id, u8"‘ÎÛ‚É‘_‚í‚ê‚Ä‚¢‚é‚©", [this]()
+	utility_ai->AddBonus(id, u8"‘ÎÛ‚É‘_‚í‚ê‚Ä‚¢‚È‚¢", [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
-			return situation->IsBeginTargeted();
+			return 1.0f - situation->IsBeginTargeted();
 		}
 	);
 	utility_ai->SetWeight(id, circumvention_weight);
