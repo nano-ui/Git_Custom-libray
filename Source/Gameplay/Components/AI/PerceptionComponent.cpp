@@ -10,16 +10,10 @@
 
 #include <imgui.h>
 
-namespace
-{
-	constexpr float DEFAULT_PERECPTION_LIMIT = 1.0f;
-}
-
 //コンストラクタ
 PerceptionComponent::PerceptionComponent()
 {
 	SetComponentName(u8"知覚コンポーネント");
-	perception_limit = DEFAULT_PERECPTION_LIMIT;
 	Initialize();
 }
 
@@ -68,7 +62,8 @@ void PerceptionComponent::Update(float elapsed_time)
 
 			if (sensor->IsTargetInSight(pos))
 			{
-				my_hate->AddCappedHate(target_id, elapsed_time, perception_limit);
+				float limit = my_hate->GetLimitHate();
+				my_hate->AddCappedHate(target_id, elapsed_time, limit);
 			}
 		}
 	}
@@ -77,17 +72,11 @@ void PerceptionComponent::Update(float elapsed_time)
 //Gui処理
 void PerceptionComponent::RenderGui()
 {
-	if (ImGui::CollapsingHeader(GetComponentName().c_str(), ImGuiTreeNodeFlags_DefaultOpen))
-	{
-		constexpr float DRAG_SPEED = 0.1f;
-		constexpr float LIMIT_MIN = 0.0f;
-		ImGui::DragFloat(u8"知覚制限", &perception_limit, DRAG_SPEED, LIMIT_MIN);
-	}
+
 }
 
 //JSON保存用変数登録
 void PerceptionComponent::SetupSerialization(JsonSerializer* serializer)
 {
 	Component::SetupSerialization(serializer);
-	serializer->RegisterVariable(u8"知覚制限", &perception_limit, SerializeTarget::Detail);
 }

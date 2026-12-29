@@ -48,6 +48,5 @@ private:
 
 private:
 	GameObjectTag target_tag;	//検知対象のタグ
-	float perception_limit;		//知覚制限
 };
 

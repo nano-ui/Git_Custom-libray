@@ -35,9 +35,11 @@ void HearsayComponent::Update(float elapsed_time)
 	
 	if (!squad_sensor || !hate)return;
 
+	float hate_point = hate->GetFindHate(hate->GetTopHateTargetId());
+
 	for (const auto& [target_id, number] : squad_sensor->GetTargetList())
 	{
-		float limit = hate->GetFindHate(target_id) * limit_ratio;
+		float limit = hate_point * limit_ratio;
 		hate->AddCappedHate(target_id, elapsed_time, limit);
 	}
 }
