@@ -26,6 +26,7 @@ Character::Character()
 	inner_radius = 0.0f;
 	outer_radius = 0.0f;
 	weight = 10.0f;
+	is_loop = false;
 }
 
 //デストラクタ
@@ -166,7 +167,7 @@ void Character::Update(float elapsed_time)
 
 	if (sequencer_component)
 	{
-		bool is_loop = state_machine_component->GetAnimationLoop();;
+		is_loop = state_machine_component->GetAnimationLoop();;
 		sequencer_component->Update(elapsed_time, is_loop);
 		current_animation_time = sequencer_component->GetCurrentSequenceTime();
 
@@ -324,6 +325,7 @@ void Character::SetupInspector()
 		inspector->RegisterVariable(u8"内径", &inner_radius, u8"リングデバッグ");
 		inspector->RegisterVariable(u8"外径", &outer_radius, u8"リングデバッグ");
 		inspector->RegisterText(u8"現在のアニメーション", &current_animation_name, u8"アニメーションモニター");
+		inspector->RegisterText(u8"再生フラグ", &is_loop, u8"アニメーションモニター");
 		inspector->RegisterText(u8"アニメーション再生時間", &current_animation_time, u8"アニメーションモニター");
 		inspector->RegisterText(u8"ルートモーション有効", &debug_root_motion_enabled, u8"ルートモーション");
 		inspector->RegisterText(u8"ルートモーション差分", &debug_root_motion_delta, u8"ルートモーション");

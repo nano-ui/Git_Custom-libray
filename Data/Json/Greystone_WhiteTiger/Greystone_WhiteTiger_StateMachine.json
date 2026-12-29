@@ -115,7 +115,7 @@
                     "Conditions": [
                         {
                             "CompOp": 0,
-                            "ParamSecond": 2.0,
+                            "ParamSecond": 3.0,
                             "RefValue": 0.0,
                             "SecondaryVariableName": "対象との座標",
                             "Type": 2,
@@ -178,7 +178,7 @@
                     "Conditions": [
                         {
                             "CompOp": 0,
-                            "ParamSecond": 2.0,
+                            "ParamSecond": 3.0,
                             "RefValue": 0.0,
                             "SecondaryVariableName": "対象との座標",
                             "Type": 2,
@@ -293,7 +293,7 @@
                         }
                     ],
                     "IsLoop": false,
-                    "IsRootMotion": false,
+                    "IsRootMotion": true,
                     "IsSubGraph": false,
                     "LinkColorB": 0.7374517321586609,
                     "LinkColorG": 0.162296324968338,
@@ -330,7 +330,7 @@
                             "Name": "入力"
                         }
                     ],
-                    "IsLoop": true,
+                    "IsLoop": false,
                     "IsRootMotion": false,
                     "IsSubGraph": true,
                     "LinkColorB": 0.29987627267837524,
@@ -549,21 +549,7 @@
                 },
                 {
                     "BlendTime": 0.20000000298023224,
-                    "Conditions": [
-                        {
-                            "CompOp": 4,
-                            "ParamSecond": 0.0,
-                            "RefValue": 0.0,
-                            "SecondaryVariableName": "",
-                            "Type": 0,
-                            "VariableName": "対象との座標",
-                            "VectorRefValue": [
-                                3.0,
-                                3.0,
-                                3.0
-                            ]
-                        }
-                    ],
+                    "Conditions": [],
                     "EndPinID": 202,
                     "ID": 203,
                     "StartPinID": 156

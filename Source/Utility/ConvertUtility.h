@@ -1,8 +1,12 @@
 #pragma once
 #include "Engine\Core\Log\Log.h"
+#include "Utility\ConvertHash.h"
 
 #include <DirectXMath.h>
 #include <algorithm>
+#include <cstdint>
+#include <string_view>
+#include <string>
 
 struct HWND__;
 
@@ -14,6 +18,12 @@ public:
 
 	 //論理座標に変換
 	 static DirectX::XMFLOAT2 ConvertScreenToLogical(DirectX::XMFLOAT2 screen_pos, DirectX::XMFLOAT2 screen_size, DirectX::XMFLOAT2 logical_size, HWND__* hwnd);
+
+	 //相対パス変換
+	 static std::string ConvertRelativePath(const std::string& path, const std::string& base = "");
+
+	 //パス文字列の正規化
+	 static std::string NormalizationOfPathStrings(const std::string& path);
 
 	 //0.0f～1.0fの間に変換
 	 template<typename T>
@@ -45,7 +55,10 @@ public:
 		 return 1.0f - ConvertNormalized(current_value, min_value, max_value);
 	 }
 
-private:
-
+	 //文字列をビットに変換
+	 static constexpr uint32_t CalculateHash(std::string_view variable_name)
+	 {
+		 return ConvertHash::CalculateHash(variable_name);
+	 }
 };
 
