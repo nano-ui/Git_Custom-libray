@@ -64,5 +64,6 @@ private:
 	SoldierWithdrawThoughts withdraw_thoughts;					//逃げる思考
 	float turn_away_ratoi;										//背を向けて逃げる閾値
 	float circumvention_weight;									//回り込みの重み
+	float limit_attack;											//攻撃の下限値
 };
 

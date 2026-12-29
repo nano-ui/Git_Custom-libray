@@ -460,3 +460,5 @@ External/**/Bin/
 # すべての階層の imgui.ini を対象外にする
 imgui.ini
 **/imgui.ini
+!/Source/Editor/Debug/
+!/Source/Engine/Core/Log/

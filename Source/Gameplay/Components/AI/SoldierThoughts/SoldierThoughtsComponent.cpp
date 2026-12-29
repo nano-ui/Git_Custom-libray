@@ -11,6 +11,7 @@
 namespace
 {
 	constexpr float DEFALUT_TURN_AWAY_RATOI = 0.2f;	//背を向けて逃げる閾値の初期値
+	constexpr float DEFALUT_LIMIT_ATTACK = 0.5f;
 }
 
 //コンストラクタ
@@ -21,6 +22,7 @@ SoldierThoughtsComponent::SoldierThoughtsComponent()
 	current_thougths = SoldierThougths::None;
 	withdraw_thoughts = SoldierWithdrawThoughts::None;
 	turn_away_ratoi = DEFALUT_TURN_AWAY_RATOI;
+	limit_attack = DEFALUT_LIMIT_ATTACK;
 	circumvention_weight = 0.3f;
 }
 
@@ -52,6 +54,7 @@ void SoldierThoughtsComponent::RenderGui()
 		constexpr float MAX_LIMIT = 1.0f;
 		ImGui::DragFloat(u8"背を向ける割合", &turn_away_ratoi, DRAG_SPPED, MIN_LIMIT, MAX_LIMIT);
 		ImGui::DragFloat(u8"回り込みの重み", &circumvention_weight, DRAG_SPPED, MIN_LIMIT, MAX_LIMIT);
+		ImGui::DragFloat(u8"攻撃の下限値", &limit_attack, DRAG_SPPED, MIN_LIMIT, MAX_LIMIT);
 
 		ImGui::Text(u8"現在の逃げる思考:");
 		ImGui::SameLine();
@@ -78,6 +81,7 @@ void SoldierThoughtsComponent::SetupSerialization(JsonSerializer* serializer)
 	Component::SetupSerialization(serializer);
 	serializer->RegisterVariable(u8"背を向ける割合", &turn_away_ratoi, SerializeTarget::Detail);
 	serializer->RegisterVariable(u8"回り込みの重み", &circumvention_weight, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"攻撃の下限値", &limit_attack, SerializeTarget::Detail);
 }
 
 //思考の枠組みの設定
@@ -92,7 +96,8 @@ void SoldierThoughtsComponent::SetupThoughts()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
-			return situation->CalculateHelthRatio();
+			constexpr float LIMIT_ATTACK = 0.5f;
+			return LIMIT_ATTACK + (1.0f - LIMIT_ATTACK) * situation->CalculateHelthRatio();
 		}
 	);
 	utility_ai->AddRequirements(id, u8"対象の存在", [this]()
@@ -149,7 +154,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return situation->IsPresenceAllies();
 		}
 	);
-	utility_ai->AddRequirements(id, u8"周囲の味方", [this]()
+	utility_ai->AddRequirements(id, u8"周囲に味方がいない", [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
@@ -188,6 +193,13 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return 1.0f - situation->CalculateBehindRatio();
 		}
 	);
+	utility_ai->AddRequirements(id, u8"対象に狙われていない", [this]()
+		{
+			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
+			if (!situation)return 0.0f;
+			return 1.0f - situation->IsBeginTargeted();
+		}
+	);
 	utility_ai->AddBonus(id, u8"体力", [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
@@ -200,13 +212,6 @@ void SoldierThoughtsComponent::SetupThoughts()
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
 			return situation->CalculateTargetHelthRatio();
-		}
-	);
-	utility_ai->AddBonus(id, u8"対象に狙われていない", [this]()
-		{
-			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
-			if (!situation)return 0.0f;
-			return 1.0f - situation->IsBeginTargeted();
 		}
 	);
 	utility_ai->SetWeight(id, circumvention_weight);
