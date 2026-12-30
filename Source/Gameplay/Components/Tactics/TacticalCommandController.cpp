@@ -187,6 +187,7 @@ void TacticalCommandController::Update(float elapsed_time)
 			}
 			target_position = transform->GetPosition();
 			current_formation->SetTargetPos(target_position);
+			current_formation->SetDirection(transform->GetForward());
 			std::vector<DirectX::XMFLOAT3> target_positions = current_formation->CalculatePositions(SquadManager::Instance().GetMenberCount());
 			SquadManager::Instance().CommandFormation(target_positions);
 		}

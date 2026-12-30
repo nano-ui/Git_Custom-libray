@@ -32,13 +32,25 @@ public:
 		return;
 	}
 
+protected:
+	//ローカルからワールド行列に変換
+	DirectX::XMFLOAT4X4 ConvertLocalToWorld();
+
+public:
 	//対象座標を設定
 	void SetTargetPos(DirectX::XMFLOAT3 pos) { target_pos = pos; }
 
 	//対象座標を取得
 	DirectX::XMFLOAT3 GetTargetPos()const { return target_pos; }
 
+	//正面の設定
+	void SetDirection(DirectX::XMFLOAT3 dir) { front = dir; }
+
+	//正面の取得
+	DirectX::XMFLOAT3 GetDirection()const { return front; }
+
 protected:
 	DirectX::XMFLOAT3 target_pos = { 0.0f,0.0f,0.0f };	//対象座標
+	DirectX::XMFLOAT3 front = { 0.0f,0.0f,0.0f };		//正面
 };
 

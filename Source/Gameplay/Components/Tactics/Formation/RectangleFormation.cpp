@@ -38,11 +38,15 @@ std::vector<DirectX::XMFLOAT3> RectangleFormation::CalculatePositions(size_t uni
 	for (size_t unit = 0; unit <= unit_count - 1; ++unit)
 	{
 		DirectX::XMFLOAT3 formation_pos = target_pos;
-		int row = unit / columns;
-		int col = unit % columns;
-		float center_offset = (columns - 1) * 0.5f;
-		formation_pos.x = formation_pos.x + (static_cast<float>(col) - center_offset) * spacing_x;
-		formation_pos.z = formation_pos.z - (static_cast<float>(row) * spacing_z);
+		int row = unit / columns;	//óÒî‘çÜ
+		int col = unit % columns;	//çsî‘çÜ
+		float center_offset = (columns - 1) * 0.5f;	//ê^ÇÒíÜÇÃï‚ê≥
+
+		float lateral_displacement = formation_pos.x + (static_cast<float>(col) - center_offset) * spacing_x;	//â°ÇÃÇ∏ÇÍ
+		float vertical_misalignment = formation_pos.z - (static_cast<float>(row) * spacing_z);					//ècÇÃÇ∏ÇÍ
+		
+		formation_pos.x = formation_pos.x + (static_cast<float>(col) - center_offset) * spacing_x;	//â°ÇÃÇ∏ÇÍ
+		formation_pos.z = formation_pos.z - (static_cast<float>(row) * spacing_z);					//ècÇÃÇ∏ÇÍ
 		position_list.emplace_back(formation_pos);
 	}
 
