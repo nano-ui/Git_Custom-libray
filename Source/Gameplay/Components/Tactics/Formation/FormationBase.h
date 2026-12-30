@@ -34,7 +34,7 @@ public:
 
 protected:
 	//ローカルからワールド行列に変換
-	DirectX::XMFLOAT4X4 ConvertLocalToWorld();
+	DirectX::XMFLOAT3 ConvertLocalToWorld(float side_offset, float forward_offset);
 
 public:
 	//対象座標を設定

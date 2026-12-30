@@ -115,7 +115,6 @@ void TacticalCommandController::Update(float elapsed_time)
 	if (has_target && !needs_command_dispatch && !SquadManager::Instance().HasActiveTarget())
 	{
 		has_target = false;
-		LOG_NORMAL({ u8"戦術" }, u8"部隊全員が目標座標に到着したため通常戦術へ戻ります");
 	}
 
 	//部隊ブラックボードから現在の戦術を取得
@@ -187,8 +186,8 @@ void TacticalCommandController::Update(float elapsed_time)
 			}
 			target_position = transform->GetPosition();
 			current_formation->SetTargetPos(target_position);
-			current_formation->SetDirection(transform->GetForward());
 			std::vector<DirectX::XMFLOAT3> target_positions = current_formation->CalculatePositions(SquadManager::Instance().GetMenberCount());
+			current_formation->SetDirection();
 			SquadManager::Instance().CommandFormation(target_positions);
 		}
 		break;
