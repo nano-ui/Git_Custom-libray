@@ -4,7 +4,7 @@
             "animation_duration": 1.0,
             "collider_tracks": [
                 {
-                    "collider_name": "攻撃判定右腕",
+                    "collider_name": "攻撃判定_右腕",
                     "end_time": 0.30000001192092896,
                     "start_time": 0.15000000596046448
                 }

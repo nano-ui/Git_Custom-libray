@@ -621,6 +621,9 @@
     <ClCompile Include="Source\Gameplay\Components\AI\HearsayComponent.cpp">
       <Filter>Source\Gameplay\Components\AI\HearsayComponent</Filter>
     </ClCompile>
+    <ClCompile Include="Source\Gameplay\Components\Debug\OverheadTextComponent.cpp">
+      <Filter>Source\Gameplay\Components\Debug\OverheadTextComponent</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="External\imgui-docking\imgui-docking\imconfig.h">
@@ -1231,6 +1234,9 @@
     </ClInclude>
     <ClInclude Include="Source\Gameplay\Components\AI\HearsayComponent.h">
       <Filter>Source\Gameplay\Components\AI\HearsayComponent</Filter>
+    </ClInclude>
+    <ClInclude Include="Source\Gameplay\Components\Debug\OverheadTextComponent.h">
+      <Filter>Source\Gameplay\Components\Debug\OverheadTextComponent</Filter>
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
@@ -2009,6 +2015,12 @@
     </Filter>
     <Filter Include="Source\Gameplay\Components\AI\HearsayComponent">
       <UniqueIdentifier>{adb08ba4-a6c2-4fab-a310-2aec4a7a64af}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\Debug">
+      <UniqueIdentifier>{363773ec-e3b1-4952-b990-703b739b86d9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Source\Gameplay\Components\Debug\OverheadTextComponent">
+      <UniqueIdentifier>{64b73ded-e566-49e0-a211-b8f346c26aff}</UniqueIdentifier>
     </Filter>
   </ItemGroup>
 </Project>

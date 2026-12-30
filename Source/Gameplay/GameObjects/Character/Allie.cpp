@@ -12,6 +12,7 @@
 #include "Gameplay\Components\AI\Utility\UtilityAIDebugComponent.h"
 #include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsComponent.h"
 #include "Gameplay\Components\AI\SoldierThoughts\SoldierThoughtsTypes.h"
+#include "Gameplay\Components\AI\Situation\SituationBattleComponent.h"
 #include "Gameplay\Components\Sensor\VisionSensorComponent.h"
 #include "Gameplay\Components\Sensor\SquadSensorComponent.h"
 #include "Gameplay\Components\Movement\Move\LinearMove.h"
@@ -21,7 +22,7 @@
 #include "Gameplay\Components\Movement\Behavior\WithdrawBehaviorComponent.h"
 #include "Gameplay\Components\Movement\Behavior\CircumventionBehaviorComponent.h"
 #include "Gameplay\Components\Combat\CombatComponent.h"
-#include "Gameplay\Components\AI\Situation\SituationBattleComponent.h"
+#include "Gameplay\Components\Debug\OverheadTextComponent.h"
 #include "Gameplay\Common\Blackboard.h"
 #include "Engine\Core\Log\Log.h"
 
@@ -151,6 +152,7 @@ void Allie::RenderDebug(ShapeRenderer* renderer)
 	vision_sensor->RenderDebug(renderer);
 	battle_situation->RenderDebug(renderer);
 	squad_sensor->RenderDebug(renderer);
+	overhead_text->RenderDebug(renderer);
 }
 
 // シリアライズ登録
@@ -229,6 +231,14 @@ void Allie::SetupComponent()
 	solder_thoughts->SetBlackboard(blackboard);
 	solder_thoughts->SetUtilityAiComponent(utility_ai);
 	solder_thoughts->SetSituationBattleComponent(battle_situation);
+
+#ifdef _DEBUG
+	//デバッグビルドのときだけ、頭上に思考を出す部品を付ける
+	overhead_text = GetComponent<OverheadTextComponent>();
+	if (!overhead_text)overhead_text = AddComponent<OverheadTextComponent>();
+	overhead_text->SetTransformComponent(transform_component);
+	solder_thoughts->SetOverheadTextComponent(overhead_text);
+#endif
 
 	//移動の振る舞い部品を設定
 	MovementBehaviorContext new_movement_behavior_context = {};

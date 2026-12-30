@@ -21,8 +21,10 @@
 #include "Gameplay\GameObjects\Character\Enemy.h"
 #include "Gameplay\Components\Tactics\TacticalCommandController.h"
 #include "Engine\Graphics\Resources\ModelManager.h"
+#include "Editor\Debug\DebugDrawUtility.h"
 #include "Serialization\SceneSerializer.h"
 
+#include <imgui.h>
 #include <filesystem>
 #include <Engine\Core\MacroTracy.h>
 #include <Engine\Core\Input.h>
@@ -227,6 +229,8 @@ void SceneGame::Render(float elapsed_time)
 		}
 
 		editor_manager->RenderPreviews(context);
+		//シーンが映っていないので、頭上の表示を出さない
+		DebugDrawUtility::DisableSceneView();
 
 //#ifdef USE_IMGUI
 		RenderGui();
@@ -370,6 +374,32 @@ void SceneGame::Render(float elapsed_time)
 	if (!is_editor && editor_manager)
 	{
 		editor_manager->EndSceneRender(context);
+		//頭上の表示のために、カメラの行列と「シーンが映っている画面の場所」を伝える
+		if (current_camera)
+		{
+			//ビュー × プロジェクション（ShapeRenderer に渡しているものと同じ行列から作る）
+			DirectX::XMFLOAT4X4 view_projection = {};
+			DirectX::XMStoreFloat4x4(&view_projection,
+				DirectX::XMLoadFloat4x4(&current_camera->GetView()) * DirectX::XMLoadFloat4x4(&current_camera->GetProjection()));
+
+			if (!is_editor && editor_manager)
+			{
+				//エディタ表示中：シーンはプレビューの画像の中に映る
+				const DirectX::XMFLOAT2 preview_pos = EditorMediator::Instance().GetWindowPos();
+				const DirectX::XMFLOAT2 preview_size = EditorMediator::Instance().GetWindowSize();
+				DebugDrawUtility::SetSceneView(view_projection, ImVec2(preview_pos.x, preview_pos.y), ImVec2(preview_size.x, preview_size.y));
+			}
+			else
+			{
+				//全画面：シーンはウィンドウ全体に映る
+				const ImGuiViewport* main_viewport = ImGui::GetMainViewport();
+				DebugDrawUtility::SetSceneView(view_projection, main_viewport->Pos, main_viewport->Size);
+			}
+		}
+		else
+		{
+			DebugDrawUtility::DisableSceneView();
+		}
 	}
 
 //#ifdef USE_IMGUI

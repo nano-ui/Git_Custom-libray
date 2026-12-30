@@ -1,6 +1,7 @@
 #include "SoldierThoughtsComponent.h"
 #include "Gameplay\Components\AI\Utility\UtilityAIComponent.h"
 #include "Gameplay\Components\AI\Situation\SituationBattleComponent.h"
+#include "Gameplay\Components\Debug\OverheadTextComponent.h"
 #include "Gameplay\Common\Blackboard.h"
 #include "Serialization\JsonSerializer.h"
 #include "Utility\ConvertUtility.h"
@@ -12,6 +13,9 @@ namespace
 {
 	constexpr float DEFALUT_TURN_AWAY_RATOI = 0.2f;	//背を向けて逃げる閾値の初期値
 	constexpr float DEFALUT_LIMIT_ATTACK = 0.5f;
+	const std::string BEHIND_BONUS_NAME = u8"背面度";
+	const std::string TARGET_HEALTH_BONUS_NAME = u8"対象の体力";
+	const std::string ALLIES_BONUS_NAME = u8"周囲の味方の割合";
 }
 
 //コンストラクタ
@@ -24,6 +28,14 @@ SoldierThoughtsComponent::SoldierThoughtsComponent()
 	turn_away_ratoi = DEFALUT_TURN_AWAY_RATOI;
 	limit_attack = DEFALUT_LIMIT_ATTACK;
 	circumvention_weight = 0.3f;
+
+	attack_text = u8"攻める！";
+	attack_behind_text = u8"背後から叩く！";
+	attack_together_text = u8"一緒にかかれ！";
+	attack_finish_text = u8"押し切る！";
+	circumvention_text = u8"背中を取る";
+	wait_and_see_text = u8"下がって助けを呼ぶ";
+	desperate_text = u8"逃げろ！";
 }
 
 //デストラクタ
@@ -82,6 +94,13 @@ void SoldierThoughtsComponent::SetupSerialization(JsonSerializer* serializer)
 	serializer->RegisterVariable(u8"背を向ける割合", &turn_away_ratoi, SerializeTarget::Detail);
 	serializer->RegisterVariable(u8"回り込みの重み", &circumvention_weight, SerializeTarget::Detail);
 	serializer->RegisterVariable(u8"攻撃の下限値", &limit_attack, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"表示：攻める", &attack_text, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"表示：背後から攻める", &attack_behind_text, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"表示：一緒に攻める", &attack_together_text, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"表示：押し切る", &attack_finish_text, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"表示：回り込む", &circumvention_text, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"表示：様子見で退く", &wait_and_see_text, SerializeTarget::Detail);
+	serializer->RegisterVariable(u8"表示：必死で退く", &desperate_text, SerializeTarget::Detail);
 }
 
 //思考の枠組みの設定
@@ -107,14 +126,14 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return situation->IsTarget();
 		}
 	);
-	utility_ai->AddBonus(id, u8"背面度", [this]()
+	utility_ai->AddBonus(id, BEHIND_BONUS_NAME, [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
 			return situation->CalculateBehindRatio();
 		}
 	);
-	utility_ai->AddBonus(id, u8"対象の体力", [this]()
+	utility_ai->AddBonus(id, TARGET_HEALTH_BONUS_NAME, [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
@@ -122,7 +141,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 			return 1.0f - situation->CalculateTargetHelthRatio();
 		}
 	);
-	utility_ai->AddBonus(id, u8"周囲の味方の割合", [this]()
+	utility_ai->AddBonus(id, ALLIES_BONUS_NAME, [this]()
 		{
 			std::shared_ptr<SituationBattleComponent> situation = battle_situation.lock();
 			if (!situation)return 0.0f;
@@ -223,6 +242,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 			if (id == NO_ACTION_ID)
 			{
 				current_thougths = SoldierThougths::None;
+				UpdateOverheadText();
 				return;
 			}
 			std::shared_ptr<Blackboard> blackboard = blackboard_component.lock();
@@ -238,6 +258,7 @@ void SoldierThoughtsComponent::SetupThoughts()
 			{
 				withdraw_thoughts = DecideWithdrawThoughts();
 			}
+			UpdateOverheadText();
 		}
 	);
 }
@@ -252,6 +273,46 @@ SoldierWithdrawThoughts SoldierThoughtsComponent::DecideWithdrawThoughts()
 	if (helth_score < turn_away_ratoi)result_thoughts = SoldierWithdrawThoughts::Desperate;
 	else result_thoughts = SoldierWithdrawThoughts::WaitAndSee;
 	return result_thoughts;
+}
+
+//頭上の表示を今の思考に合わせて更新する
+void SoldierThoughtsComponent::UpdateOverheadText()
+{
+#ifdef _DEBUG
+	std::shared_ptr<OverheadTextComponent> overhead_text = overhead_text_component.lock();
+	if (!overhead_text)return;
+	overhead_text->SetText(DecideThoughtText());
+#endif
+}
+
+//今の思考から、頭上に出す言葉を選ぶ
+const std::string& SoldierThoughtsComponent::DecideThoughtText() const
+{
+	static const std::string NO_TEXT = "";	//未選択のときは何も出さない
+
+	switch (current_thougths)
+	{
+	case SoldierThougths::Attack:
+	{
+		//攻めるは「何が決め手で攻めたか」で言葉を変える
+		//（決め手 ＝ UtilityAI の GetDecisionReason：一番大きいボーナスの名前）
+		std::shared_ptr<UtilityAIComponent> utility_ai = utility_ai_component.lock();
+		if (!utility_ai)return attack_text;
+		const std::string reason = utility_ai->GetDecisionReason();
+		if (reason == BEHIND_BONUS_NAME)return attack_behind_text;
+		if (reason == ALLIES_BONUS_NAME)return attack_together_text;
+		if (reason == TARGET_HEALTH_BONUS_NAME)return attack_finish_text;
+		return attack_text;
+	}
+	case SoldierThougths::Circumvention:
+		//回り込みは、必須条件（正面・狙われていない）がそろったときだけ選ばれるので、言葉は1つ
+		return circumvention_text;
+	case SoldierThougths::Withdraw:
+		//退くは、孤立しているときだけ選ばれる（必須条件「周囲に味方がいない」）ので、どちらも助けを求める言葉
+		return (withdraw_thoughts == SoldierWithdrawThoughts::Desperate) ? desperate_text : wait_and_see_text;
+	default:
+		return NO_TEXT;
+	}
 }
 
 //UtilityAIComponentの設定
@@ -282,4 +343,10 @@ int SoldierThoughtsComponent::GetCurrentThougths() const
 int SoldierThoughtsComponent::GetWithdrawThoughts() const
 {
 	return static_cast<int>(withdraw_thoughts);
+}
+
+//頭上の表示の設定
+void SoldierThoughtsComponent::SetOverheadTextComponent(std::shared_ptr<OverheadTextComponent> component)
+{
+	overhead_text_component = component;
 }

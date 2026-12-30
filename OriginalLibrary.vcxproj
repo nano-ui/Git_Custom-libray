@@ -351,6 +351,7 @@
     <ClCompile Include="Source\Gameplay\Components\Collision\ColliderComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Combat\AttackHitRegistry.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Combat\CombatComponent.cpp" />
+    <ClCompile Include="Source\Gameplay\Components\Debug\OverheadTextComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Editor\AttachmentColliderComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Editor\StateMachineComponent.cpp" />
     <ClCompile Include="Source\Gameplay\Components\Model\ModelComponent.cpp" />
@@ -550,6 +551,7 @@
     <ClInclude Include="Source\Gameplay\Components\Collision\ColliderComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Combat\AttackHitRegistry.h" />
     <ClInclude Include="Source\Gameplay\Components\Combat\CombatComponent.h" />
+    <ClInclude Include="Source\Gameplay\Components\Debug\OverheadTextComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Editor\AttachmentColliderComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Editor\StateMachineComponent.h" />
     <ClInclude Include="Source\Gameplay\Components\Model\ModelComponent.h" />

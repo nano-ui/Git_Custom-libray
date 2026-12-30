@@ -3,9 +3,9 @@
 
 #include <imgui.h>
 #include <vector>
+#include <DirectXMath.h>
 
 //デバッグ表示用の汎用描画（ImGui専用）
-//AIなどの知識は持たず、「値と色を受け取って描く」ことだけを担当する
 class DebugDrawUtility
 {
 public:
@@ -71,4 +71,17 @@ public:
 
 	//折れ線グラフを描く（capacity：横軸に並べる最大件数）
 	static void LineGraph(const char* id, const std::vector<LineSeries>& series, const std::vector<LineMarker>& markers, size_t capacity);
+
+	//----- 頭上の表示（ワールド座標 → 画面座標）-----
+	//シーンが映っている画面の情報を設定する
+	static void SetSceneView(const DirectX::XMFLOAT4X4& view_projection, const ImVec2& screen_pos, const ImVec2& screen_size);
+
+	//シーンが映っていないときに呼ぶ。頭上の表示を出さなくなる
+	static void DisableSceneView();
+
+	//ワールド座標を画面座標に変換する（戻り値：画面に映っているか。カメラの後ろや画面の外なら false）
+	static bool WorldToScreen(const DirectX::XMFLOAT3& world_position, ImVec2& screen_position);
+
+	//ワールド座標の位置に、背景つきの文字を出す（文字の下の真ん中が、指定した位置に来る）
+	static void WorldLabel(const DirectX::XMFLOAT3& world_position, const char* text, ImU32 text_color);
 };

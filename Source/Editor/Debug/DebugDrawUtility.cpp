@@ -65,6 +65,27 @@ namespace
 	constexpr float MIN_SCALE_VALUE = 0.01f;		//帯・グラフの基準の最小値（0で割らないため）
 	constexpr size_t MIN_GRAPH_POINTS = 2;			//折れ線を描くのに必要な最少の件数
 	constexpr size_t NUMBER_TEXT_SIZE = 16;			//数字を文字にするときの文字数
+
+	//----- 頭上の表示 -----
+	constexpr float POINT_W = 1.0f;					//位置として変換するときの w（1 なら平行移動も掛かる）
+	constexpr float MIN_CLIP_W = 0.0001f;			//これ以下の w はカメラの後ろとみなす（0 で割らないためでもある）
+	constexpr float NDC_MIN = -1.0f;				//画面の左端・下端（正規化デバイス座標）
+	constexpr float NDC_MAX = 1.0f;					//画面の右端・上端（正規化デバイス座標）
+	constexpr float DEPTH_MIN = 0.0f;				//奥行きの手前の端（DirectX は 0〜1）
+	constexpr float DEPTH_MAX = 1.0f;				//奥行きの奥の端
+	constexpr float LABEL_PADDING_RATE = 0.3f;		//頭上の文字と背景の間（文字の大きさに対する倍率）
+	constexpr float LABEL_ROUNDING = 4.0f;			//頭上の背景の角の丸み
+	constexpr ImU32 LABEL_BACKGROUND_COLOR = IM_COL32(20, 20, 20, 190);	//頭上の背景（少し透ける黒）
+
+	//シーンが映っている画面の情報
+	struct SceneView
+	{
+		DirectX::XMFLOAT4X4 view_projection = {};	//ビュー × プロジェクション
+		ImVec2 screen_pos = { 0.0f, 0.0f };			//映っている場所の左上（画面座標）
+		ImVec2 screen_size = { 0.0f, 0.0f };		//映っている場所の大きさ
+		bool is_valid = false;						//シーンが映っているか
+	};
+	SceneView scene_view;
 }
 
 //番号から色を作る
@@ -316,4 +337,70 @@ void DebugDrawUtility::LineGraph(const char* id, const std::vector<LineSeries>& 
 		ImGui::SameLine();
 		ImGui::TextUnformatted(series[i].name);
 	}
+}
+
+//シーンが映っている画面の情報を設定する
+void DebugDrawUtility::SetSceneView(const DirectX::XMFLOAT4X4& view_projection, const ImVec2& screen_pos, const ImVec2& screen_size)
+{
+	scene_view.view_projection = view_projection;
+	scene_view.screen_pos = screen_pos;
+	scene_view.screen_size = screen_size;
+	//大きさが 0 の画面には映せない（エディタの起動直後など、プレビューの大きさがまだ決まっていないとき）
+	scene_view.is_valid = (screen_size.x > 0.0f && screen_size.y > 0.0f);
+}
+
+//シーンが映っていないときに呼ぶ。頭上の表示を出さなくなる
+void DebugDrawUtility::DisableSceneView()
+{
+	scene_view.is_valid = false;
+}
+
+//ワールド座標を画面座標に変換する（戻り値：画面に映っているか。カメラの後ろや画面の外なら false）
+bool DebugDrawUtility::WorldToScreen(const DirectX::XMFLOAT3& world_position, ImVec2& screen_position)
+{
+	if (!scene_view.is_valid)return false;
+
+	//① ワールド座標 × ビュー × プロジェクション ＝ クリップ座標（x, y, z, w）
+	const DirectX::XMVECTOR world = DirectX::XMVectorSet(world_position.x, world_position.y, world_position.z, POINT_W);
+	const DirectX::XMMATRIX view_projection = DirectX::XMLoadFloat4x4(&scene_view.view_projection);
+	const DirectX::XMVECTOR clip = DirectX::XMVector4Transform(world, view_projection);
+
+	//② w が 0 以下 ＝ カメラの後ろ（そのまま割ると、画面の反対側に映ってしまう）
+	const float clip_w = DirectX::XMVectorGetW(clip);
+	if (clip_w <= MIN_CLIP_W)return false;
+
+	//③ w で割る ＝ 正規化デバイス座標（x, y は −1〜1、z は 0〜1 なら画面に映る）
+	DirectX::XMFLOAT3 ndc = {};
+	DirectX::XMStoreFloat3(&ndc, DirectX::XMVectorScale(clip, POINT_W / clip_w));
+	if (ndc.x < NDC_MIN || ndc.x > NDC_MAX || ndc.y < NDC_MIN || ndc.y > NDC_MAX)return false;
+	if (ndc.z < DEPTH_MIN || ndc.z > DEPTH_MAX)return false;
+
+	//④ −1〜1 を、映っている場所の左上〜右下に直す（画面座標は y が下向きなので、y だけ反転する）
+	screen_position.x = scene_view.screen_pos.x + (ndc.x * HALF + HALF) * scene_view.screen_size.x;
+	screen_position.y = scene_view.screen_pos.y + (HALF - ndc.y * HALF) * scene_view.screen_size.y;
+	return true;
+}
+
+//ワールド座標の位置に、背景つきの文字を出す（文字の下の真ん中が、指定した位置に来る）
+void DebugDrawUtility::WorldLabel(const DirectX::XMFLOAT3& world_position, const char* text, ImU32 text_color)
+{
+	if (!text || text[0] == '\0')return;
+	ImVec2 anchor = {};
+	if (!WorldToScreen(world_position, anchor))return;
+
+	//どのウィンドウよりも手前に描く（ゲームの画面の上に重ねるため）
+	ImDrawList* draw_list = ImGui::GetForegroundDrawList();
+	const float padding = ImGui::GetFontSize() * LABEL_PADDING_RATE;
+	const ImVec2 text_size = ImGui::CalcTextSize(text);
+	//文字の下の真ん中を、頭の位置に合わせる
+	const ImVec2 text_pos(anchor.x - text_size.x * HALF, anchor.y - text_size.y);
+
+	//シーンが映っている場所の外には描かない（プレビューの外の、別のウィンドウに重ならないように）
+	const ImVec2 clip_min = scene_view.screen_pos;
+	const ImVec2 clip_max(clip_min.x + scene_view.screen_size.x, clip_min.y + scene_view.screen_size.y);
+	draw_list->PushClipRect(clip_min, clip_max, true);
+	draw_list->AddRectFilled(ImVec2(text_pos.x - padding, text_pos.y - padding),
+		ImVec2(text_pos.x + text_size.x + padding, text_pos.y + text_size.y + padding), LABEL_BACKGROUND_COLOR, LABEL_ROUNDING);
+	draw_list->AddText(text_pos, text_color, text);
+	draw_list->PopClipRect();
 }

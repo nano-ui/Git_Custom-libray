@@ -14,6 +14,7 @@ class SituationBattleComponent;
 class MovementBehaviorComponent;
 class SquadSensorComponent;
 class HearsayComponent;
+class OverheadTextComponent;
 
 class LinearMove;
 
@@ -105,6 +106,7 @@ private:
 	std::shared_ptr<HateComponent> hate_component;					//ƒwƒCƒg
 	std::shared_ptr<MovementBehaviorComponent> movement_behavior;	//ˆÚ“®‚ÌU‚é•‘‚¢
 	std::shared_ptr<HearsayComponent> hearsay_component;			//î•ñ“`•·•”•i
+	std::shared_ptr<OverheadTextComponent> overhead_text;			//“ªã‚Ì•\¦
 	std::unique_ptr<LinearMove> linear_move;						//’¼üˆÚ“®
 
 private:
